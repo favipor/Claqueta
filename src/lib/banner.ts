@@ -1,22 +1,24 @@
 // Banner de la tarjeta de perfil (Descubrir gente y cabecera del perfil).
 // Se guarda en profiles.banner: «g:<clave>» (degradado) o «b:/ruta.jpg» (imagen de una peli o serie de TMDB).
 
+// Colores lisos y apagados, como los de un cartel de cine (nada de degradados): las claves se mantienen
+// porque son lo que está guardado en profiles.banner
 export const BANNER_GRADIENTS: Record<string, string> = {
-  teal: "from-teal-500 to-cyan-700",
-  violeta: "from-violet-500 to-indigo-700",
-  rojo: "from-red-500 to-rose-800",
-  fuego: "from-amber-400 to-rose-600",
-  atardecer: "from-orange-400 via-rose-500 to-fuchsia-700",
-  bosque: "from-emerald-500 to-teal-800",
-  oceano: "from-sky-500 to-indigo-700",
-  neon: "from-fuchsia-500 to-purple-800",
-  oro: "from-yellow-300 via-amber-500 to-orange-700",
-  noche: "from-slate-700 via-indigo-900 to-neutral-950",
-  menta: "from-lime-300 via-emerald-400 to-teal-600",
-  cine: "from-neutral-800 via-red-900 to-neutral-950",
+  teal: "bg-teal-800",
+  violeta: "bg-violet-900",
+  rojo: "bg-red-800",
+  fuego: "bg-orange-800",
+  atardecer: "bg-rose-800",
+  bosque: "bg-emerald-900",
+  oceano: "bg-sky-900",
+  neon: "bg-fuchsia-900",
+  oro: "bg-amber-700",
+  noche: "bg-slate-800",
+  menta: "bg-teal-600",
+  cine: "bg-stone-700",
 };
 
-const AUTO = ["teal", "violeta", "fuego", "bosque", "oceano", "neon", "atardecer"];
+const AUTO = ["teal", "noche", "bosque", "oceano", "cine", "violeta", "atardecer"];
 
 export type Banner = { kind: "gradient"; key: string; cls: string } | { kind: "image"; path: string };
 
@@ -31,7 +33,7 @@ export function parseBanner(v: string | null | undefined): Banner | null {
   return null;
 }
 
-// Si no has elegido nada: un degradado fijo según tu nombre de usuario (cada persona siempre el mismo)
+// Si no has elegido nada: un color liso fijo según tu nombre de usuario (cada persona siempre el mismo)
 export function autoGradient(username: string): string {
   const key = AUTO[[...username].reduce((a, c) => a + c.charCodeAt(0), 0) % AUTO.length];
   return BANNER_GRADIENTS[key];

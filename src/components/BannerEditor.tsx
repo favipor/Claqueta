@@ -176,7 +176,7 @@ export function BannerEditor({ current, username, displayName, avatarUrl }: { cu
                               aria-pressed={on}
                               aria-label={k}
                               title={k}
-                              className={`relative aspect-square rounded-2xl bg-gradient-to-br ${cls} shadow-sm transition hover:scale-105 ${on ? "ring-4 ring-brand-fg ring-offset-2 ring-offset-white dark:ring-offset-neutral-900" : ""}`}
+                              className={`relative aspect-square rounded-2xl ${cls} shadow-sm transition hover:scale-105 ${on ? "ring-4 ring-brand-fg ring-offset-2 ring-offset-white dark:ring-offset-neutral-900" : ""}`}
                             >
                               {on && <span className="absolute inset-0 grid place-items-center text-lg font-black text-white drop-shadow">✓</span>}
                             </button>
