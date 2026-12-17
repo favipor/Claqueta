@@ -132,7 +132,7 @@ export function SwipeDeck() {
       ["✕", L ? "Skipped" : "Pasadas", counts.skip],
     ];
     return (
-      <div className="mx-auto max-w-md overflow-hidden rounded-3xl bg-white text-center shadow-2xl ring-1 ring-black/5 dark:bg-neutral-900 dark:ring-white/10">
+      <div className="mx-auto max-w-md overflow-hidden rounded-2xl bg-white text-center shadow-2xl ring-1 ring-black/5 dark:bg-neutral-900 dark:ring-white/10">
         <div className="bg-gradient-to-br from-teal-500 via-teal-700 to-neutral-950 px-8 pb-8 pt-10 text-white">
           <p className="text-6xl" aria-hidden="true">
             {marked ? "🎉" : "👋"}
@@ -183,7 +183,7 @@ export function SwipeDeck() {
     // Ancho atado al alto de la pantalla: filtros, carátula y botones caben sin bajar
     <div className="swipe-page mx-auto w-full select-none sm:w-[clamp(15rem,calc((100dvh-24rem)*0.6667),24rem)]">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <div className="flex gap-1 rounded-full bg-neutral-200/70 p-1 dark:bg-neutral-800" role="radiogroup" aria-label={L ? "Type" : "Tipo"}>
+        <div className="flex gap-1 rounded-xl bg-neutral-200/70 p-1 dark:bg-neutral-800" role="radiogroup" aria-label={L ? "Type" : "Tipo"}>
           {kinds.map(([k, label]) => (
             <button
               key={k}
@@ -192,7 +192,7 @@ export function SwipeDeck() {
               aria-checked={kind === k}
               disabled={!!rateFor}
               onClick={() => setKind(k)}
-              className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${kind === k ? "bg-brand text-white shadow-sm" : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white"}`}
+              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${kind === k ? "bg-brand text-white shadow-sm" : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white"}`}
             >
               {label}
             </button>
@@ -202,7 +202,7 @@ export function SwipeDeck() {
           type="button"
           disabled={!!rateFor}
           onClick={() => setFinished(true)}
-          className="rounded-full bg-neutral-900 px-4 py-2 text-xs font-bold text-white hover:bg-neutral-700 disabled:opacity-40 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+          className="rounded-xl bg-neutral-900 px-4 py-2 text-xs font-bold text-white hover:bg-neutral-700 disabled:opacity-40 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
         >
           {L ? "Done" : "Terminar"}
         </button>
@@ -214,7 +214,7 @@ export function SwipeDeck() {
 
       <div className="relative h-[calc(100dvh-17.5rem)] max-h-[calc((100vw-2rem)*1.5)] min-h-[18rem] w-full sm:aspect-[2/3] sm:h-auto sm:max-h-none sm:min-h-0">
         {next?.poster_path && (
-          <div className="absolute inset-0 translate-y-3 scale-[.94] overflow-hidden rounded-3xl opacity-60 shadow-lg" aria-hidden="true">
+          <div className="absolute inset-0 translate-y-3 scale-[.94] overflow-hidden rounded-2xl opacity-60 shadow-lg" aria-hidden="true">
             <Image src={img(next.poster_path, "w500")!} alt="" fill sizes="384px" className="object-cover" />
           </div>
         )}
@@ -223,7 +223,7 @@ export function SwipeDeck() {
             <SwipeCard key={key(current)} item={current} onChoose={choose} reduce={reduce || !!rateFor} L={L} tabSpace />
           </AnimatePresence>
         ) : (
-          <div className="absolute inset-0 grid place-items-center rounded-3xl bg-neutral-100 text-center dark:bg-neutral-900">
+          <div className="absolute inset-0 grid place-items-center rounded-2xl bg-neutral-100 text-center dark:bg-neutral-900">
             {empty ? (
               <p className="px-6 text-sm text-neutral-500">{L ? "You've gone through everything for now. Come back later!" : "Por ahora lo has visto todo. ¡Vuelve más tarde!"}</p>
             ) : (
@@ -249,7 +249,7 @@ export function SwipeDeck() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
             style={{ x: "-50%" }}
-            className="absolute bottom-2.5 left-1/2 z-10 flex touch-none flex-col items-center rounded-full bg-white/15 px-5 pb-1.5 pt-1 text-xs font-bold text-white ring-1 ring-white/30 backdrop-blur-md transition-colors hover:bg-white/25"
+            className="absolute bottom-2.5 left-1/2 z-10 flex touch-none flex-col items-center rounded-xl bg-white/15 px-5 pb-1.5 pt-1 text-xs font-bold text-white ring-1 ring-white/30 backdrop-blur-md transition-colors hover:bg-white/25"
             aria-label={L ? "What's it about? Pull up or tap" : "¿De qué va? Tira hacia arriba o toca"}
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4 animate-bounce" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

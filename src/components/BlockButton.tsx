@@ -13,7 +13,7 @@ export function BlockButton({ targetId, initialBlocked }: { targetId: string; in
   const [busy, start] = useTransition();
 
   const base =
-    "rounded-full border px-4 py-2 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg disabled:opacity-60";
+    "rounded-xl border px-4 py-2 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg disabled:opacity-60";
 
   function run(next: boolean) {
     start(async () => {
@@ -48,14 +48,14 @@ export function BlockButton({ targetId, initialBlocked }: { targetId: string; in
             type="button"
             disabled={busy}
             onClick={() => run(true)}
-            className="rounded-full bg-red-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+            className="rounded-xl bg-red-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
           >
             {t("block.confirmYes")}
           </button>
           <button
             type="button"
             onClick={() => setConfirm(false)}
-            className="rounded-full px-4 py-1.5 text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/10"
+            className="rounded-xl px-4 py-1.5 text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/10"
           >
             {t("cm.cancel")}
           </button>

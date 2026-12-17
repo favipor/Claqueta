@@ -70,7 +70,7 @@ function RowHeading({ w = "w-44" }: { w?: string }) {
     <div className="flex items-center gap-2">
       <B className="h-6 w-6 rounded-lg" />
       <B className={`h-6 ${w}`} />
-      <B className="h-5 w-7 rounded-full" />
+      <B className="h-5 w-7 rounded-xl" />
     </div>
   );
 }
@@ -103,7 +103,7 @@ function PersonRow({ right = "h-3 w-10" }: { right?: string }) {
 // Tarjeta de perfil (Descubrir gente y Juntos): banda arriba, avatar montado y líneas
 function ProfileCardSk({ className = "", wide = false }: { className?: string; wide?: boolean }) {
   return (
-    <div className={`overflow-hidden rounded-3xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900 ${className}`}>
+    <div className={`overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900 ${className}`}>
       <div className={`h-24 ${pulse} ${banner}`} />
       <div className={`px-4 pb-4 ${wide ? "" : "flex flex-col items-center text-center"}`}>
         <B className={`relative z-10 -mt-8 h-16 w-16 rounded-full ${ring}`} />
@@ -117,10 +117,10 @@ function ProfileCardSk({ className = "", wide = false }: { className?: string; w
                 <B key={i} className="h-[4.2rem] w-11 rounded-lg" />
               ))}
             </div>
-            <B className="mt-4 h-9 w-24 rounded-full" />
+            <B className="mt-4 h-9 w-24 rounded-xl" />
           </>
         ) : (
-          <B className="mt-3 h-7 w-40 rounded-full" />
+          <B className="mt-3 h-7 w-40 rounded-xl" />
         )}
       </div>
     </div>
@@ -138,13 +138,13 @@ export function HomeSkeleton() {
           <B className="h-10 w-[min(36rem,90%)] sm:h-14" />
           <B className="h-10 w-[min(24rem,70%)] sm:h-14" />
           <B className="mt-1 h-4 w-[min(26rem,80%)]" />
-          <B className="mt-4 h-12 w-full max-w-xl rounded-full" />
+          <B className="mt-4 h-12 w-full max-w-xl rounded-xl" />
           <div className="mt-2 flex flex-wrap justify-center gap-3">
             {list(4).map((i) => (
               <B key={i} className="h-12 w-28 rounded-2xl sm:w-32" />
             ))}
           </div>
-          <B className="mt-1 h-10 w-44 rounded-full" />
+          <B className="mt-1 h-10 w-44 rounded-xl" />
         </div>
       </section>
       <PosterRow title="w-24" />
@@ -206,7 +206,7 @@ export function CalendarSkeleton() {
       <div className={`${box} overflow-hidden`}>
         <div className="flex items-center justify-between px-5 py-4">
           <B className="h-6 w-52" />
-          <B className="h-6 w-36 rounded-full" />
+          <B className="h-6 w-36 rounded-xl" />
         </div>
         <div className="grid grid-cols-7 border-t border-neutral-200 dark:border-neutral-800">
           {list(7).map((i) => (
@@ -235,7 +235,7 @@ export function ActivitySkeleton() {
       </div>
       <div className="grid min-h-0 flex-1 gap-5 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
         <div className="flex min-h-0 flex-col gap-5">
-          <div className="flex min-h-[20rem] animate-pulse flex-col rounded-3xl bg-violet-200 p-5 lg:min-h-0 lg:flex-1 dark:bg-violet-950/70">
+          <div className="flex min-h-[20rem] animate-pulse flex-col rounded-2xl bg-violet-200 p-5 lg:min-h-0 lg:flex-1 dark:bg-violet-950/70">
             <div className="h-5 w-52 rounded-lg bg-white/40 dark:bg-white/10" />
             <div className="mt-auto flex items-end justify-center gap-3">
               {["h-14", "h-20", "h-10"].map((h, i) => (
@@ -246,7 +246,7 @@ export function ActivitySkeleton() {
               ))}
             </div>
           </div>
-          <div className="flex min-h-[18rem] animate-pulse flex-col gap-2 rounded-3xl bg-rose-200 p-5 lg:min-h-0 lg:flex-1 dark:bg-rose-950/60">
+          <div className="flex min-h-[18rem] animate-pulse flex-col gap-2 rounded-2xl bg-rose-200 p-5 lg:min-h-0 lg:flex-1 dark:bg-rose-950/60">
             <div className="h-5 w-60 rounded-lg bg-white/40 dark:bg-white/10" />
             {list(3).map((i) => (
               <div key={i} className="h-16 rounded-2xl bg-white/30 dark:bg-white/5" />
@@ -260,7 +260,7 @@ export function ActivitySkeleton() {
               <div className="flex-1 space-y-2">
                 <B className="h-3.5 w-3/5" />
                 <B className="h-3 w-20" />
-                <B className="h-6 w-8 rounded-full" />
+                <B className="h-6 w-8 rounded-xl" />
               </div>
               <B className="h-16 w-11 shrink-0 rounded-lg" />
             </div>
@@ -286,7 +286,7 @@ export function TogetherSkeleton() {
         <B className="h-4 w-24" />
         <div className="flex flex-wrap gap-2">
           {list(4).map((i) => (
-            <B key={i} className="h-11 w-28 rounded-full" />
+            <B key={i} className="h-11 w-28 rounded-xl" />
           ))}
         </div>
       </div>
@@ -307,14 +307,14 @@ export function ChallengesSkeleton() {
       <RowHeading w={k ? "w-32" : "w-56"} />
       <div className="flex gap-4 overflow-hidden">
         {list(4).map((i) => (
-          <div key={i} className={`flex h-[13.5rem] w-72 shrink-0 animate-pulse flex-col rounded-3xl p-5 sm:w-80 ${tones[(i + k) % tones.length]}`}>
+          <div key={i} className={`flex h-[13.5rem] w-72 shrink-0 animate-pulse flex-col rounded-2xl p-5 sm:w-80 ${tones[(i + k) % tones.length]}`}>
             <div className="h-8 w-8 rounded-lg bg-white/40 dark:bg-white/10" />
             <div className="mt-2 h-5 w-40 rounded-lg bg-white/40 dark:bg-white/10" />
             <div className="mt-2 h-3 w-48 rounded bg-white/30 dark:bg-white/10" />
             <div className="mt-auto h-2 w-full rounded-full bg-white/40 dark:bg-white/10" />
             <div className="mt-3 flex gap-2">
-              <div className="h-9 w-28 rounded-full bg-white/50 dark:bg-white/15" />
-              <div className="h-9 w-24 rounded-full bg-white/30 dark:bg-white/10" />
+              <div className="h-9 w-28 rounded-xl bg-white/50 dark:bg-white/15" />
+              <div className="h-9 w-24 rounded-xl bg-white/30 dark:bg-white/10" />
             </div>
           </div>
         ))}
@@ -359,7 +359,7 @@ export function DiscoverSkeleton() {
           <B className="h-3.5 w-96 max-w-full" />
           <B className="h-3.5 w-72 max-w-full" />
         </div>
-        <B className="h-10 w-44 rounded-full" />
+        <B className="h-10 w-44 rounded-xl" />
       </div>
       {row(0)}
       {row(1)}
@@ -377,11 +377,11 @@ export function SwipeSkeleton() {
       </div>
       <div className="swipe-page mx-auto w-full sm:w-[clamp(15rem,calc((100dvh-24rem)*0.6667),24rem)]">
         <div className="mb-2 flex items-center justify-between gap-2">
-          <B className="h-9 w-52 rounded-full" />
-          <B className="h-9 w-24 rounded-full" />
+          <B className="h-9 w-52 rounded-xl" />
+          <B className="h-9 w-24 rounded-xl" />
         </div>
         <B className="mx-auto mb-2 h-3 w-36" />
-        <B className="h-[calc(100dvh-17.5rem)] max-h-[calc((100vw-2rem)*1.5)] min-h-[18rem] w-full rounded-3xl sm:aspect-[2/3] sm:h-auto sm:max-h-none sm:min-h-0" />
+        <B className="h-[calc(100dvh-17.5rem)] max-h-[calc((100vw-2rem)*1.5)] min-h-[18rem] w-full rounded-2xl sm:aspect-[2/3] sm:h-auto sm:max-h-none sm:min-h-0" />
         <div className="mt-3 grid grid-cols-4 gap-2 sm:mt-4">
           {list(4).map((i) => (
             <B key={i} className="h-[4.5rem] rounded-2xl" />
@@ -411,9 +411,9 @@ export function MessagesSkeleton() {
   return (
     <Wrap className="mx-auto max-w-2xl space-y-5">
       <B className="h-8 w-36" />
-      <div className="flex gap-1 rounded-full bg-neutral-200/70 p-1 w-max dark:bg-neutral-800/80">
-        <div className="h-8 w-20 animate-pulse rounded-full bg-brand/40" />
-        <div className="h-8 w-24 rounded-full" />
+      <div className="flex gap-1 rounded-xl bg-neutral-200/70 p-1 w-max dark:bg-neutral-800/80">
+        <div className="h-8 w-20 animate-pulse rounded-lg bg-brand/40" />
+        <div className="h-8 w-24 rounded-lg" />
       </div>
       <div className="space-y-2">
         {list(5).map((i) => (
@@ -441,8 +441,8 @@ export function ChatSkeleton() {
           ))}
         </div>
         <div className="flex gap-2 border-t border-neutral-200 p-3 dark:border-neutral-800">
-          <B className="h-11 flex-1 rounded-full" />
-          <B className="h-11 w-20 rounded-full" />
+          <B className="h-11 flex-1 rounded-xl" />
+          <B className="h-11 w-20 rounded-xl" />
         </div>
       </div>
     </Wrap>
@@ -465,7 +465,7 @@ export function SettingsSkeleton() {
         <div className="flex items-center gap-4">
           <B className="h-16 w-16 rounded-full" />
           <div className="space-y-2">
-            <B className="h-8 w-28 rounded-full" />
+            <B className="h-8 w-28 rounded-xl" />
             <B className="h-3 w-52" />
           </div>
         </div>
@@ -490,7 +490,7 @@ export function SettingsSkeleton() {
 export function SearchSkeleton() {
   return (
     <Wrap className="space-y-6">
-      <B className="h-11 w-full max-w-sm rounded-full" />
+      <B className="h-11 w-full max-w-sm rounded-xl" />
       <B className="h-6 w-52" />
       <CardGridSkeleton count={10} />
     </Wrap>
@@ -501,12 +501,12 @@ export function SearchSkeleton() {
 export function GuideSkeleton() {
   return (
     <Wrap className="mx-auto max-w-5xl space-y-8">
-      <div className="flex h-40 animate-pulse flex-col justify-center gap-3 rounded-3xl bg-teal-200 px-6 dark:bg-teal-950/70">
+      <div className="flex h-40 animate-pulse flex-col justify-center gap-3 rounded-2xl bg-teal-200 px-6 dark:bg-teal-950/70">
         <div className="h-8 w-48 rounded-lg bg-white/40 dark:bg-white/10" />
         <div className="h-3.5 w-96 max-w-full rounded bg-white/40 dark:bg-white/10" />
         <div className="flex gap-2">
-          <div className="h-9 w-40 rounded-full bg-white/40 dark:bg-white/10" />
-          <div className="h-9 w-44 rounded-full bg-white/50 dark:bg-white/15" />
+          <div className="h-9 w-40 rounded-xl bg-white/40 dark:bg-white/10" />
+          <div className="h-9 w-44 rounded-xl bg-white/50 dark:bg-white/15" />
         </div>
       </div>
       <div className="grid items-start gap-8 lg:grid-cols-[14rem_minmax(0,1fr)]">
@@ -522,7 +522,7 @@ export function GuideSkeleton() {
               <B className="h-3.5 w-full" />
               <B className="h-3.5 w-11/12" />
               <B className="h-3.5 w-3/4" />
-              <B className="h-8 w-32 rounded-full" />
+              <B className="h-8 w-32 rounded-xl" />
             </div>
           ))}
         </div>
@@ -564,7 +564,7 @@ export function ListsSkeleton() {
         <B className="h-3.5 w-20" />
         <B className="h-7 w-32" />
       </div>
-      <B className="h-9 w-28 rounded-full" />
+      <B className="h-9 w-28 rounded-xl" />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {list(3).map((i) => (
           <div key={i} className={`${box} overflow-hidden`}>
@@ -600,8 +600,8 @@ export function FollowersSkeleton() {
     <Wrap className="mx-auto max-w-xl space-y-5">
       <B className="h-3.5 w-40" />
       <div className="flex gap-2">
-        <div className="h-8 w-28 animate-pulse rounded-full bg-brand/40" />
-        <B className="h-8 w-24 rounded-full" />
+        <div className="h-8 w-28 animate-pulse rounded-xl bg-brand/40" />
+        <B className="h-8 w-24 rounded-xl" />
       </div>
       <div className={`${box} space-y-1 p-2`}>
         {list(5).map((i) => (
@@ -626,13 +626,13 @@ export function RecapSkeleton() {
         <div className={`h-3.5 w-80 max-w-full ${w}`} />
         <div className="flex gap-2">
           {list(3).map((i) => (
-            <div key={i} className="h-7 w-14 rounded-full bg-white/15" />
+            <div key={i} className="h-7 w-14 rounded-xl bg-white/15" />
           ))}
         </div>
-        <div className="mt-6 h-36 w-full max-w-2xl rounded-3xl bg-white/10" />
+        <div className="mt-6 h-36 w-full max-w-2xl rounded-2xl bg-white/10" />
         <div className="grid w-full max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
           {list(4).map((i) => (
-            <div key={i} className="h-28 rounded-3xl bg-white/10" />
+            <div key={i} className="h-28 rounded-2xl bg-white/10" />
           ))}
         </div>
       </div>
@@ -644,7 +644,7 @@ export function RecapSkeleton() {
 export function ProfileSkeleton() {
   return (
     <Wrap className="space-y-8">
-      <div className={`${box} overflow-hidden rounded-3xl`}>
+      <div className={`${box} overflow-hidden rounded-2xl`}>
         <div className={`h-28 sm:h-40 ${pulse} ${banner}`} />
         <div className="flex flex-col items-center gap-5 px-6 pb-6 sm:flex-row sm:items-start">
           <B className={`relative z-10 -mt-14 h-28 w-28 shrink-0 rounded-full sm:-mt-16 ${ring}`} />
@@ -657,7 +657,7 @@ export function ProfileSkeleton() {
             </div>
             <div className="flex flex-wrap justify-center gap-3">
               {["w-28", "w-40", "w-44"].map((x, i) => (
-                <B key={i} className={`h-9 ${x} rounded-full`} />
+                <B key={i} className={`h-9 ${x} rounded-xl`} />
               ))}
             </div>
           </div>
@@ -709,7 +709,7 @@ export function TitleSkeleton() {
   const on = "bg-neutral-300 dark:bg-neutral-700/60";
   return (
     <Wrap className="space-y-8">
-      <div className="relative overflow-hidden rounded-3xl bg-neutral-200 p-6 dark:bg-neutral-900 sm:p-8">
+      <div className="relative overflow-hidden rounded-2xl bg-neutral-200 p-6 dark:bg-neutral-900 sm:p-8">
         <div className="flex flex-col gap-6 sm:flex-row">
           <div className={`${pulse} ${on} mx-auto aspect-[2/3] w-44 shrink-0 rounded-2xl sm:mx-0 sm:w-56`} />
           <div className="flex-1 space-y-3">
@@ -718,7 +718,7 @@ export function TitleSkeleton() {
             <div className={`${pulse} ${on} h-3.5 w-40 rounded-lg`} />
             <div className="flex gap-2">
               {list(3).map((i) => (
-                <div key={i} className={`${pulse} ${on} h-6 w-20 rounded-full`} />
+                <div key={i} className={`${pulse} ${on} h-6 w-20 rounded-xl`} />
               ))}
             </div>
             <div className="space-y-2 pt-2">
@@ -742,7 +742,7 @@ export function TitleSkeleton() {
           <B className="h-3 w-28" />
           <div className="flex flex-wrap gap-2">
             {["w-24", "w-20", "w-16", "w-28"].map((x, i) => (
-              <B key={i} className={`h-9 ${x} rounded-full`} />
+              <B key={i} className={`h-9 ${x} rounded-xl`} />
             ))}
           </div>
         </div>
@@ -776,7 +776,7 @@ export function LegalSkeleton() {
 // Entrar / crear cuenta: tarjeta en dos columnas (presentación verde y formulario)
 export function LoginSkeleton() {
   return (
-    <Wrap className="mx-auto grid max-w-4xl overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-xl shadow-black/5 md:grid-cols-[1fr_1.1fr] dark:border-neutral-800 dark:bg-neutral-900">
+    <Wrap className="mx-auto grid max-w-4xl overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xl shadow-black/5 md:grid-cols-[1fr_1.1fr] dark:border-neutral-800 dark:bg-neutral-900">
       <div className="hidden animate-pulse bg-teal-200 p-10 md:block dark:bg-teal-950/70">
         <div className="h-8 w-40 rounded-lg bg-white/40 dark:bg-white/10" />
         <div className="mt-6 space-y-3">
@@ -800,7 +800,7 @@ export function LoginSkeleton() {
 // Tarjeta sola centrada (restablecer contraseña, primeros pasos)
 export function CardFormSkeleton() {
   return (
-    <Wrap className="mx-auto max-w-md space-y-4 rounded-3xl border border-neutral-200 bg-white p-6 shadow-xl shadow-black/5 sm:p-10 dark:border-neutral-800 dark:bg-neutral-900">
+    <Wrap className="mx-auto max-w-md space-y-4 rounded-2xl border border-neutral-200 bg-white p-6 shadow-xl shadow-black/5 sm:p-10 dark:border-neutral-800 dark:bg-neutral-900">
       <B className="mx-auto h-12 w-12 rounded-2xl" />
       <B className="mx-auto h-7 w-56" />
       <B className="mx-auto h-3.5 w-64" />
@@ -814,7 +814,7 @@ export function CardFormSkeleton() {
 // Visita guiada: la pregunta inicial (tarjeta con carátulas arriba)
 export function GuidedSkeleton() {
   return (
-    <Wrap className="mx-auto max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-black/5 dark:bg-neutral-900 dark:ring-white/10">
+    <Wrap className="mx-auto max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5 dark:bg-neutral-900 dark:ring-white/10">
       <div className="h-44 animate-pulse bg-teal-200 dark:bg-teal-950/70" />
       <div className="flex flex-col items-center gap-3 p-7">
         <B className="h-7 w-64" />
@@ -832,7 +832,7 @@ export function GuidedSkeleton() {
 export function InviteSkeleton() {
   return (
     <div aria-hidden="true" className="relative left-1/2 -mt-8 flex min-h-[calc(100svh-4.5rem)] w-screen -translate-x-1/2 items-center justify-center bg-gradient-to-br from-teal-950 via-teal-800 to-teal-600 px-4 py-12">
-      <div className="flex w-full max-w-md animate-pulse flex-col items-center gap-4 rounded-[2rem] bg-white/10 p-8 ring-1 ring-white/20">
+      <div className="flex w-full max-w-md animate-pulse flex-col items-center gap-4 rounded-2xl bg-white/10 p-8 ring-1 ring-white/20">
         <div className="h-24 w-24 rounded-full bg-white/15" />
         <div className="h-7 w-56 rounded-xl bg-white/15" />
         <div className="h-3.5 w-64 rounded bg-white/15" />

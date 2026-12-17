@@ -59,7 +59,7 @@ export default async function DiscoverPage() {
     const extra = Math.max(0, p.shared_count - shared.length);
     const aff = p.affinity ?? 0;
     return (
-      <div className="group flex h-full w-72 shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-hover dark:border-neutral-800 dark:bg-neutral-900">
+      <div className="group flex h-full w-72 shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-hover dark:border-neutral-800 dark:bg-neutral-900">
         <div className="relative h-24 shrink-0 overflow-hidden">
           {/* El banner que eligió; si no eligió, vuestras carátulas en común difuminadas o un degradado */}
           <BannerBg
@@ -79,7 +79,7 @@ export default async function DiscoverPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-black/55" aria-hidden="true" />
           {aff > 0 && (
-            <span className="absolute right-3 top-3 rounded-full bg-black/45 px-2.5 py-1 text-xs font-bold text-white ring-1 ring-white/25 backdrop-blur-md" title={t("disc.affinityHint")}>
+            <span className="absolute right-3 top-3 rounded-xl bg-black/45 px-2.5 py-1 text-xs font-bold text-white ring-1 ring-white/25 backdrop-blur-md" title={t("disc.affinityHint")}>
               <span className={aff >= 50 ? "text-rose-300" : "text-teal-200"}>{aff >= 50 ? "♥" : "★"}</span> {aff}% {t("disc.affinity")}
               <span className="mt-1 block h-1 w-full overflow-hidden rounded-full bg-white/25">
                 <span className="block h-full rounded-full bg-gradient-to-r from-teal-300 to-emerald-400" style={{ width: `${Math.min(aff, 100)}%` }} />
@@ -174,7 +174,7 @@ export default async function DiscoverPage() {
                 <h2 className="mb-1 flex items-center gap-2 text-xl font-bold">
                   <span aria-hidden="true">{g.icon}</span>
                   {g.title}
-                  <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-bold text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">{g.people.length}</span>
+                  <span className="rounded-md bg-neutral-100 px-2 py-0.5 text-xs font-bold text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">{g.people.length}</span>
                 </h2>
                 <ScrollRow label={g.title}>
                   {g.people.map((p) => (

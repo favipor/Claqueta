@@ -60,7 +60,7 @@ export function AddToList({ meta }: { meta: Meta }) {
         type="button"
         onClick={toggleOpen}
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-full border border-neutral-300 px-4 py-2 text-sm font-semibold transition hover:-translate-y-0.5 hover:bg-neutral-100 hover:shadow-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg dark:border-neutral-700 dark:hover:bg-neutral-800"
+        className="flex items-center gap-2 rounded-xl border border-neutral-300 px-4 py-2 text-sm font-semibold transition hover:-translate-y-0.5 hover:bg-neutral-100 hover:shadow-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg dark:border-neutral-700 dark:hover:bg-neutral-800"
       >
         <ListIcon className="h-4 w-4" />
         {t("lists.addTo")}

@@ -24,7 +24,7 @@ export function FollowButton({
   const [error, setError] = useState(false);
 
   const base =
-    "rounded-full px-5 py-2 text-sm font-bold transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg disabled:opacity-60";
+    "rounded-xl px-5 py-2 text-sm font-bold transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg disabled:opacity-60";
 
   if (!loggedIn) {
     return (

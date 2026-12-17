@@ -28,7 +28,7 @@ export function ShareProfile({ username, className = "" }: { username: string; c
     <button
       type="button"
       onClick={share}
-      className={`rounded-full border border-neutral-300 px-5 py-2 text-sm font-bold transition hover:-translate-y-0.5 hover:bg-neutral-100 hover:shadow-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg dark:border-neutral-700 dark:hover:bg-neutral-800 ${className}`}
+      className={`rounded-xl border border-neutral-300 px-5 py-2 text-sm font-bold transition hover:-translate-y-0.5 hover:bg-neutral-100 hover:shadow-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg dark:border-neutral-700 dark:hover:bg-neutral-800 ${className}`}
     >
       {done ? t("disc.copied") : t("disc.invite")}
     </button>

@@ -51,20 +51,20 @@ export function InboxList({ rows }: { rows: InboxRow[] }) {
   const fmt = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short" });
 
   const tabCls = (active: boolean) =>
-    `rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
+    `rounded-lg px-4 py-1.5 text-sm font-semibold transition-colors ${
       active ? "bg-brand text-white" : "hover:bg-neutral-200/70 dark:hover:bg-neutral-800"
     }`;
 
   return (
     <div className="space-y-4">
-      <div className="inline-flex gap-1 rounded-full bg-neutral-200/70 p-1 dark:bg-neutral-800/80">
+      <div className="inline-flex gap-1 rounded-xl bg-neutral-200/70 p-1 dark:bg-neutral-800/80">
         <button type="button" className={tabCls(tab === "chats")} onClick={() => setTab("chats")}>
           {t("msg.chats")}
         </button>
         <button type="button" className={tabCls(tab === "requests")} onClick={() => setTab("requests")}>
           {t("msg.requests")}
           {requests.length > 0 && (
-            <span className="ml-1.5 rounded-full bg-red-500 px-1.5 py-0.5 text-xs font-bold text-white">
+            <span className="ml-1.5 rounded-md bg-red-500 px-1.5 py-0.5 text-xs font-bold text-white">
               {requests.length}
             </span>
           )}

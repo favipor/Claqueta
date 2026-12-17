@@ -23,7 +23,7 @@ export async function FriendsTrending({ rows }: { rows: ActivityRow[] }) {
   const posters = top.map((x) => x.r.poster_path).filter((p): p is string => !!p);
 
   return (
-    <section className="relative flex min-h-[18rem] flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-orange-600 via-rose-700 to-red-900 p-5 text-white shadow-lg ring-1 ring-white/10 lg:min-h-0 lg:flex-1 lg:basis-0">
+    <section className="relative flex min-h-[18rem] flex-col overflow-hidden rounded-2xl bg-gradient-to-br from-orange-600 via-rose-700 to-red-900 p-5 text-white shadow-lg ring-1 ring-white/10 lg:min-h-0 lg:flex-1 lg:basis-0">
       {/* Carátulas de fondo, difuminadas */}
       <div className="pointer-events-none absolute -inset-6 grid -rotate-3 grid-cols-3 gap-1.5 opacity-55 blur-[1px]" aria-hidden="true">
         {posters.concat(posters).slice(0, 6).map((p, i) => (
@@ -67,7 +67,7 @@ export async function FriendsTrending({ rows }: { rows: ActivityRow[] }) {
                     </span>
                   </span>
                   {avg !== null && (
-                    <span className="rounded-full bg-black/60 px-2 py-0.5 text-xs font-bold">
+                    <span className="rounded-md bg-black/60 px-2 py-0.5 text-xs font-bold">
                       <span className="text-amber-400">★</span> {avg.toLocaleString(lang, { maximumFractionDigits: 1 })}
                     </span>
                   )}

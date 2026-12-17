@@ -55,7 +55,7 @@ export function RequestsPanel({ requests }: { requests: Person[] }) {
                 type="button"
                 disabled={busy}
                 onClick={() => answer(p.id, true)}
-                className="rounded-full bg-brand px-4 py-1.5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
+                className="rounded-xl bg-brand px-4 py-1.5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
               >
                 {t("profile.accept")}
               </button>
@@ -63,7 +63,7 @@ export function RequestsPanel({ requests }: { requests: Person[] }) {
                 type="button"
                 disabled={busy}
                 onClick={() => answer(p.id, false)}
-                className="rounded-full border border-neutral-300 px-4 py-1.5 text-sm font-medium hover:bg-white disabled:opacity-60 dark:border-neutral-600 dark:hover:bg-neutral-800"
+                className="rounded-xl border border-neutral-300 px-4 py-1.5 text-sm font-medium hover:bg-white disabled:opacity-60 dark:border-neutral-600 dark:hover:bg-neutral-800"
               >
                 {t("profile.reject")}
               </button>

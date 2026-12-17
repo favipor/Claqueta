@@ -45,7 +45,7 @@ export function TitleReactions({ reactions }: { reactions: TitleReaction[] }) {
         type="button"
         onClick={() => setOpen(true)}
         aria-label={L ? `${reactions.length} reactions from your friends` : `${reactions.length} reacciones de tus amigos`}
-        className={`absolute right-4 top-4 z-10 flex items-center gap-1.5 rounded-full bg-white/15 py-1.5 pl-1.5 pr-3 text-sm font-bold text-white ring-1 ring-white/30 backdrop-blur-md transition hover:scale-105 hover:bg-white/25 sm:right-6 sm:top-6 ${
+        className={`absolute right-4 top-4 z-10 flex items-center gap-1.5 rounded-xl bg-white/15 py-1.5 pl-1.5 pr-3 text-sm font-bold text-white ring-1 ring-white/30 backdrop-blur-md transition hover:scale-105 hover:bg-white/25 sm:right-6 sm:top-6 ${
           fromNotice ? "react-badge-new" : ""
         }`}
       >
@@ -68,7 +68,7 @@ export function TitleReactions({ reactions }: { reactions: TitleReaction[] }) {
               aria-modal="true"
               aria-label={L ? "Reactions" : "Reacciones"}
               onClick={(e) => e.stopPropagation()}
-              className="react-sheet w-full max-w-sm overflow-hidden rounded-3xl bg-white shadow-2xl dark:bg-neutral-900"
+              className="react-sheet w-full max-w-sm overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-neutral-900"
             >
               <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-3.5 dark:border-neutral-800">
                 <div>
@@ -82,7 +82,7 @@ export function TitleReactions({ reactions }: { reactions: TitleReaction[] }) {
               {/* Resumen por emoji */}
               <div className="flex gap-2 overflow-x-auto px-5 pt-3 no-scrollbar">
                 {top.map((e) => (
-                  <span key={e} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-neutral-100 px-3 py-1 text-sm font-bold dark:bg-neutral-800">
+                  <span key={e} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-neutral-100 px-3 py-1 text-sm font-bold dark:bg-neutral-800">
                     {e} {counts.get(e)}
                   </span>
                 ))}

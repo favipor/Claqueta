@@ -183,7 +183,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
   const shown = estado ? titles.filter((r) => r.status === estado) : titles;
 
   const chip = (active: boolean) =>
-    `rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+    `rounded-xl border px-4 py-1.5 text-sm font-medium transition-colors ${
       active
         ? "border-brand bg-brand text-white"
         : "border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
@@ -194,7 +194,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
   return (
     <div className="space-y-8">
       <Reveal>
-        <header className="overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+        <header className="overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
           {/* Banner elegido por la persona (color o imagen de una peli/serie) */}
           <div className="relative h-28 overflow-hidden sm:h-40">
             <BannerBg banner={profile.banner} username={profile.username!} sizes="1200px" />
@@ -211,7 +211,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
                 {profile.is_private && (
                   <span
                     title={t("profile.private")}
-                    className="rounded-full bg-neutral-200 px-2.5 py-0.5 text-xs font-semibold dark:bg-neutral-800"
+                    className="rounded-md bg-neutral-200 px-2.5 py-0.5 text-xs font-semibold dark:bg-neutral-800"
                   >
                     🔒 {t("profile.private")}
                   </span>
@@ -255,7 +255,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
                 <>
                 <Link
                   href="/ajustes"
-                  className="rounded-full border border-neutral-300 px-5 py-2 text-sm font-bold transition hover:-translate-y-0.5 hover:bg-neutral-100 hover:shadow-hover dark:border-neutral-700 dark:hover:bg-neutral-800"
+                  className="rounded-xl border border-neutral-300 px-5 py-2 text-sm font-bold transition hover:-translate-y-0.5 hover:bg-neutral-100 hover:shadow-hover dark:border-neutral-700 dark:hover:bg-neutral-800"
                 >
                   {t("profile.edit")}
                 </Link>
@@ -268,7 +268,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
                   {user && !iBlocked && (
                     <Link
                       href={`/mensajes/${profile.username}`}
-                      className="rounded-full border border-neutral-300 px-5 py-2 text-sm font-bold transition hover:-translate-y-0.5 hover:bg-neutral-100 hover:shadow-hover dark:border-neutral-700 dark:hover:bg-neutral-800"
+                      className="rounded-xl border border-neutral-300 px-5 py-2 text-sm font-bold transition hover:-translate-y-0.5 hover:bg-neutral-100 hover:shadow-hover dark:border-neutral-700 dark:hover:bg-neutral-800"
                     >
                       {t("msg.start")}
                     </Link>

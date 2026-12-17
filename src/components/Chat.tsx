@@ -86,7 +86,7 @@ function RecommendationCard({ m }: { m: ChatMessage }) {
                 if (res.ok) setState(res.already ? "already" : "added");
               })
             }
-            className="mt-auto rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white hover:bg-brand-dark disabled:opacity-70"
+            className="mt-auto rounded-xl bg-brand px-3 py-1 text-xs font-semibold text-white hover:bg-brand-dark disabled:opacity-70"
           >
             {state === "added" ? t("msg.added") : state === "already" ? t("msg.alreadyIn") : t("msg.addPending")}
           </button>
@@ -190,9 +190,9 @@ export function Chat({
   const fmt = new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" });
 
   return (
-    <div className="mx-auto flex h-[calc(100vh-11rem)] min-h-[420px] max-w-2xl flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
+    <div className="mx-auto flex h-[calc(100vh-11rem)] min-h-[420px] max-w-2xl flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
       <header className="flex items-center gap-3 border-b border-neutral-200 px-4 py-3 dark:border-neutral-800">
-        <Link href="/mensajes" aria-label={t("msg.back")} className="rounded-full px-2 py-1 text-lg hover:bg-neutral-100 dark:hover:bg-neutral-800">
+        <Link href="/mensajes" aria-label={t("msg.back")} className="rounded-xl px-2 py-1 text-lg hover:bg-neutral-100 dark:hover:bg-neutral-800">
           ←
         </Link>
         <Link href={`/u/${other.username}`} className="flex min-w-0 items-center gap-3 hover:opacity-80">
@@ -239,7 +239,7 @@ export function Chat({
               type="button"
               disabled={busy}
               onClick={() => answer(true)}
-              className="rounded-full bg-brand px-4 py-1.5 font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
+              className="rounded-xl bg-brand px-4 py-1.5 font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
             >
               {t("profile.accept")}
             </button>
@@ -247,7 +247,7 @@ export function Chat({
               type="button"
               disabled={busy}
               onClick={() => answer(false)}
-              className="rounded-full border border-neutral-300 px-4 py-1.5 font-semibold hover:bg-neutral-100 disabled:opacity-60 dark:border-neutral-700 dark:hover:bg-neutral-800"
+              className="rounded-xl border border-neutral-300 px-4 py-1.5 font-semibold hover:bg-neutral-100 disabled:opacity-60 dark:border-neutral-700 dark:hover:bg-neutral-800"
             >
               {t("profile.reject")}
             </button>
@@ -283,7 +283,7 @@ export function Chat({
               type="button"
               onClick={submit}
               disabled={busy || text.trim() === ""}
-              className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
+              className="rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
             >
               {t("msg.send")}
             </button>

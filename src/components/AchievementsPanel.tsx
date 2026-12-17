@@ -101,7 +101,7 @@ export function AchievementsPanel({ stats, own }: { stats: AchStats; own: boolea
               </div>
               <p className="mt-3 text-sm font-extrabold leading-tight">{a.name[L]}</p>
               <p
-                className={`mt-1 rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide ${
+                className={`mt-1 rounded-md px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide ${
                   tier === 3
                     ? "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-300"
                     : tier === 2
@@ -134,7 +134,7 @@ export function AchievementsPanel({ stats, own }: { stats: AchStats; own: boolea
           <button
             type="button"
             onClick={() => setAll((v) => !v)}
-            className="rounded-full border border-neutral-300 px-5 py-2 text-sm font-semibold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+            className="rounded-xl border border-neutral-300 px-5 py-2 text-sm font-semibold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
           >
             {all ? (L ? "Show less" : "Ver menos") : L ? `See all ${rows.length}` : `Ver los ${rows.length}`}
           </button>

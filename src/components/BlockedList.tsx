@@ -40,7 +40,7 @@ export function BlockedList({ people }: { people: P[] }) {
                     }
                   })
                 }
-                className="rounded-full border border-neutral-300 px-4 py-1.5 text-sm font-semibold hover:bg-neutral-100 disabled:opacity-60 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                className="rounded-xl border border-neutral-300 px-4 py-1.5 text-sm font-semibold hover:bg-neutral-100 disabled:opacity-60 dark:border-neutral-700 dark:hover:bg-neutral-800"
               >
                 {t("block.unblock")}
               </button>

@@ -56,7 +56,7 @@ export default async function ListsPage({ params }: Props) {
 
       {isOwner && (
         <details className="group">
-          <summary className="inline-block cursor-pointer rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-dark">
+          <summary className="inline-block cursor-pointer rounded-xl bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-dark">
             + {t("lists.new")}
           </summary>
           <div className="mt-3 max-w-xl">

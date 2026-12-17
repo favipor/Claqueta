@@ -42,7 +42,7 @@ export async function TogetherHero({
   );
 
   return (
-    <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-rose-500 via-fuchsia-700 to-indigo-950 p-6 text-white shadow-xl sm:p-8">
+    <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-rose-500 via-fuchsia-700 to-indigo-950 p-6 text-white shadow-xl sm:p-8">
       <div className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-amber-300/25 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-24 right-0 h-64 w-64 rounded-full bg-sky-400/20 blur-3xl" aria-hidden="true" />
       <div className="relative grid items-center gap-6 md:grid-cols-[auto_1fr]">
@@ -93,7 +93,7 @@ export async function TogetherHero({
           {compat && compat.genres.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {compat.genres.map((g) => (
-                <span key={g} className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold ring-1 ring-white/25">
+                <span key={g} className="rounded-xl bg-white/15 px-3 py-1 text-xs font-bold ring-1 ring-white/25">
                   ❤️ {genreName(g, lang)}
                 </span>
               ))}

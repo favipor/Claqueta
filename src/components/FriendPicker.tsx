@@ -42,7 +42,7 @@ export function FriendPicker({ friends, current }: { friends: PickFriend[]; curr
 
   const filtered = friends.filter((f) => !q.trim() || `${f.display_name ?? ""} ${f.username}`.toLowerCase().includes(q.trim().toLowerCase()));
   const chip = (on: boolean) =>
-    `flex shrink-0 items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 text-sm font-semibold ring-1 transition ${
+    `flex shrink-0 items-center gap-2 rounded-xl py-1.5 pl-1.5 pr-4 text-sm font-semibold ring-1 transition ${
       on ? "bg-gradient-to-r from-rose-500 to-fuchsia-600 text-white ring-transparent shadow-md shadow-fuchsia-500/30" : "bg-white ring-neutral-200 hover:-translate-y-0.5 hover:ring-brand-fg dark:bg-neutral-900 dark:ring-neutral-700"
     }`;
 
@@ -64,7 +64,7 @@ export function FriendPicker({ friends, current }: { friends: PickFriend[]; curr
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
-            className="flex items-center gap-2 rounded-full bg-neutral-100 px-4 py-2 text-sm font-semibold transition hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700"
+            className="flex items-center gap-2 rounded-xl bg-neutral-100 px-4 py-2 text-sm font-semibold transition hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4 text-brand-fg" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />

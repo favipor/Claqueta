@@ -102,7 +102,7 @@ export function QuickTrackSheet({
             role="dialog"
             aria-modal="true"
             aria-label={title}
-            className="w-full max-w-md rounded-3xl bg-white p-5 text-neutral-900 shadow-2xl dark:bg-neutral-900 dark:text-neutral-100"
+            className="w-full max-w-md rounded-2xl bg-white p-5 text-neutral-900 shadow-2xl dark:bg-neutral-900 dark:text-neutral-100"
             initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 50, opacity: 0 }}
@@ -121,7 +121,7 @@ export function QuickTrackSheet({
                 type="button"
                 onClick={onClose}
                 aria-label={t("install.close")}
-                className="self-start rounded-full px-2 text-2xl leading-none text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                className="self-start rounded-xl px-2 text-2xl leading-none text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800"
               >
                 ×
               </button>
@@ -157,7 +157,7 @@ export function QuickTrackSheet({
             <button
               type="button"
               onClick={onClose}
-              className="mt-5 w-full rounded-full bg-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-dark"
+              className="mt-5 w-full rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-dark"
             >
               {t("quick.done")}
             </button>

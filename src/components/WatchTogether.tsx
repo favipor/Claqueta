@@ -45,22 +45,22 @@ export function WatchTogether({ items, friendName, friendAvatar, friendId }: { i
     if (!rows.length) return null;
     const shown = more[id] ? rows : rows.slice(0, 10);
     const STYLE = {
-      both: "rounded-3xl bg-gradient-to-br from-rose-50 to-fuchsia-50 p-4 ring-1 ring-rose-200 dark:from-rose-950/40 dark:to-fuchsia-950/30 dark:ring-rose-900 sm:p-5",
-      friend: "rounded-3xl bg-sky-50/70 p-4 ring-1 ring-sky-100 dark:bg-sky-950/20 dark:ring-sky-900/60 sm:p-5",
-      me: "rounded-3xl bg-amber-50/70 p-4 ring-1 ring-amber-100 dark:bg-amber-950/20 dark:ring-amber-900/60 sm:p-5",
+      both: "rounded-2xl bg-gradient-to-br from-rose-50 to-fuchsia-50 p-4 ring-1 ring-rose-200 dark:from-rose-950/40 dark:to-fuchsia-950/30 dark:ring-rose-900 sm:p-5",
+      friend: "rounded-2xl bg-sky-50/70 p-4 ring-1 ring-sky-100 dark:bg-sky-950/20 dark:ring-sky-900/60 sm:p-5",
+      me: "rounded-2xl bg-amber-50/70 p-4 ring-1 ring-amber-100 dark:bg-amber-950/20 dark:ring-amber-900/60 sm:p-5",
     } as const;
     return (
       <section className={`space-y-3 ${STYLE[id]}`}>
         <h2 className="flex items-center gap-2 text-lg font-bold">
           {icon}
           {title}
-          <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-bold text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">{rows.length}</span>
+          <span className="rounded-md bg-neutral-100 px-2 py-0.5 text-xs font-bold text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">{rows.length}</span>
         </h2>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {shown.map((it) =>
             id === "both" ? (
               <div key={`${it.media_type}-${it.tmdb_id}`} className="relative space-y-2">
-                <span className="absolute -right-1.5 -top-1.5 z-10 rounded-full bg-gradient-to-r from-rose-500 to-fuchsia-500 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-white shadow-md">💞 Match</span>
+                <span className="absolute -right-1.5 -top-1.5 z-10 rounded-md bg-gradient-to-r from-rose-500 to-fuchsia-500 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-white shadow-md">💞 Match</span>
                 <TitleCard id={it.tmdb_id} type={it.media_type} title={it.title} posterPath={it.poster_path} reveal={false} />
                 <PlanButton friendId={friendId} friendName={friendName} meta={{ tmdb_id: it.tmdb_id, media_type: it.media_type, title: it.title, poster_path: it.poster_path }} />
               </div>
@@ -74,7 +74,7 @@ export function WatchTogether({ items, friendName, friendAvatar, friendId }: { i
             <button
               type="button"
               onClick={() => setMore((m) => ({ ...m, [id]: !m[id] }))}
-              className="rounded-full border border-neutral-300 px-5 py-2 text-sm font-semibold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+              className="rounded-xl border border-neutral-300 px-5 py-2 text-sm font-semibold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
             >
               {more[id] ? (L ? "Show less" : "Ver menos") : L ? `See all ${rows.length}` : `Ver las ${rows.length}`}
             </button>
@@ -89,7 +89,7 @@ export function WatchTogether({ items, friendName, friendAvatar, friendId }: { i
   return (
     <div className="space-y-8">
       {/* Ruleta */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-600 via-teal-800 to-neutral-950 p-6 text-white shadow-xl sm:p-8">
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-teal-600 via-teal-800 to-neutral-950 p-6 text-white shadow-xl sm:p-8">
         <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-amber-400/20 blur-3xl" aria-hidden="true" />
         <div className="relative grid items-center gap-6 sm:grid-cols-[1fr_auto]">
           <div>
@@ -119,7 +119,7 @@ export function WatchTogether({ items, friendName, friendAvatar, friendId }: { i
                   <div className="mt-3">
                     <PlanButton key={`${pick.tmdb_id}-${spin}`} friendId={friendId} friendName={friendName} tone="dark" meta={{ tmdb_id: pick.tmdb_id, media_type: pick.media_type, title: pick.title, poster_path: pick.poster_path }} />
                   </div>
-                  <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-sm font-semibold ring-1 ring-white/25">
+                  <p className="mt-2 inline-flex items-center gap-2 rounded-xl bg-white/15 px-3 py-1 text-sm font-semibold ring-1 ring-white/25">
                     {pick.who === "both" ? "💞 " + (L ? "You both want to watch it" : "Los dos la queréis ver") : pick.who === "friend" ? (L ? `On ${friendName}'s list` : `En la lista de ${friendName}`) : L ? "On your list" : "En tu lista"}
                   </p>
                 </motion.div>
@@ -133,7 +133,7 @@ export function WatchTogether({ items, friendName, friendAvatar, friendId }: { i
               type="button"
               onClick={roll}
               disabled={!list.length}
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-base font-extrabold text-amber-950 shadow-lg shadow-amber-500/30 transition hover:-translate-y-0.5 hover:bg-amber-300 disabled:opacity-50"
+              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-base font-extrabold text-amber-950 shadow-lg shadow-amber-500/30 transition hover:-translate-y-0.5 hover:bg-amber-300 disabled:opacity-50"
             >
               <motion.span animate={{ rotate: spin * 360 }} transition={{ duration: reduce ? 0 : 0.6 }} aria-hidden="true">
                 🎲
@@ -172,7 +172,7 @@ export function WatchTogether({ items, friendName, friendAvatar, friendId }: { i
             type="button"
             aria-pressed={kind === k}
             onClick={() => setKind(k)}
-            className={`rounded-full px-4 py-1.5 text-sm font-semibold ring-1 transition ${
+            className={`rounded-xl px-4 py-1.5 text-sm font-semibold ring-1 transition ${
               kind === k ? "bg-neutral-900 text-white ring-neutral-900 dark:bg-white dark:text-neutral-900 dark:ring-white" : "ring-neutral-300 hover:ring-neutral-500 dark:ring-neutral-700"
             }`}
           >

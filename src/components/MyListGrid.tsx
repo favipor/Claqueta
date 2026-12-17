@@ -63,7 +63,7 @@ export function MyListGrid({ rows }: { rows: ListRow[] }) {
               setStarted(true);
               setShown((n) => n + PAGE);
             }}
-            className="rounded-full bg-brand px-8 py-3 text-sm font-semibold text-white shadow transition hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg"
+            className="rounded-xl bg-brand px-8 py-3 text-sm font-semibold text-white shadow transition hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg"
           >
             {t("catalog.more")}
           </button>

@@ -44,7 +44,7 @@ export function SwipeCard({ item, onChoose, reduce, L, tabSpace = false }: { ite
       // La dirección de salida llega por «custom» desde AnimatePresence (la tarjeta que sale ya no recibe props nuevas)
       variants={{ out: (c: Choice) => (reduce ? { opacity: 0 } : { ...OUT[c ?? "skip"], opacity: 0, transition: { duration: 0.32, ease: "easeIn" } }) }}
       exit="out"
-      className="absolute inset-0 cursor-grab overflow-hidden rounded-3xl bg-neutral-800 shadow-2xl active:cursor-grabbing"
+      className="absolute inset-0 cursor-grab overflow-hidden rounded-2xl bg-neutral-800 shadow-2xl active:cursor-grabbing"
     >
       {poster && <Image src={poster} alt={item.title} fill sizes="384px" priority className="pointer-events-none object-cover" />}
       <div className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-5 pt-20 text-white ${tabSpace ? "pb-14" : ""}`}>

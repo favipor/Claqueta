@@ -97,7 +97,7 @@ export default function GuideVideoPlayer({ onClose }: { onClose: () => void }) {
               <Link
                 href="/buscar"
                 onClick={onClose}
-                className="rounded-full bg-brand px-6 py-3 text-base font-bold text-white shadow-lg hover:bg-brand-dark"
+                className="rounded-xl bg-brand px-6 py-3 text-base font-bold text-white shadow-lg hover:bg-brand-dark"
               >
                 {es ? "Buscar mi primer título" : "Find my first title"} →
               </Link>
@@ -110,7 +110,7 @@ export default function GuideVideoPlayer({ onClose }: { onClose: () => void }) {
                     m.play().catch(() => {});
                   }
                 }}
-                className="rounded-full bg-white/15 px-6 py-3 text-base font-bold ring-1 ring-white/40 hover:bg-white/25"
+                className="rounded-xl bg-white/15 px-6 py-3 text-base font-bold ring-1 ring-white/40 hover:bg-white/25"
               >
                 ↺ {es ? "Ver otra vez" : "Watch again"}
               </button>
@@ -125,7 +125,7 @@ export default function GuideVideoPlayer({ onClose }: { onClose: () => void }) {
           </p>
         )}
         <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
-          <Link href="/buscar" onClick={onClose} className="rounded-full bg-brand px-4 py-2 text-white hover:bg-brand-dark">
+          <Link href="/buscar" onClick={onClose} className="rounded-xl bg-brand px-4 py-2 text-white hover:bg-brand-dark">
             {es ? "Buscar mi primer título" : "Find my first title"} →
           </Link>
           <Link href="/guia" onClick={onClose} className="rounded px-2 py-2 underline">

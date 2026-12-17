@@ -100,7 +100,7 @@ export function TrackPanel({
               type="button"
               aria-pressed={status === s}
               onClick={() => onStatus(s)}
-              className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg ${
+              className={`rounded-xl border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg ${
                 status === s
                   ? activeColor[s]
                   : "border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
@@ -152,7 +152,7 @@ export function TrackPanel({
                   setWatchedOn(today);
                   save({ watched_on: today });
                 }}
-                className="rounded-full border border-neutral-300 px-3 py-1 text-xs font-semibold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                className="rounded-xl border border-neutral-300 px-3 py-1 text-xs font-semibold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
               >
                 {t("diary.today")}
               </button>

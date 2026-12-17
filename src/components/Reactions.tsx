@@ -58,7 +58,7 @@ export function Reactions({
           onClick={() => choose(e)}
           disabled={own}
           aria-pressed={value.mine === e}
-          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold ring-1 transition ${
+          className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-bold ring-1 transition ${
             value.mine === e
               ? "bg-brand/10 text-brand-fg ring-brand/40"
               : "bg-neutral-100 text-neutral-600 ring-transparent hover:ring-neutral-300 dark:bg-neutral-800 dark:text-neutral-300"
@@ -76,7 +76,7 @@ export function Reactions({
             aria-expanded={open}
             aria-label={t("react.add")}
             title={t("react.add")}
-            className="grid h-6 w-8 place-items-center rounded-full bg-neutral-100 text-xs text-neutral-500 transition hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700"
+            className="grid h-6 w-8 place-items-center rounded-xl bg-neutral-100 text-xs text-neutral-500 transition hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9" />
@@ -84,7 +84,7 @@ export function Reactions({
             </svg>
           </button>
           {open && (
-            <div className="absolute left-full top-1/2 z-20 ml-2 flex -translate-y-1/2 gap-1 rounded-full bg-white p-1.5 shadow-xl ring-1 ring-black/10 dark:bg-neutral-900 dark:ring-white/15">
+            <div className="absolute left-full top-1/2 z-20 ml-2 flex -translate-y-1/2 gap-1 rounded-xl bg-white p-1.5 shadow-xl ring-1 ring-black/10 dark:bg-neutral-900 dark:ring-white/15">
               {EMOJIS.map((e, i) => (
                 <button
                   key={e}

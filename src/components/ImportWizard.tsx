@@ -233,7 +233,7 @@ export function ImportWizard() {
               <button
                 type="button"
                 onClick={() => setShowAll((v) => !v)}
-                className="rounded-full border border-neutral-300 px-4 py-1.5 text-sm font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                className="rounded-xl border border-neutral-300 px-4 py-1.5 text-sm font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
               >
                 {showAll ? t("imp.showReview") : t("imp.showAll")}
               </button>
@@ -241,7 +241,7 @@ export function ImportWizard() {
                 type="button"
                 onClick={runImport}
                 disabled={items.length === 0}
-                className="rounded-full bg-brand px-6 py-2 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-hover disabled:opacity-50"
+                className="rounded-xl bg-brand px-6 py-2 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-hover disabled:opacity-50"
               >
                 {t("imp.start")} ({items.length})
               </button>
@@ -326,7 +326,7 @@ export function ImportWizard() {
           )}
           <Link
             href="/mi-lista"
-            className="inline-block rounded-full bg-brand px-6 py-2 text-sm font-bold text-white hover:bg-brand-dark"
+            className="inline-block rounded-xl bg-brand px-6 py-2 text-sm font-bold text-white hover:bg-brand-dark"
           >
             {t("imp.goList")}
           </Link>

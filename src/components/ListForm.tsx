@@ -78,7 +78,7 @@ export function ListForm({
           {VISIBILITIES.map((v) => (
             <label
               key={v}
-              className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+              className={`cursor-pointer rounded-xl border px-4 py-1.5 text-sm font-medium transition-colors ${
                 visibility === v
                   ? "border-brand bg-brand text-white"
                   : "border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
@@ -107,7 +107,7 @@ export function ListForm({
         <button
           type="submit"
           disabled={busy || name.trim() === ""}
-          className="rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
+          className="rounded-xl bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
         >
           {listId ? t("lists.save") : t("lists.create")}
         </button>
@@ -115,7 +115,7 @@ export function ListForm({
           <button
             type="button"
             onClick={onDone}
-            className="rounded-full px-4 py-2 text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/10"
+            className="rounded-xl px-4 py-2 text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/10"
           >
             {t("cm.cancel")}
           </button>

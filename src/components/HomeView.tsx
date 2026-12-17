@@ -133,7 +133,7 @@ export async function HomeView({ kind }: { kind: CatalogKind }) {
             <SearchBox
               dark
               className="mx-auto mt-6 max-w-xl"
-              inputClassName="w-full rounded-full bg-white px-5 py-3 text-neutral-900 shadow-lg outline-none focus-visible:ring-4 focus-visible:ring-white/50"
+              inputClassName="w-full rounded-xl bg-white px-5 py-3 text-neutral-900 shadow-lg outline-none focus-visible:ring-4 focus-visible:ring-white/50"
             />
             <div className="mt-5 flex flex-wrap justify-center gap-3">
               <HeroLink href="/peliculas" active={kind === "movie"} icon={<FilmIcon className="h-6 w-6" />}>

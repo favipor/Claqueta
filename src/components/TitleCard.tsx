@@ -114,7 +114,7 @@ export function TitleCard({
             </div>
           )}
           {shownStatus && (
-            <span className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-xs font-semibold text-white shadow ${badgeColor[shownStatus]}`}>
+            <span className={`absolute left-2 top-2 rounded-md px-2 py-0.5 text-xs font-semibold text-white shadow ${badgeColor[shownStatus]}`}>
               {t(`status.${shownStatus}` as const)}
             </span>
           )}
@@ -123,7 +123,7 @@ export function TitleCard({
             <div className="absolute right-2 top-2 flex flex-col items-end gap-1">
               {shownRating !== null && (
                 <span
-                  className="flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-xs font-bold text-white shadow ring-1 ring-white/30"
+                  className="flex items-center gap-1 rounded-md bg-brand px-2 py-0.5 text-xs font-bold text-white shadow ring-1 ring-white/30"
                   title={`${t("card.yourRating")}: ${shownRating}`}
                   aria-label={`${t("card.yourRating")}: ${shownRating}`}
                 >
@@ -136,7 +136,7 @@ export function TitleCard({
               )}
               {!!tmdbRating && (
                 <span
-                  className="flex items-center gap-1 rounded-full bg-black/75 px-2 py-0.5 text-xs font-bold text-white shadow backdrop-blur-sm"
+                  className="flex items-center gap-1 rounded-md bg-black/75 px-2 py-0.5 text-xs font-bold text-white shadow backdrop-blur-sm"
                   title={`${t("card.tmdbRating")}: ${tmdbRating.toFixed(1)}`}
                   aria-label={`${t("card.tmdbRating")}: ${tmdbRating.toFixed(1)}`}
                 >

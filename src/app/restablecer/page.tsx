@@ -60,7 +60,7 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md rounded-3xl border border-neutral-200 bg-white p-6 shadow-xl shadow-black/5 dark:border-neutral-800 dark:bg-neutral-900 sm:p-10">
+    <div className="mx-auto max-w-md rounded-2xl border border-neutral-200 bg-white p-6 shadow-xl shadow-black/5 dark:border-neutral-800 dark:bg-neutral-900 sm:p-10">
       <Link href="/" className="mb-6 inline-flex items-center gap-2 text-xl font-extrabold text-brand-fg">
         <ClapperIcon className="h-7 w-7" />
         Claqueta

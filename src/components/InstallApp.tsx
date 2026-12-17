@@ -93,7 +93,7 @@ export function InstallButton({ compact = false }: { compact?: boolean }) {
         onClick={install}
         aria-label={t("install.cta")}
         title={t("install.title")}
-        className={`group relative flex shrink-0 items-center gap-1.5 overflow-hidden rounded-full bg-gradient-to-r from-amber-400 to-orange-500 font-bold text-neutral-950 shadow-md transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg ${
+        className={`group relative flex shrink-0 items-center gap-1.5 overflow-hidden rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 font-bold text-neutral-950 shadow-md transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg ${
           compact ? "h-9 w-9 justify-center text-sm xl:w-auto xl:px-3.5" : "px-3.5 py-1.5 text-sm"
         }`}
       >
@@ -136,7 +136,7 @@ function InstallHelp({ open, onClose, ios }: { open: boolean; onClose: () => voi
             role="dialog"
             aria-modal="true"
             aria-label={ios ? t("install.iosTitle") : t("install.title")}
-            className="w-full max-w-sm rounded-3xl bg-white p-6 text-neutral-900 shadow-2xl dark:bg-neutral-900 dark:text-neutral-100"
+            className="w-full max-w-sm rounded-2xl bg-white p-6 text-neutral-900 shadow-2xl dark:bg-neutral-900 dark:text-neutral-100"
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}
@@ -174,7 +174,7 @@ function InstallHelp({ open, onClose, ios }: { open: boolean; onClose: () => voi
             <button
               type="button"
               onClick={onClose}
-              className="mt-5 w-full rounded-full bg-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-dark"
+              className="mt-5 w-full rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-dark"
             >
               {t("install.close")}
             </button>

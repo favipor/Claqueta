@@ -167,7 +167,7 @@ export default async function TitlePage({ params }: Props) {
   return (
     <article className="space-y-12">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl bg-neutral-900">
+        <div className="relative overflow-hidden rounded-2xl bg-neutral-900">
           {backdrop && <ParallaxBackdrop src={backdrop} />}
           <TitleReactions reactions={reactions} />
           <div className="relative flex flex-col gap-6 p-6 text-white sm:flex-row sm:p-10">
@@ -187,7 +187,7 @@ export default async function TitlePage({ params }: Props) {
               {d.tagline && <p className="italic text-white/70">{d.tagline}</p>}
               <div className="flex flex-wrap gap-2">
                 {d.genres.map((g) => (
-                  <span key={g.id} className="rounded-full bg-white/15 px-3 py-0.5 text-xs">
+                  <span key={g.id} className="rounded-md bg-white/15 px-3 py-0.5 text-xs">
                     {g.name}
                   </span>
                 ))}

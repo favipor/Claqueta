@@ -121,7 +121,7 @@ export function RandomPick() {
                   role="dialog"
                   aria-modal="true"
                   aria-label={t("pick.title")}
-                  className="w-full max-w-sm rounded-3xl bg-white p-5 text-neutral-900 shadow-2xl dark:bg-neutral-900 dark:text-neutral-100"
+                  className="w-full max-w-sm rounded-2xl bg-white p-5 text-neutral-900 shadow-2xl dark:bg-neutral-900 dark:text-neutral-100"
                   initial={{ y: 40, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   exit={{ y: 40, opacity: 0 }}
@@ -137,7 +137,7 @@ export function RandomPick() {
                       type="button"
                       onClick={() => setOpen(false)}
                       aria-label={t("install.close")}
-                      className="rounded-full px-2 text-2xl leading-none text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                      className="rounded-xl px-2 text-2xl leading-none text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800"
                     >
                       ×
                     </button>
@@ -181,7 +181,7 @@ export function RandomPick() {
                         <ClockIcon className="h-4 w-4 text-brand-fg" />
                         {t("pick.length")}
                       </span>
-                      <span className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-bold text-brand-fg">{t(`pick.len.${length}` as const)}</span>
+                      <span className="rounded-md bg-brand/10 px-2 py-0.5 text-xs font-bold text-brand-fg">{t(`pick.len.${length}` as const)}</span>
                     </label>
                     <input
                       id="pick-length"
@@ -245,7 +245,7 @@ export function RandomPick() {
                       type="button"
                       onClick={roll}
                       disabled={pool.length < 2}
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 px-4 py-2.5 text-sm font-bold hover:bg-neutral-100 disabled:opacity-40 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-300 px-4 py-2.5 text-sm font-bold hover:bg-neutral-100 disabled:opacity-40 dark:border-neutral-700 dark:hover:bg-neutral-800"
                     >
                       <DiceIcon className="h-4 w-4" />
                       {t("pick.again")}
@@ -254,7 +254,7 @@ export function RandomPick() {
                       <Link
                         href={`/titulo/${pick.media_type}/${pick.tmdb_id}`}
                         onClick={() => setOpen(false)}
-                        className="inline-flex items-center justify-center rounded-full bg-brand px-4 py-2.5 text-sm font-bold text-white shadow hover:bg-brand-dark"
+                        className="inline-flex items-center justify-center rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white shadow hover:bg-brand-dark"
                       >
                         {t("pick.go")}
                       </Link>

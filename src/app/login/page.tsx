@@ -121,7 +121,7 @@ export default function LoginPage() {
   const heading = mode === "signin" ? ["auth.welcome", "auth.welcomeSub"] : mode === "signup" ? ["auth.join", "auth.joinSub"] : ["auth.forgotTitle", "auth.forgotSub"];
 
   return (
-    <div className="mx-auto grid max-w-4xl overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-xl shadow-black/5 dark:border-neutral-800 dark:bg-neutral-900 md:grid-cols-[1fr_1.1fr]">
+    <div className="mx-auto grid max-w-4xl overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xl shadow-black/5 dark:border-neutral-800 dark:bg-neutral-900 md:grid-cols-[1fr_1.1fr]">
       {/* Panel de bienvenida (solo en pantallas anchas) */}
       <aside className="relative hidden overflow-hidden bg-gradient-to-br from-teal-600 via-teal-800 to-neutral-950 p-10 text-white md:flex md:flex-col md:justify-between">
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-teal-300/25 blur-3xl" aria-hidden="true" />

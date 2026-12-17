@@ -118,7 +118,7 @@ export function NavbarClient({ account }: { account: Account | null }) {
   const isActive = (href: string) => pathname === href || (href === "/actividad" && (pathname === "/descubrir" || pathname === "/juntos" || pathname === "/retos"));
 
   const searchClass =
-    "w-full rounded-full border border-neutral-300 bg-neutral-100 px-4 py-1.5 text-sm outline-none focus:border-brand-fg dark:border-neutral-700 dark:bg-neutral-900";
+    "w-full rounded-xl border border-neutral-300 bg-neutral-100 px-4 py-1.5 text-sm outline-none focus:border-brand-fg dark:border-neutral-700 dark:bg-neutral-900";
 
   const langBtn = (
     <button onClick={toggleLang} className={`${btn} hidden sm:block`} aria-label={t("nav.lang")}>
@@ -164,7 +164,7 @@ export function NavbarClient({ account }: { account: Account | null }) {
             </svg>
           </Link>
           {/* Pastilla de navegación: el resaltado teal se desliza hasta la sección activa */}
-          <div className="mr-1 hidden items-center gap-0.5 rounded-full bg-neutral-200/70 p-1 lg:flex dark:bg-neutral-800/80">
+          <div className="mr-1 hidden items-center gap-0.5 rounded-xl bg-neutral-200/70 p-1 lg:flex dark:bg-neutral-800/80">
             {links.map(({ href, label, Icon }) => {
               const active = isActive(href);
               return (
@@ -172,7 +172,7 @@ export function NavbarClient({ account }: { account: Account | null }) {
                   key={href}
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-fg ${
+                  className={`relative flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-fg ${
                     active
                       ? "text-white"
                       : "text-neutral-700 hover:bg-white hover:text-brand-fg hover:shadow-sm hover:ring-1 hover:ring-black/5 dark:text-neutral-200 dark:hover:bg-neutral-700 dark:hover:text-white dark:hover:ring-white/10"
@@ -181,7 +181,7 @@ export function NavbarClient({ account }: { account: Account | null }) {
                   {active && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 rounded-full bg-brand shadow"
+                      className="absolute inset-0 rounded-lg bg-brand shadow"
                       transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 32 }}
                     />
                   )}
@@ -197,7 +197,7 @@ export function NavbarClient({ account }: { account: Account | null }) {
               {account && !account.username && (
                 <Link
                   href="/bienvenida"
-                  className="hidden rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-neutral-950 shadow hover:bg-amber-400 sm:inline-block"
+                  className="hidden rounded-xl bg-amber-500 px-3 py-1 text-xs font-bold text-neutral-950 shadow hover:bg-amber-400 sm:inline-block"
                 >
                   {t("onb.pill")}
                 </Link>
@@ -279,7 +279,7 @@ export function NavbarClient({ account }: { account: Account | null }) {
                             <ShieldIcon className="h-4 w-4" />
                             <span className="flex-1">Admin</span>
                             {account.openReports > 0 && (
-                              <span className="rounded-full bg-red-500 px-1.5 py-0.5 text-xs font-bold text-white">
+                              <span className="rounded-md bg-red-500 px-1.5 py-0.5 text-xs font-bold text-white">
                                 {account.openReports}
                               </span>
                             )}
@@ -298,7 +298,7 @@ export function NavbarClient({ account }: { account: Account | null }) {
               {langBtn}
               <Link
               href="/login"
-              className="group ml-1 flex items-center gap-1.5 rounded-full bg-gradient-to-r from-brand to-teal-800 px-5 py-2 text-sm font-bold text-white shadow-md transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg"
+              className="group ml-1 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-brand to-teal-800 px-5 py-2 text-sm font-bold text-white shadow-md transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg"
             >
               {t("nav.login")}
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

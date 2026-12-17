@@ -100,7 +100,7 @@ export function BannerEditor({ current, username, displayName, avatarUrl }: { cu
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="rounded-full border border-neutral-300 px-5 py-2 text-sm font-bold transition hover:-translate-y-0.5 hover:bg-neutral-100 hover:shadow-hover dark:border-neutral-700 dark:hover:bg-neutral-800"
+        className="rounded-xl border border-neutral-300 px-5 py-2 text-sm font-bold transition hover:-translate-y-0.5 hover:bg-neutral-100 hover:shadow-hover dark:border-neutral-700 dark:hover:bg-neutral-800"
       >
         🎨 {L ? "Customise card" : "Personalizar tarjeta"}
       </button>
@@ -124,7 +124,7 @@ export function BannerEditor({ current, username, displayName, avatarUrl }: { cu
                   initial={reduce ? { opacity: 0 } : { y: 40, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   exit={reduce ? { opacity: 0 } : { y: 40, opacity: 0 }}
-                  className="flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-white text-neutral-900 shadow-2xl sm:rounded-3xl dark:bg-neutral-900 dark:text-neutral-100"
+                  className="flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl bg-white text-neutral-900 shadow-2xl sm:rounded-2xl dark:bg-neutral-900 dark:text-neutral-100"
                 >
                   <div className="flex items-center justify-between px-5 pb-2 pt-4">
                     <h2 className="text-lg font-extrabold">🎨 {L ? "Your card" : "Tu tarjeta"}</h2>
@@ -135,7 +135,7 @@ export function BannerEditor({ current, username, displayName, avatarUrl }: { cu
 
                   <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4">
                     {/* Vista previa: así te ve la gente en Descubrir gente */}
-                    <div className="mx-auto w-full max-w-[18rem] overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-md dark:border-neutral-800 dark:bg-neutral-900">
+                    <div className="mx-auto w-full max-w-[18rem] overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-md dark:border-neutral-800 dark:bg-neutral-900">
                       <div className="relative h-24 overflow-hidden">
                         <BannerBg banner={value} username={username} />
                         <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-black/45" aria-hidden="true" />

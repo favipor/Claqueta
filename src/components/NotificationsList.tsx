@@ -147,7 +147,7 @@ export function NotificationsList({ items }: { items: NotifItem[] }) {
                     type="button"
                     disabled={busy}
                     onClick={() => answer(n, true)}
-                    className="rounded-full bg-brand px-4 py-1.5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
+                    className="rounded-xl bg-brand px-4 py-1.5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
                   >
                     {t("profile.accept")}
                   </button>
@@ -155,7 +155,7 @@ export function NotificationsList({ items }: { items: NotifItem[] }) {
                     type="button"
                     disabled={busy}
                     onClick={() => answer(n, false)}
-                    className="rounded-full border border-neutral-300 px-4 py-1.5 text-sm font-semibold hover:bg-neutral-100 disabled:opacity-60 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                    className="rounded-xl border border-neutral-300 px-4 py-1.5 text-sm font-semibold hover:bg-neutral-100 disabled:opacity-60 dark:border-neutral-700 dark:hover:bg-neutral-800"
                   >
                     {t("profile.reject")}
                   </button>

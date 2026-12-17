@@ -143,7 +143,7 @@ function Composer({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-full border border-neutral-300 px-4 py-1.5 text-sm hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+            className="rounded-xl border border-neutral-300 px-4 py-1.5 text-sm hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
           >
             {t("cm.cancel")}
           </button>
@@ -152,7 +152,7 @@ function Composer({
           type="button"
           onClick={submit}
           disabled={busy || body.trim() === ""}
-          className="rounded-full bg-brand px-5 py-1.5 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:opacity-50"
+          className="rounded-xl bg-brand px-5 py-1.5 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:opacity-50"
         >
           {submitLabel}
         </button>
@@ -248,7 +248,7 @@ function Message({
           {c.visibility !== "publico" && (
             <span
               title={t(`cm.vis.${c.visibility}` as const)}
-              className="rounded-full bg-neutral-200 px-2 py-0.5 text-xs dark:bg-neutral-800"
+              className="rounded-md bg-neutral-200 px-2 py-0.5 text-xs dark:bg-neutral-800"
             >
               {VIS_ICON[c.visibility]} {t(`cm.vis.${c.visibility}` as const)}
             </span>
@@ -342,14 +342,14 @@ function Message({
               <button
                 type="button"
                 onClick={sendReport}
-                className="rounded-full bg-red-600 px-4 py-1 text-xs font-semibold text-white hover:bg-red-700"
+                className="rounded-xl bg-red-600 px-4 py-1 text-xs font-semibold text-white hover:bg-red-700"
               >
                 {t("cm.reportSend")}
               </button>
               <button
                 type="button"
                 onClick={() => setReporting(false)}
-                className="rounded-full border border-neutral-300 px-4 py-1 text-xs dark:border-neutral-700"
+                className="rounded-xl border border-neutral-300 px-4 py-1 text-xs dark:border-neutral-700"
               >
                 {t("cm.cancel")}
               </button>
@@ -534,7 +534,7 @@ export function Conversation({
             type="button"
             onClick={loadMore}
             disabled={loadingMore}
-            className="rounded-full border border-neutral-300 px-5 py-2 text-sm font-medium hover:bg-neutral-100 disabled:opacity-60 dark:border-neutral-700 dark:hover:bg-neutral-800"
+            className="rounded-xl border border-neutral-300 px-5 py-2 text-sm font-medium hover:bg-neutral-100 disabled:opacity-60 dark:border-neutral-700 dark:hover:bg-neutral-800"
           >
             {loadingMore ? t("catalog.loading") : t("cm.loadMore")}
           </button>

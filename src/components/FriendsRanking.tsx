@@ -27,7 +27,7 @@ export async function FriendsRanking({ hidden, posters = [] }: { hidden: boolean
     [r.episodes ? (L ? `${r.episodes} ep.` : `${r.episodes} cap.`) : null, r.movies ? (L ? `${r.movies} movies` : `${r.movies} pelis`) : null].filter(Boolean).join(" · ") || "—";
 
   return (
-    <section className="relative flex min-h-0 flex-col overflow-hidden rounded-3xl bg-neutral-950 p-5 text-white shadow-lg ring-1 ring-white/10 lg:flex-1 lg:basis-0">
+    <section className="relative flex min-h-0 flex-col overflow-hidden rounded-2xl bg-neutral-950 p-5 text-white shadow-lg ring-1 ring-white/10 lg:flex-1 lg:basis-0">
       {/* Fondo: carátulas de lo que ven tus amigos, inclinadas y con un velo de color */}
       <div className="pointer-events-none absolute -inset-10 flex -rotate-6 flex-wrap gap-2 opacity-40" aria-hidden="true">
         {posters.concat(posters).slice(0, 16).map((p, i) => (

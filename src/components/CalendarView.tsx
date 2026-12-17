@@ -27,16 +27,16 @@ function KindBadge({ kind }: { kind: CalEvent["kind"] }) {
   const { t, lang } = useI18n();
   if (kind === "plan")
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
+      <span className="inline-flex items-center gap-1 rounded-md bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
         💞 {lang === "en" ? "Plan" : "Plan"}
       </span>
     );
   return kind === "release" ? (
-    <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+    <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
       📅 {t("cal.release")}
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
+    <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
       ✓ {t("cal.seen")}
     </span>
   );
@@ -180,7 +180,7 @@ export function CalendarView({
               ›
             </button>
             {!todayKey.startsWith(monthKey) && (
-              <button type="button" onClick={() => go({ mes: todayKey.slice(0, 7) })} className="ml-1 rounded-full border border-neutral-300 px-3 py-1 text-xs font-semibold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800">
+              <button type="button" onClick={() => go({ mes: todayKey.slice(0, 7) })} className="ml-1 rounded-xl border border-neutral-300 px-3 py-1 text-xs font-semibold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800">
                 {t("cal.today")}
               </button>
             )}

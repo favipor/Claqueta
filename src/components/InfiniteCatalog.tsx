@@ -15,7 +15,7 @@ const SORT_OPTIONS: SortKey[] = ["popularity", "rating", "rating_low", "recent",
 const SWITCH =
   "relative h-6 w-11 shrink-0 rounded-full bg-neutral-300 transition-colors peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand-fg peer-focus-visible:ring-offset-2 dark:bg-neutral-700 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-5";
 const CHOOSE =
-  "shrink-0 rounded-full border border-dashed border-neutral-400 px-3 py-1.5 text-sm font-semibold text-neutral-600 hover:border-brand-fg hover:text-brand-fg dark:text-neutral-300";
+  "shrink-0 rounded-xl border border-dashed border-neutral-400 px-3 py-1.5 text-sm font-semibold text-neutral-600 hover:border-brand-fg hover:text-brand-fg dark:text-neutral-300";
 
 const PAGE = 20; // títulos que se muestran de golpe
 const keyOf = (i: TmdbItem) => `${i.media_type}-${i.id}`;
@@ -381,7 +381,7 @@ export function InfiniteCatalog({
               setStarted(true);
               more();
             }}
-            className="rounded-full bg-brand px-8 py-3 text-sm font-semibold text-white shadow transition hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-hover disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg"
+            className="rounded-xl bg-brand px-8 py-3 text-sm font-semibold text-white shadow transition hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-hover disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg"
           >
             {t("catalog.more")}
           </button>

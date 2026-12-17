@@ -33,7 +33,7 @@ export default async function ConnectionsPage({ params, searchParams }: Props) {
 
   const base = `/u/${profile.username}`;
   const tab = (active: boolean) =>
-    `rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+    `rounded-xl border px-4 py-1.5 text-sm font-medium transition-colors ${
       active
         ? "border-brand bg-brand text-white"
         : "border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"

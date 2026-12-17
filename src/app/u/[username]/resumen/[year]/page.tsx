@@ -56,7 +56,7 @@ export default async function YearPage({ params }: Props) {
           key={y}
           href={`/u/${profile.username}/resumen/${y}`}
           aria-current={y === year ? "page" : undefined}
-          className={`rounded-full px-4 py-1.5 text-sm font-bold transition ${
+          className={`rounded-xl px-4 py-1.5 text-sm font-bold transition ${
             y === year ? "bg-white text-teal-900 shadow" : "bg-white/15 text-white hover:bg-white/25"
           }`}
         >
@@ -78,7 +78,7 @@ export default async function YearPage({ params }: Props) {
     return shell(
       <div className="space-y-6 py-16 text-center">
         <p className="text-lg text-white/80">{t("year.private")}</p>
-        <Link href={`/u/${profile.username}`} className="inline-block rounded-full bg-white px-5 py-2.5 text-sm font-bold text-teal-900">
+        <Link href={`/u/${profile.username}`} className="inline-block rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-teal-900">
           {t("year.backProfile")}
         </Link>
       </div>
@@ -93,7 +93,7 @@ export default async function YearPage({ params }: Props) {
     new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es-ES", { month: "long" }).format(new Date(Date.UTC(2024, m - 1, 15)));
 
   const tile = (value: number, label: string, sub?: string) => (
-    <div className="rounded-3xl bg-white/10 p-5 ring-1 ring-white/15 backdrop-blur">
+    <div className="rounded-2xl bg-white/10 p-5 ring-1 ring-white/15 backdrop-blur">
       <p className="text-4xl font-extrabold tabular-nums sm:text-5xl">
         <CountUp value={value} />
       </p>
@@ -120,11 +120,11 @@ export default async function YearPage({ params }: Props) {
       </header>
 
       {nothing ? (
-        <p className="rounded-3xl bg-white/10 p-8 text-center text-white/85">{t("year.empty")}</p>
+        <p className="rounded-2xl bg-white/10 p-8 text-center text-white/85">{t("year.empty")}</p>
       ) : (
         <>
           <Reveal>
-            <section className="rounded-[2rem] bg-white/10 p-8 text-center ring-1 ring-white/15 backdrop-blur">
+            <section className="rounded-2xl bg-white/10 p-8 text-center ring-1 ring-white/15 backdrop-blur">
               <p className="text-sm font-bold uppercase tracking-widest text-teal-200">{t("year.hoursLabel")}</p>
               <p className="mt-2 text-7xl font-extrabold tabular-nums sm:text-8xl">
                 <CountUp value={hours} />
@@ -140,7 +140,7 @@ export default async function YearPage({ params }: Props) {
               {tile(s.movies, t("year.movies"), `${Math.round(s.movie_minutes / 60)} h`)}
               {tile(s.series, t("year.series"))}
               {tile(s.episodes, t("year.episodes"), `${Math.round(s.tv_minutes / 60)} h`)}
-              <div className="rounded-3xl bg-white/10 p-5 ring-1 ring-white/15 backdrop-blur">
+              <div className="rounded-2xl bg-white/10 p-5 ring-1 ring-white/15 backdrop-blur">
                 <p className="text-4xl font-extrabold tabular-nums sm:text-5xl">
                   {s.avg_rating !== null ? String(s.avg_rating).replace(".", lang === "en" ? "." : ",") : "–"}
                 </p>
@@ -155,7 +155,7 @@ export default async function YearPage({ params }: Props) {
           <div className="grid gap-4 md:grid-cols-2">
             {s.genres.length > 0 && (
               <Reveal>
-                <section className="h-full rounded-3xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur">
+                <section className="h-full rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur">
                   <h2 className="mb-4 text-sm font-bold uppercase tracking-widest text-teal-200">{t("year.genres")}</h2>
                   <ol className="space-y-3">
                     {s.genres.map((g, i) => (
@@ -172,7 +172,7 @@ export default async function YearPage({ params }: Props) {
               </Reveal>
             )}
             <Reveal>
-              <section className="h-full rounded-3xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur">
+              <section className="h-full rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur">
                 <h2 className="mb-1 text-sm font-bold uppercase tracking-widest text-teal-200">{t("year.months")}</h2>
                 {best && (
                   <p className="mb-4 text-sm text-white/80">
@@ -199,7 +199,7 @@ export default async function YearPage({ params }: Props) {
                             <span className="absolute left-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-white text-xs font-extrabold text-teal-900 shadow">
                               {i + 1}
                             </span>
-                            <span className="absolute bottom-2 right-2 rounded-full bg-black/75 px-2 py-0.5 text-xs font-bold">
+                            <span className="absolute bottom-2 right-2 rounded-md bg-black/75 px-2 py-0.5 text-xs font-bold">
                               <span className="text-amber-400">★</span> {it.rating}
                             </span>
                           </div>
@@ -218,7 +218,7 @@ export default async function YearPage({ params }: Props) {
       <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
         {summary && <StoryShare url={`/u/${profile.username}/resumen/${year}/historia`} fileName={`claqueta-${year}.png`} />}
         <ShareButton title={`${isOwner ? t("year.titleMine") : t("year.titleOther")} ${year} · Claqueta`} text={`${hours} h ${t("year.shareText")}`} />
-        <Link href={`/u/${profile.username}`} className="rounded-full bg-white/15 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/25">
+        <Link href={`/u/${profile.username}`} className="rounded-xl bg-white/15 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/25">
           {t("year.backProfile")}
         </Link>
       </div>

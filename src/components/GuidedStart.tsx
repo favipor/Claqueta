@@ -106,7 +106,7 @@ export function GuidedStart({ pool: initialPool, username, direct = false }: { p
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 20, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          className="overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-black/5 dark:bg-neutral-900 dark:ring-white/10"
+          className="overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5 dark:bg-neutral-900 dark:ring-white/10"
         >
           <div className="relative h-44 overflow-hidden bg-gradient-to-br from-teal-500 via-teal-700 to-neutral-950">
             <div className="absolute inset-0 flex -rotate-6 scale-125 gap-3 opacity-40">
@@ -117,7 +117,7 @@ export function GuidedStart({ pool: initialPool, username, direct = false }: { p
               ))}
             </div>
             <div className="absolute inset-0 grid place-items-center">
-              <span className="grid h-20 w-20 place-items-center rounded-3xl bg-white/15 text-white ring-1 ring-white/30 backdrop-blur">
+              <span className="grid h-20 w-20 place-items-center rounded-2xl bg-white/15 text-white ring-1 ring-white/30 backdrop-blur">
                 <ClapperIcon className="h-11 w-11" />
               </span>
             </div>
@@ -146,7 +146,7 @@ export function GuidedStart({ pool: initialPool, username, direct = false }: { p
   // ---------- Hecho: paso al recorrido ----------
   if (stage === "done" || !current) {
     return (
-      <div className="mx-auto max-w-md overflow-hidden rounded-3xl bg-white text-center shadow-2xl ring-1 ring-black/5 dark:bg-neutral-900 dark:ring-white/10">
+      <div className="mx-auto max-w-md overflow-hidden rounded-2xl bg-white text-center shadow-2xl ring-1 ring-black/5 dark:bg-neutral-900 dark:ring-white/10">
         <div className="bg-gradient-to-br from-teal-500 via-teal-700 to-neutral-950 px-8 pb-8 pt-10 text-white">
           <motion.div initial={reduce ? false : { scale: 0.4, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 200, damping: 12 }} className="text-6xl" aria-hidden="true">
             🎉
@@ -201,14 +201,14 @@ export function GuidedStart({ pool: initialPool, username, direct = false }: { p
             ))}
           </div>
         </div>
-        <button type="button" onClick={() => setStage("done")} className="rounded-full px-3 py-1.5 text-sm font-semibold text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:hover:bg-neutral-800 dark:hover:text-white">
+        <button type="button" onClick={() => setStage("done")} className="rounded-xl px-3 py-1.5 text-sm font-semibold text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:hover:bg-neutral-800 dark:hover:text-white">
           {L ? "Skip" : "Saltar"}
         </button>
       </div>
 
       <div className="relative aspect-[2/3] w-full">
         {next?.poster_path && (
-          <div className="absolute inset-0 translate-y-3 scale-[.94] overflow-hidden rounded-3xl opacity-60 shadow-lg" aria-hidden="true">
+          <div className="absolute inset-0 translate-y-3 scale-[.94] overflow-hidden rounded-2xl opacity-60 shadow-lg" aria-hidden="true">
             <Image src={img(next.poster_path, "w500")!} alt="" fill sizes="384px" className="object-cover" />
           </div>
         )}

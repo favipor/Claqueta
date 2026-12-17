@@ -76,7 +76,7 @@ export function SeasonsTracker({
             type="button"
             onClick={() => setShowSpecials((v) => !v)}
             aria-pressed={showSpecials}
-            className="rounded-full border border-neutral-300 px-3 py-1 text-xs font-medium hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-fg dark:border-neutral-700 dark:hover:bg-neutral-800"
+            className="rounded-xl border border-neutral-300 px-3 py-1 text-xs font-medium hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-fg dark:border-neutral-700 dark:hover:bg-neutral-800"
           >
             {showSpecials ? t("tv.hideSpecials") : t("tv.showSpecials")}
           </button>
@@ -127,7 +127,7 @@ export function SeasonsTracker({
                       disabled={busy}
                       aria-pressed={status === st}
                       onClick={() => onSeason(sn, st)}
-                      className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg disabled:opacity-60 ${
+                      className={`rounded-xl border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg disabled:opacity-60 ${
                         status === st
                           ? activeColor[st]
                           : "border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
@@ -207,7 +207,7 @@ export function SeasonsTracker({
                                     type="button"
                                     disabled={busy}
                                     onClick={() => onUntil(sn, ep.episode_number)}
-                                    className="shrink-0 rounded-full border border-neutral-300 px-2.5 py-0.5 text-xs hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-fg disabled:opacity-60 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                                    className="shrink-0 rounded-md border border-neutral-300 px-2.5 py-0.5 text-xs hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-fg disabled:opacity-60 dark:border-neutral-700 dark:hover:bg-neutral-800"
                                   >
                                     {t("tv.markUntil")}
                                   </button>

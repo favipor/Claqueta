@@ -85,13 +85,13 @@ export function ActivityFeed({ initial, myUsername }: { initial: ActivityRow[]; 
         <p className="mt-2 font-semibold">{t("act.empty")}</p>
         <p className="mt-1 text-sm text-neutral-500">{t("act.emptyHint")}</p>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
-          <Link href="/descubrir" className="rounded-full bg-brand px-5 py-2 text-sm font-bold text-white hover:bg-brand-dark">
+          <Link href="/descubrir" className="rounded-xl bg-brand px-5 py-2 text-sm font-bold text-white hover:bg-brand-dark">
             {t("act.findPeople")}
           </Link>
           {myUsername && (
             <Link
               href={`/invitar/${myUsername}`}
-              className="rounded-full border border-neutral-300 px-5 py-2 text-sm font-bold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+              className="rounded-xl border border-neutral-300 px-5 py-2 text-sm font-bold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
             >
               <svg viewBox="0 0 24 24" className="mr-1.5 inline h-4 w-4 align-[-3px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="9" cy="8" r="4" />
@@ -133,7 +133,7 @@ export function ActivityFeed({ initial, myUsername }: { initial: ActivityRow[]; 
                     {r.title}
                   </Link>
                   {r.rating !== null && (
-                    <span className="ml-1.5 inline-flex items-center gap-0.5 rounded-full bg-black/80 px-1.5 py-0.5 align-middle text-[11px] font-bold text-white">
+                    <span className="ml-1.5 inline-flex items-center gap-0.5 rounded-md bg-black/80 px-1.5 py-0.5 align-middle text-[11px] font-bold text-white">
                       <span className="text-amber-400">★</span>
                       {Number(r.rating)}
                     </span>

@@ -71,12 +71,12 @@ export default async function TogetherPage({ searchParams }: { searchParams: Pro
       </div>
 
       {friends.length === 0 ? (
-        <div className="rounded-3xl bg-gradient-to-br from-rose-500 via-fuchsia-700 to-indigo-950 p-10 text-center text-white">
+        <div className="rounded-2xl bg-gradient-to-br from-rose-500 via-fuchsia-700 to-indigo-950 p-10 text-center text-white">
           <p className="text-5xl" aria-hidden="true">
             👯
           </p>
           <p className="mt-3 text-lg font-bold">{t("together.noFriends")}</p>
-          <Link href="/descubrir" className="mt-5 inline-block rounded-full bg-white px-6 py-2.5 text-sm font-bold text-fuchsia-800 hover:bg-fuchsia-50">
+          <Link href="/descubrir" className="mt-5 inline-block rounded-xl bg-white px-6 py-2.5 text-sm font-bold text-fuchsia-800 hover:bg-fuchsia-50">
             {t("act.findPeople")}
           </Link>
         </div>
@@ -101,7 +101,7 @@ export default async function TogetherPage({ searchParams }: { searchParams: Pro
                   <Link
                     href={`/juntos?con=${f.username}`}
                     scroll={false}
-                    className="group flex h-full flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-hover dark:border-neutral-800 dark:bg-neutral-900"
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-hover dark:border-neutral-800 dark:bg-neutral-900"
                   >
                     <span className="relative block h-20 overflow-hidden sm:h-24">
                       <BannerBg banner={banners.get(f.id)} username={f.username} />
@@ -113,7 +113,7 @@ export default async function TogetherPage({ searchParams }: { searchParams: Pro
                       </span>
                       <span className="mt-2 w-full truncate font-extrabold">{f.display_name ?? f.username}</span>
                       <span className="w-full truncate text-xs text-neutral-500">@{f.username}</span>
-                      <span className="mt-3 whitespace-nowrap rounded-full bg-brand-fg/10 px-3 py-1.5 text-xs font-bold text-brand-fg ring-1 ring-inset ring-brand-fg/30 transition group-hover:bg-brand group-hover:text-white group-hover:ring-brand">
+                      <span className="mt-3 whitespace-nowrap rounded-xl bg-brand-fg/10 px-3 py-1.5 text-xs font-bold text-brand-fg ring-1 ring-inset ring-brand-fg/30 transition group-hover:bg-brand group-hover:text-white group-hover:ring-brand">
                         🍿 <span className="sm:hidden">{L ? "In common" : "En común"}</span>
                         <span className="hidden sm:inline">{L ? "See what you share" : "Ver qué tenéis en común"}</span>
                       </span>

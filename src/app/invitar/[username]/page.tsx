@@ -41,7 +41,7 @@ export default async function InvitePage({ params }: Props) {
   return (
     <div className="relative left-1/2 -mt-8 flex min-h-[calc(100svh-4.5rem)] w-screen -translate-x-1/2 items-center justify-center overflow-hidden bg-gradient-to-br from-teal-950 via-teal-800 to-teal-600 px-4 py-12 text-white">
       <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-teal-300/20 blur-3xl" />
-      <div className="relative w-full max-w-md rounded-[2rem] bg-white/10 p-8 text-center ring-1 ring-white/20 backdrop-blur">
+      <div className="relative w-full max-w-md rounded-2xl bg-white/10 p-8 text-center ring-1 ring-white/20 backdrop-blur">
         <span className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-white/15">
           <ClapperIcon className="h-9 w-9" />
         </span>
@@ -67,13 +67,13 @@ export default async function InvitePage({ params }: Props) {
               <li>👥 {t("invite.p3")}</li>
             </ul>
             {auth.user ? (
-              <Link href={`/u/${profile.username}`} className="mt-7 inline-block rounded-full bg-white px-6 py-3 font-bold text-teal-900 shadow-lg hover:-translate-y-0.5">
+              <Link href={`/u/${profile.username}`} className="mt-7 inline-block rounded-xl bg-white px-6 py-3 font-bold text-teal-900 shadow-lg hover:-translate-y-0.5">
                 {t("invite.seeProfile")}
               </Link>
             ) : (
               <a
                 href={`/invitar/${profile.username}/unirse`}
-                className="mt-7 inline-block rounded-full bg-white px-6 py-3 font-bold text-teal-900 shadow-lg transition hover:-translate-y-0.5"
+                className="mt-7 inline-block rounded-xl bg-white px-6 py-3 font-bold text-teal-900 shadow-lg transition hover:-translate-y-0.5"
               >
                 {t("invite.join")}
               </a>

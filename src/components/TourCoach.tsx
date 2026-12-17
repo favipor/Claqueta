@@ -127,7 +127,7 @@ export function TourCoach() {
   };
 
   return (
-    <div className="tour-card fixed inset-x-3 bottom-3 z-[97] mx-auto max-w-md rounded-3xl bg-neutral-950 p-5 text-white shadow-2xl ring-1 ring-white/15 sm:bottom-6" role="dialog" aria-label={step.title[L]}>
+    <div className="tour-card fixed inset-x-3 bottom-3 z-[97] mx-auto max-w-md rounded-2xl bg-neutral-950 p-5 text-white shadow-2xl ring-1 ring-white/15 sm:bottom-6" role="dialog" aria-label={step.title[L]}>
       <div className="flex items-start gap-4">
         <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-teal-400 to-teal-700 text-2xl" aria-hidden="true">
           {step.icon}
@@ -147,15 +147,15 @@ export function TourCoach() {
           ))}
         </div>
         <div className="flex items-center gap-2">
-          <button type="button" onClick={() => write(null)} className="rounded-full px-3 py-2 text-xs font-semibold text-white/60 hover:text-white">
+          <button type="button" onClick={() => write(null)} className="rounded-xl px-3 py-2 text-xs font-semibold text-white/60 hover:text-white">
             {L ? "Skip tour" : "Saltar recorrido"}
           </button>
           {here ? (
-            <button type="button" onClick={() => go(st.step + 1)} className="rounded-full bg-white px-4 py-2 text-sm font-bold text-neutral-900 hover:bg-teal-100">
+            <button type="button" onClick={() => go(st.step + 1)} className="rounded-xl bg-white px-4 py-2 text-sm font-bold text-neutral-900 hover:bg-teal-100">
               {last ? (L ? "Finish 🎉" : "Terminar 🎉") : L ? "Next →" : "Siguiente →"}
             </button>
           ) : (
-            <button type="button" onClick={() => router.push(step.path(st.user))} className="rounded-full bg-white px-4 py-2 text-sm font-bold text-neutral-900 hover:bg-teal-100">
+            <button type="button" onClick={() => router.push(step.path(st.user))} className="rounded-xl bg-white px-4 py-2 text-sm font-bold text-neutral-900 hover:bg-teal-100">
               {L ? "Continue tour →" : "Seguir recorrido →"}
             </button>
           )}

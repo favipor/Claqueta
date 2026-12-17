@@ -55,7 +55,7 @@ export default async function ChallengesPage({ searchParams }: { searchParams: P
     const isOpen = open?.code === c.code;
     const cv = covers.get(c.code) ?? [];
     return (
-      <div className={`relative flex w-72 shrink-0 snap-start flex-col self-stretch overflow-hidden rounded-3xl bg-gradient-to-br p-5 text-white shadow-lg sm:w-80 ${c.gradient} ${isOpen ? "ring-4 ring-inset ring-amber-300" : ""}`}>
+      <div className={`relative flex w-72 shrink-0 snap-start flex-col self-stretch overflow-hidden rounded-2xl bg-gradient-to-br p-5 text-white shadow-lg sm:w-80 ${c.gradient} ${isOpen ? "ring-4 ring-inset ring-amber-300" : ""}`}>
         {/* Carteles en abanico */}
         <div className="pointer-events-none absolute -right-3 top-4 flex opacity-50" aria-hidden="true">
           {cv.slice(0, 4).map((x, k) =>
@@ -85,10 +85,10 @@ export default async function ChallengesPage({ searchParams }: { searchParams: P
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <ChallengeJoin code={c.code} joined={!!info?.me} />
-            <Link href={isOpen ? "/retos" : `/retos?reto=${c.code}#detalle`} scroll={false} className="rounded-full px-3 py-2 text-xs font-bold text-white/90 ring-1 ring-white/40 hover:bg-white/15">
+            <Link href={isOpen ? "/retos" : `/retos?reto=${c.code}#detalle`} scroll={false} className="rounded-xl px-3 py-2 text-xs font-bold text-white/90 ring-1 ring-white/40 hover:bg-white/15">
               {isOpen ? (L ? "Close" : "Cerrar") : L ? "Details" : "Ver detalles"}
             </Link>
-            {n === c.items.length && <span className="rounded-full bg-amber-300 px-2 py-1 text-[11px] font-black text-amber-950">🏆</span>}
+            {n === c.items.length && <span className="rounded-md bg-amber-300 px-2 py-1 text-[11px] font-black text-amber-950">🏆</span>}
           </div>
         </div>
       </div>
@@ -101,7 +101,7 @@ export default async function ChallengesPage({ searchParams }: { searchParams: P
         <h2 className="mb-1 flex items-center gap-2 text-xl font-bold">
           <span aria-hidden="true">{icon}</span>
           {title}
-          <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-bold text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">{list.length}</span>
+          <span className="rounded-md bg-neutral-100 px-2 py-0.5 text-xs font-bold text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">{list.length}</span>
         </h2>
         <ScrollRow label={title}>
           {list.map((c) => (
@@ -135,13 +135,13 @@ export default async function ChallengesPage({ searchParams }: { searchParams: P
       {row("todos", "🎬", L ? "More challenges" : active.length ? "Más retos" : "Todos los retos", rest)}
 
       {open && (
-        <section id="detalle" className={`scroll-mt-24 overflow-hidden rounded-3xl bg-gradient-to-br text-white shadow-xl ${open.gradient}`}>
+        <section id="detalle" className={`scroll-mt-24 overflow-hidden rounded-2xl bg-gradient-to-br text-white shadow-xl ${open.gradient}`}>
           <div className="space-y-5 bg-black/35 p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-2xl font-extrabold">
                 {open.emoji} {open.title[L]}
               </h2>
-              <Link href="/retos" scroll={false} className="rounded-full px-4 py-2 text-sm font-bold ring-1 ring-white/40 hover:bg-white/15">
+              <Link href="/retos" scroll={false} className="rounded-xl px-4 py-2 text-sm font-bold ring-1 ring-white/40 hover:bg-white/15">
                 {L ? "Close" : "Cerrar"} ×
               </Link>
             </div>

@@ -30,7 +30,7 @@ export function DeleteAccount({ username }: { username: string }) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="mt-4 rounded-full border border-red-300 px-4 py-2 text-sm font-bold text-red-700 hover:bg-red-100 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950/50"
+          className="mt-4 rounded-xl border border-red-300 px-4 py-2 text-sm font-bold text-red-700 hover:bg-red-100 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950/50"
         >
           {t("del.button")}
         </button>
@@ -52,14 +52,14 @@ export function DeleteAccount({ username }: { username: string }) {
               type="button"
               disabled={!ok || pending}
               onClick={confirm}
-              className="rounded-full bg-red-600 px-4 py-2 text-sm font-bold text-white hover:bg-red-700 disabled:opacity-40"
+              className="rounded-xl bg-red-600 px-4 py-2 text-sm font-bold text-white hover:bg-red-700 disabled:opacity-40"
             >
               {pending ? t("del.deleting") : t("del.confirm")}
             </button>
             <button
               type="button"
               onClick={() => { setOpen(false); setValue(""); setError(null); }}
-              className="rounded-full border border-neutral-300 px-4 py-2 text-sm font-semibold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+              className="rounded-xl border border-neutral-300 px-4 py-2 text-sm font-semibold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
             >
               {t("del.cancel")}
             </button>

@@ -99,7 +99,7 @@ export function FriendReactTile({ f, tmdbId, mediaType, meId, initial, statusLab
         <span className="relative">
           <Avatar url={f.avatar_url} size={56} />
           {f.rating !== null && (
-            <span className="absolute -bottom-1 -right-2 inline-flex items-center gap-0.5 rounded-full bg-black/85 px-1.5 py-0.5 text-[11px] font-bold text-white ring-2 ring-white dark:ring-neutral-900">
+            <span className="absolute -bottom-1 -right-2 inline-flex items-center gap-0.5 rounded-md bg-black/85 px-1.5 py-0.5 text-[11px] font-bold text-white ring-2 ring-white dark:ring-neutral-900">
               <span className="text-amber-400">★</span>
               {fmt(Number(f.rating))}
             </span>
@@ -111,7 +111,7 @@ export function FriendReactTile({ f, tmdbId, mediaType, meId, initial, statusLab
           )}
         </span>
         <span className="mt-2 w-full truncate text-sm font-semibold">{f.display_name ?? `@${f.username}`}</span>
-        {f.status && statusLabel && <span className={`mt-1 rounded-full px-2 py-0.5 text-[10px] font-bold text-white ${PILL[f.status] ?? "bg-neutral-500"}`}>{statusLabel}</span>}
+        {f.status && statusLabel && <span className={`mt-1 rounded-md px-2 py-0.5 text-[10px] font-bold text-white ${PILL[f.status] ?? "bg-neutral-500"}`}>{statusLabel}</span>}
       </Link>
 
       {pos &&
@@ -121,7 +121,7 @@ export function FriendReactTile({ f, tmdbId, mediaType, meId, initial, statusLab
             <div
               role="menu"
               aria-label={lang === "en" ? "React" : "Reaccionar"}
-              className="fixed z-[99] flex -translate-x-1/2 -translate-y-full gap-1 rounded-full bg-white p-1.5 shadow-2xl ring-1 ring-black/10 dark:bg-neutral-900 dark:ring-white/15"
+              className="fixed z-[99] flex -translate-x-1/2 -translate-y-full gap-1 rounded-xl bg-white p-1.5 shadow-2xl ring-1 ring-black/10 dark:bg-neutral-900 dark:ring-white/15"
               style={{ left: pos.x, top: pos.y - 8 }}
             >
               {EMOJIS.map((e, i) => (

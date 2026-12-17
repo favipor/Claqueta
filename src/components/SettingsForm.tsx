@@ -150,7 +150,7 @@ export function SettingsForm({
                 type="button"
                 disabled={busy}
                 onClick={() => fileRef.current?.click()}
-                className="rounded-full bg-brand px-4 py-1.5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
+                className="rounded-xl bg-brand px-4 py-1.5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
               >
                 {t("set.changePhoto")}
               </button>
@@ -159,7 +159,7 @@ export function SettingsForm({
                   type="button"
                   disabled={busy}
                   onClick={removePhoto}
-                  className="rounded-full border border-neutral-300 px-4 py-1.5 text-sm hover:bg-neutral-100 disabled:opacity-60 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                  className="rounded-xl border border-neutral-300 px-4 py-1.5 text-sm hover:bg-neutral-100 disabled:opacity-60 dark:border-neutral-700 dark:hover:bg-neutral-800"
                 >
                   {t("set.removePhoto")}
                 </button>
@@ -239,7 +239,7 @@ export function SettingsForm({
           type="button"
           disabled={busy || locked}
           onClick={togglePrivacy}
-          className="rounded-full border border-neutral-300 px-5 py-2 text-sm font-semibold hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
+          className="rounded-xl border border-neutral-300 px-5 py-2 text-sm font-semibold hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
         >
           {isPrivate ? t("set.makePublic") : t("set.makePrivate")}
         </button>

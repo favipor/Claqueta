@@ -122,7 +122,7 @@ export function AdminAnalytics({ data, errors }: { data: Analytics | null; error
                 type="button"
                 disabled={pending}
                 onClick={() => start(async () => { await clearErrors(); router.refresh(); })}
-                className="rounded-full border border-neutral-300 px-4 py-1.5 text-sm font-semibold hover:bg-neutral-100 disabled:opacity-60 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                className="rounded-xl border border-neutral-300 px-4 py-1.5 text-sm font-semibold hover:bg-neutral-100 disabled:opacity-60 dark:border-neutral-700 dark:hover:bg-neutral-800"
               >
                 {t("admin.clearErrors")}
               </button>

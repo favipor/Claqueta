@@ -75,7 +75,7 @@ export function A11yPanel() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label={t("a11y.close")}
-              className="rounded-full px-2 py-0.5 text-lg leading-none hover:bg-neutral-100 dark:hover:bg-neutral-800"
+              className="rounded-md px-2 py-0.5 text-lg leading-none hover:bg-neutral-100 dark:hover:bg-neutral-800"
             >
               ×
             </button>
@@ -125,7 +125,7 @@ export function A11yPanel() {
           <button
             type="button"
             onClick={() => update(DEFAULTS)}
-            className="w-full rounded-full border border-neutral-300 px-4 py-1.5 text-sm font-semibold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+            className="w-full rounded-xl border border-neutral-300 px-4 py-1.5 text-sm font-semibold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
           >
             {t("a11y.reset")}
           </button>

@@ -82,7 +82,7 @@ export function SynopsisSheet({ item, onClose }: { item: SheetItem | null; onClo
             onDragEnd={(_, d) => {
               if (d.offset.y > 90) onClose();
             }}
-            className="fixed inset-x-0 bottom-0 z-[95] mx-auto max-h-[75dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-3xl bg-white p-5 pb-8 text-neutral-900 shadow-2xl dark:bg-neutral-900 dark:text-neutral-100"
+            className="fixed inset-x-0 bottom-0 z-[95] mx-auto max-h-[75dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-2xl bg-white p-5 pb-8 text-neutral-900 shadow-2xl dark:bg-neutral-900 dark:text-neutral-100"
           >
             <span className="mx-auto mb-4 block h-1.5 w-12 rounded-full bg-neutral-300 dark:bg-neutral-700" aria-hidden="true" />
             <div className="flex gap-4">
@@ -102,12 +102,12 @@ export function SynopsisSheet({ item, onClose }: { item: SheetItem | null; onClo
                 {data && (
                   <div className="mt-2 flex flex-wrap items-center gap-1.5">
                     {data.vote > 0 && (
-                      <span className="rounded-full bg-neutral-900 px-2 py-0.5 text-xs font-bold text-white dark:bg-white dark:text-neutral-900">
+                      <span className="rounded-md bg-neutral-900 px-2 py-0.5 text-xs font-bold text-white dark:bg-white dark:text-neutral-900">
                         <span className="text-amber-400 dark:text-amber-500">★</span> {data.vote.toLocaleString(lang, { maximumFractionDigits: 1 })}
                       </span>
                     )}
                     {data.genres.map((g) => (
-                      <span key={g} className="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-semibold text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
+                      <span key={g} className="rounded-md bg-neutral-100 px-2 py-0.5 text-xs font-semibold text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
                         {g}
                       </span>
                     ))}

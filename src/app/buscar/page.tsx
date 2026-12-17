@@ -41,7 +41,7 @@ export default async function SearchPage({
         initial={q}
         autoFocus={!q}
         className="w-full max-w-xl"
-        inputClassName="w-full rounded-full border border-neutral-300 bg-white px-5 py-3 text-base outline-none focus:border-brand-fg dark:border-neutral-700 dark:bg-neutral-900"
+        inputClassName="w-full rounded-xl border border-neutral-300 bg-white px-5 py-3 text-base outline-none focus:border-brand-fg dark:border-neutral-700 dark:bg-neutral-900"
       />
 
       {q && (
@@ -58,7 +58,7 @@ export default async function SearchPage({
               <li key={p.id}>
                 <Link
                   href={`/u/${p.username}`}
-                  className="flex items-center gap-3 rounded-full border border-neutral-200 bg-white py-1.5 pl-1.5 pr-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-fg dark:border-neutral-800 dark:bg-neutral-900"
+                  className="flex items-center gap-3 rounded-xl border border-neutral-200 bg-white py-1.5 pl-1.5 pr-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-fg dark:border-neutral-800 dark:bg-neutral-900"
                 >
                   <Avatar url={p.avatar_url} size={40} />
                   <span className="min-w-0">
