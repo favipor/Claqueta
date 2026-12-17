@@ -42,7 +42,7 @@ export async function FriendsRanking({ hidden, posters = [] }: { hidden: boolean
         <h2 className="flex items-center gap-2 text-lg font-extrabold"><TrophyIcon className="h-5 w-5" /> {L ? "This week among friends" : "Esta semana entre amigos"}</h2>
         <p className="text-xs text-white/70">{L ? "Episodes + movies watched since Monday" : "Capítulos y pelis vistos desde el lunes"}</p>
       </div>
-      <div className="relative my-auto flex shrink-0 items-end justify-center gap-3 pt-2">
+      <div className="relative my-auto flex shrink-0 translate-y-2.5 items-end justify-center gap-3">
         {order.map((k) => {
           const r = top[k];
           return (

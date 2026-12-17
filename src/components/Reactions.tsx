@@ -15,6 +15,8 @@ export function Reactions({
   meId,
   value,
   onChange,
+  className = "mt-2 flex flex-wrap items-center gap-1.5",
+  pickerLeft = false,
 }: {
   ownerId: string;
   tmdbId: number;
@@ -22,6 +24,9 @@ export function Reactions({
   meId: string | null;
   value: ReactionSummary;
   onChange: (v: ReactionSummary) => void;
+  className?: string;
+  // el selector de emojis se abre a la izquierda (cuando las reacciones van pegadas al borde derecho)
+  pickerLeft?: boolean;
 }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
@@ -50,7 +55,7 @@ export function Reactions({
   if (own && !used.length) return null;
 
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+    <div className={className}>
       {used.map((e) => (
         <button
           key={e}
@@ -84,7 +89,7 @@ export function Reactions({
             </svg>
           </button>
           {open && (
-            <div className="absolute left-full top-1/2 z-20 ml-2 flex -translate-y-1/2 gap-1 rounded-xl bg-white p-1.5 shadow-xl ring-1 ring-black/10 dark:bg-neutral-900 dark:ring-white/15">
+            <div className={`absolute top-1/2 z-20 flex -translate-y-1/2 ${pickerLeft ? "right-full mr-2" : "left-full ml-2"} gap-1 rounded-xl bg-white p-1.5 shadow-xl ring-1 ring-black/10 dark:bg-neutral-900 dark:ring-white/15`}>
               {EMOJIS.map((e, i) => (
                 <button
                   key={e}

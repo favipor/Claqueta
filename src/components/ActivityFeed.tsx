@@ -118,7 +118,7 @@ export function ActivityFeed({ initial, myUsername }: { initial: ActivityRow[]; 
           return (
             <li
               key={`${r.user_id}-${r.media_type}-${r.tmdb_id}`}
-              className="flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white p-3 dark:border-neutral-800 dark:bg-neutral-900"
+              className="flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white px-3 py-2.5 dark:border-neutral-800 dark:bg-neutral-900"
             >
               <Link href={`/u/${r.username}`} aria-label={name} className="shrink-0">
                 <Avatar url={r.avatar_url} size={40} />
@@ -140,22 +140,24 @@ export function ActivityFeed({ initial, myUsername }: { initial: ActivityRow[]; 
                   )}
                 </p>
                 <p className="mt-0.5 text-xs text-neutral-500">{ago(r.at, lang)}</p>
-                <Reactions
-                  ownerId={r.user_id}
-                  tmdbId={r.tmdb_id}
-                  mediaType={r.media_type}
-                  meId={me}
-                  value={reacts[keyOf(r)] ?? { counts: {}, mine: null }}
-                  onChange={(v) => setReacts((m) => ({ ...m, [keyOf(r)]: v }))}
-                />
               </div>
+              <Reactions
+                ownerId={r.user_id}
+                tmdbId={r.tmdb_id}
+                mediaType={r.media_type}
+                meId={me}
+                value={reacts[keyOf(r)] ?? { counts: {}, mine: null }}
+                onChange={(v) => setReacts((m) => ({ ...m, [keyOf(r)]: v }))}
+                className="flex shrink-0 items-center gap-1.5"
+                pickerLeft
+              />
               <Link
                 href={`/titulo/${r.media_type}/${r.tmdb_id}`}
-                className="relative h-16 w-11 shrink-0 overflow-hidden rounded-lg bg-neutral-200 dark:bg-neutral-800"
+                className="relative h-14 w-10 shrink-0 overflow-hidden rounded-lg bg-neutral-200 dark:bg-neutral-800"
                 aria-hidden="true"
                 tabIndex={-1}
               >
-                {poster && <Image src={poster} alt="" fill sizes="44px" className="object-cover" />}
+                {poster && <Image src={poster} alt="" fill sizes="40px" className="object-cover" />}
               </Link>
             </li>
           );
