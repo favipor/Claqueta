@@ -65,7 +65,7 @@ export function AchievementWatcher() {
         >
           <span
             className={`relative grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gradient-to-br text-3xl ${
-              t.kind === "new" ? TIER_BG[t.a.tier] : "from-teal-400 to-teal-700"
+              t.kind === "new" ? TIER_BG[t.a.tier] : "from-brand to-brand"
             }`}
             aria-hidden="true"
           >
