@@ -1,5 +1,5 @@
-import { ProfileSkeleton } from "@/components/Skeletons";
+import { PersonSkeleton } from "@/components/Skeletons";
 
 export default function Loading() {
-  return <ProfileSkeleton />;
+  return <PersonSkeleton />;
 }
