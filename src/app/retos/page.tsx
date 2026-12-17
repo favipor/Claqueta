@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getT } from "@/lib/i18n-server";
 import { getBasic, img } from "@/lib/tmdb";
 import { CHALLENGES, type Challenge } from "@/lib/challenges";
-import { FriendsTabs } from "@/components/FriendsTabs";
+import { FriendsHeader } from "@/components/FriendsTabs";
 import { Avatar } from "@/components/Avatar";
 import { ChallengeJoin } from "@/components/ChallengeJoin";
 import { ScrollRow } from "@/components/ScrollRow";
@@ -115,16 +115,13 @@ export default async function ChallengesPage({ searchParams }: { searchParams: P
   const group = open && members.length ? members.reduce((a, m) => a + m.seen, 0) / (members.length * open.items.length) : null;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="flex items-center gap-2.5 text-3xl font-extrabold tracking-tight"><TargetIcon className="h-7 w-7" /> {L ? "Challenges" : "Retos"}</h1>
-          <p className="mt-1 max-w-xl text-sm text-neutral-500">
-            {L ? "Join a saga, get your friends in and fill the bar together." : "Apúntate a una saga, anima a tus amigos y llenad la barra entre todos."}
-          </p>
-        </div>
-        <FriendsTabs current="challenges" />
-      </div>
+    <div className="space-y-8">
+      <FriendsHeader
+        current="challenges"
+        icon={<TargetIcon className="h-7 w-7" />}
+        title={L ? "Challenges" : "Retos"}
+        subtitle={L ? "Join a saga, get your friends in and fill the bar together." : "Apúntate a una saga, anima a tus amigos y llenad la barra entre todos."}
+      />
       {error && (
         <p className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
           {L ? "Challenges will be available in a moment." : "Los retos estarán disponibles en un momento."}

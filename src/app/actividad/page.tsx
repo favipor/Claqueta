@@ -3,17 +3,18 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getT } from "@/lib/i18n-server";
 import { ActivityFeed } from "@/components/ActivityFeed";
-import { FriendsTabs } from "@/components/FriendsTabs";
+import { FriendsHeader } from "@/components/FriendsTabs";
 import { FriendsRanking } from "@/components/FriendsRanking";
 import { FriendsTrending } from "@/components/FriendsTrending";
 import type { ActivityRow } from "@/app/profile-actions";
 import { EyeOffIcon } from "@/components/NavIcons";
+import { UsersIcon } from "@/components/NavIcons";
 
 export const metadata = { title: "Actividad", robots: { index: false } };
 
 // Lo último que han visto y puntuado las personas que sigues
 export default async function ActivityPage() {
-  const { t } = await getT();
+  const { t, lang } = await getT();
   const supabase = await createClient();
   const {
     data: { user },
@@ -30,10 +31,7 @@ export default async function ActivityPage() {
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-5 lg:h-[calc(100dvh-8.5rem)]">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <h1 className="text-3xl font-extrabold tracking-tight">{t("act.title")}</h1>
-        <FriendsTabs current="feed" />
-      </div>
+      <FriendsHeader current="feed" icon={<UsersIcon className="h-7 w-7" />} title={t("act.title")} subtitle={lang === "en" ? "What your friends are watching and rating." : "Lo que ven y puntúan tus amigos."} />
       {me && me.share_activity === false && (
         <p className="rounded-xl bg-neutral-100 px-4 py-2.5 text-sm text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
           <EyeOffIcon className="inline-block h-4 w-4 align-[-3px]" /> {t("act.youHidden")}{" "}

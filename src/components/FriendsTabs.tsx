@@ -26,3 +26,33 @@ export async function FriendsTabs({ current }: { current: "feed" | "together" | 
     </nav>
   );
 }
+
+// Cabecera común de las cuatro páginas de Amigos: icono, título y subtítulo a la izquierda y las
+// pestañas a la derecha, a la altura del título. `extra` va debajo del subtítulo (p. ej. «Invitar»).
+export function FriendsHeader({
+  current,
+  icon,
+  title,
+  subtitle,
+  extra,
+}: {
+  current: "feed" | "together" | "challenges" | "people";
+  icon: React.ReactNode;
+  title: string;
+  subtitle?: string;
+  extra?: React.ReactNode;
+}) {
+  return (
+    <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+      <div className="min-w-0">
+        <h1 className="flex items-center gap-2.5 text-3xl font-extrabold tracking-tight">
+          {icon}
+          {title}
+        </h1>
+        {subtitle && <p className="mt-1 max-w-xl text-sm text-neutral-500">{subtitle}</p>}
+        {extra && <div className="mt-3">{extra}</div>}
+      </div>
+      <FriendsTabs current={current} />
+    </div>
+  );
+}

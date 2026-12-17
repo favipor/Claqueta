@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getT } from "@/lib/i18n-server";
-import { FriendsTabs } from "@/components/FriendsTabs";
+import { FriendsHeader } from "@/components/FriendsTabs";
 import { FriendPicker } from "@/components/FriendPicker";
 import { Avatar } from "@/components/Avatar";
 import { BannerBg } from "@/components/BannerBg";
@@ -62,14 +62,8 @@ export default async function TogetherPage({ searchParams }: { searchParams: Pro
   const friendName = friend ? friend.display_name ?? `@${friend.username}` : "";
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="flex items-center gap-2.5 text-3xl font-extrabold tracking-tight"><PopcornIcon className="h-7 w-7" /> {t("together.title")}</h1>
-          <p className="mt-1 max-w-xl text-sm text-neutral-500">{t("together.subtitle")}</p>
-        </div>
-        <FriendsTabs current="together" />
-      </div>
+    <div className="space-y-6">
+      <FriendsHeader current="together" icon={<PopcornIcon className="h-7 w-7" />} title={t("together.title")} subtitle={t("together.subtitle")} />
 
       {friends.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-neutral-300 p-10 text-center dark:border-neutral-700">

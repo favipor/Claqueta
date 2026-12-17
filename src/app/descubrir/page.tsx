@@ -1,4 +1,4 @@
-import { FriendsTabs } from "@/components/FriendsTabs";
+import { FriendsHeader } from "@/components/FriendsTabs";
 import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
@@ -10,7 +10,7 @@ import { FollowButton } from "@/components/FollowButton";
 import { ShareProfile } from "@/components/ShareProfile";
 import { ScrollRow } from "@/components/ScrollRow";
 import { BannerBg } from "@/components/BannerBg";
-import { HeartIcon, LockIcon, PopcornIcon, SparklesIcon } from "@/components/NavIcons";
+import { HeartIcon, LockIcon, PopcornIcon, SparklesIcon, CompassIcon } from "@/components/NavIcons";
 
 export const metadata = { title: "Descubrir" };
 
@@ -150,16 +150,13 @@ export default async function DiscoverPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex justify-end">
-        <FriendsTabs current="people" />
-      </div>
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-extrabold">{t("disc.title")}</h1>
-          <p className="max-w-xl text-sm text-neutral-500">{t("disc.subtitle")}</p>
-        </div>
-        {me?.username && <ShareProfile username={me.username} />}
-      </header>
+      <FriendsHeader
+        current="people"
+        icon={<CompassIcon className="h-7 w-7" />}
+        title={t("disc.title")}
+        subtitle={t("disc.subtitle")}
+        extra={me?.username ? <ShareProfile username={me.username} /> : undefined}
+      />
 
       {error ? (
         <p className="rounded-2xl border border-dashed border-neutral-300 p-8 text-center text-neutral-500 dark:border-neutral-700">

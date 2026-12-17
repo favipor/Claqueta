@@ -86,6 +86,23 @@ function FriendsTabsSk({ active = 0 }: { active?: number }) {
   );
 }
 
+
+// Cabecera de las páginas de Amigos: icono + título y subtítulo, y las pestañas a la derecha
+function FriendsHeaderSk({ active, w = "w-48" }: { active: number; w?: string }) {
+  return (
+    <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+      <div className="space-y-2">
+        <div className="flex items-center gap-2.5">
+          <B className="h-7 w-7 rounded-lg" />
+          <B className={`h-9 ${w}`} />
+        </div>
+        <B className="h-3.5 w-80 max-w-full" />
+      </div>
+      <FriendsTabsSk active={active} />
+    </div>
+  );
+}
+
 // Fila de una lista (avatar, dos líneas y algo a la derecha)
 function PersonRow({ right = "h-3 w-10" }: { right?: string }) {
   return (
@@ -229,10 +246,7 @@ export function CalendarSkeleton() {
 export function ActivitySkeleton() {
   return (
     <Wrap className="mx-auto flex max-w-6xl flex-col gap-5 lg:h-[calc(100dvh-8.5rem)]">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <B className="h-9 w-36" />
-        <FriendsTabsSk active={0} />
-      </div>
+      <FriendsHeaderSk active={0} w="w-36" />
       <div className="grid min-h-0 flex-1 gap-5 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
         <div className="flex min-h-0 flex-col gap-5">
           <div className="flex min-h-[20rem] animate-pulse flex-col rounded-2xl bg-violet-200 p-5 lg:min-h-0 lg:flex-1 dark:bg-violet-950/70">
@@ -274,14 +288,8 @@ export function ActivitySkeleton() {
 // ¿Qué vemos juntos?: título, «¿Con quién?» con chips y tarjetas de perfil de tus amigos
 export function TogetherSkeleton() {
   return (
-    <Wrap className="mx-auto max-w-5xl space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="space-y-2">
-          <B className="h-9 w-72" />
-          <B className="h-3.5 w-80 max-w-full" />
-        </div>
-        <FriendsTabsSk active={1} />
-      </div>
+    <Wrap className="space-y-6">
+      <FriendsHeaderSk active={1} w="w-64" />
       <div className="space-y-2">
         <B className="h-4 w-24" />
         <div className="flex flex-wrap gap-2">
@@ -322,14 +330,8 @@ export function ChallengesSkeleton() {
     </div>
   );
   return (
-    <Wrap className="mx-auto max-w-6xl space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="space-y-2">
-          <B className="h-9 w-32" />
-          <B className="h-3.5 w-80 max-w-full" />
-        </div>
-        <FriendsTabsSk active={2} />
-      </div>
+    <Wrap className="space-y-8">
+      <FriendsHeaderSk active={2} w="w-28" />
       {row(0)}
       {row(1)}
     </Wrap>
@@ -350,17 +352,7 @@ export function DiscoverSkeleton() {
   );
   return (
     <Wrap className="space-y-8">
-      <div className="flex justify-end">
-        <FriendsTabsSk active={3} />
-      </div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="min-w-0 flex-1 space-y-2">
-          <B className="h-8 w-52" />
-          <B className="h-3.5 w-96 max-w-full" />
-          <B className="h-3.5 w-72 max-w-full" />
-        </div>
-        <B className="h-10 w-44 rounded-xl" />
-      </div>
+      <FriendsHeaderSk active={3} w="w-56" />
       {row(0)}
       {row(1)}
     </Wrap>
