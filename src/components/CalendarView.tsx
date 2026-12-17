@@ -8,6 +8,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { img, type MediaType } from "@/lib/tmdb";
 import { useI18n } from "./I18nProvider";
 import { PREF_COOKIES, savePref } from "@/lib/prefs";
+import { CalendarIcon, CheckIcon, HeartIcon } from "./NavIcons";
 
 export type CalMode = "estrenos" | "visto" | "ambos";
 export type CalEvent = {
@@ -28,16 +29,16 @@ function KindBadge({ kind }: { kind: CalEvent["kind"] }) {
   if (kind === "plan")
     return (
       <span className="inline-flex items-center gap-1 rounded-md bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
-        💞 {lang === "en" ? "Plan" : "Plan"}
+        <HeartIcon className="h-3 w-3" /> {lang === "en" ? "Plan" : "Plan"}
       </span>
     );
   return kind === "release" ? (
     <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
-      📅 {t("cal.release")}
+      <CalendarIcon className="h-3 w-3" /> {t("cal.release")}
     </span>
   ) : (
     <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
-      ✓ {t("cal.seen")}
+      <CheckIcon className="h-3 w-3" /> {t("cal.seen")}
     </span>
   );
 }
@@ -117,9 +118,9 @@ export function CalendarView({
   );
   const monthName = new Date(Date.UTC(year, month - 1, 15)).toLocaleDateString(locale, { month: "long", year: "numeric", timeZone: "UTC" });
 
-  const modes: { key: CalMode; label: string; icon: string }[] = [
-    { key: "estrenos", label: t("cal.modeReleases"), icon: "📅" },
-    { key: "visto", label: t("cal.modeSeen"), icon: "✓" },
+  const modes: { key: CalMode; label: string; icon: React.ReactNode }[] = [
+    { key: "estrenos", label: t("cal.modeReleases"), icon: <CalendarIcon className="h-4 w-4" /> },
+    { key: "visto", label: t("cal.modeSeen"), icon: <CheckIcon className="h-4 w-4" /> },
     { key: "ambos", label: t("cal.modeBoth"), icon: "◐" },
   ];
 
@@ -269,12 +270,12 @@ export function CalendarView({
         <div className="flex flex-wrap gap-4 px-4 py-2.5 text-xs text-neutral-500">
           {mode !== "visto" && (
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> 📅 {t("cal.release")}
+              <span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> <CalendarIcon className="h-3.5 w-3.5" /> {t("cal.release")}
             </span>
           )}
           {mode !== "estrenos" && (
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> ✓ {t("cal.seen")}
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> <CheckIcon className="h-3.5 w-3.5" /> {t("cal.seen")}
             </span>
           )}
         </div>

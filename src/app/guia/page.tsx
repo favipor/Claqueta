@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getT } from "@/lib/i18n-server";
 import { getGuide } from "@/lib/guide";
 import { GuideVideoButton } from "@/components/GuideVideo";
+import { CompassIcon } from "@/components/NavIcons";
 
 export async function generateMetadata() {
   const { lang } = await getT();
@@ -36,7 +37,7 @@ export default async function GuidePage() {
             href="/empezar?directo=1"
             className="inline-flex items-center gap-2.5 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-teal-900 shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <span aria-hidden="true">🧭</span>
+            <CompassIcon className="h-4 w-4" />
             {lang === "es" ? "Hacer la visita guiada" : "Take the guided tour"}
           </Link>
         </div>

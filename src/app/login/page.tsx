@@ -8,6 +8,7 @@ import { useI18n } from "@/components/I18nProvider";
 import { ClapperIcon } from "@/components/ClapperIcon";
 import { PasswordField, authInput } from "@/components/PasswordField";
 import type { DictKey } from "@/lib/dict";
+import { StarIcon, TvIcon, UsersIcon, WarningIcon } from "@/components/NavIcons";
 
 type Mode = "signin" | "signup" | "forgot";
 type Sent = { kind: "signup" | "reset"; email: string } | null;
@@ -136,7 +137,7 @@ export default function LoginPage() {
             {(["auth.panel1", "auth.panel2", "auth.panel3"] as const).map((k, i) => (
               <li key={k} className="flex items-center gap-3">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/15 text-lg ring-1 ring-white/25" aria-hidden="true">
-                  {["⭐", "📺", "👥"][i]}
+                  {[<StarIcon key="s" className="h-4 w-4" />, <TvIcon key="t" className="h-4 w-4" />, <UsersIcon key="u" className="h-4 w-4" />][i]}
                 </span>
                 {t(k)}
               </li>
@@ -300,7 +301,7 @@ export default function LoginPage() {
 
               {error && (
                 <div role="alert" className="flex items-start gap-2 rounded-xl bg-red-50 px-3.5 py-3 text-sm text-red-700 dark:bg-red-950/40 dark:text-red-300">
-                  <span aria-hidden="true">⚠️</span>
+                  <WarningIcon className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>
                     {t(error)}
                     {error === "auth.exists" && (

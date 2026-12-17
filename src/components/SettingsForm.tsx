@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { setPrivacy, updateProfile } from "@/app/profile-actions";
 import { Avatar } from "./Avatar";
 import { useI18n } from "./I18nProvider";
+import { GlobeIcon, LockIcon } from "./NavIcons";
 
 // Recorta la imagen a un cuadrado de 256 px y la comprime (así pesa muy poco)
 async function toSquareJpeg(file: File): Promise<Blob> {
@@ -230,7 +231,7 @@ export function SettingsForm({
       <section className={card}>
         <h2 className={sectionTitle}>{t("set.privacyTitle")}</h2>
         <p className="text-sm">
-          {isPrivate ? `🔒 ${t("onb.private")}` : `🌍 ${t("onb.public")}`}
+          {isPrivate ? <><LockIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> {t("onb.private")}</> : <><GlobeIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> {t("onb.public")}</>}
           <span className="block text-xs text-neutral-500">
             {isPrivate ? t("onb.privateDesc") : t("onb.publicDesc")}
           </span>

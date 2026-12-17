@@ -9,6 +9,7 @@ import { useI18n } from "./I18nProvider";
 import { Avatar } from "./Avatar";
 import { TitleCard } from "./TitleCard";
 import { PlanButton } from "./PlanButton";
+import { DiceIcon, HeartIcon, PinIcon } from "./NavIcons";
 
 export type TogetherItem = { tmdb_id: number; media_type: MediaType; title: string; poster_path: string | null; who: "both" | "me" | "friend" };
 type Kind = "all" | MediaType;
@@ -60,7 +61,7 @@ export function WatchTogether({ items, friendName, friendAvatar, friendId }: { i
           {shown.map((it) =>
             id === "both" ? (
               <div key={`${it.media_type}-${it.tmdb_id}`} className="relative space-y-2">
-                <span className="absolute -right-1.5 -top-1.5 z-10 rounded-md bg-gradient-to-r from-rose-500 to-fuchsia-500 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-white shadow-md">💞 Match</span>
+                <span className="absolute -right-1.5 -top-1.5 z-10 rounded-md bg-gradient-to-r from-rose-500 to-fuchsia-500 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-white shadow-md"><HeartIcon className="inline-block h-3 w-3 align-[-2px]" /> Match</span>
                 <TitleCard id={it.tmdb_id} type={it.media_type} title={it.title} posterPath={it.poster_path} reveal={false} />
                 <PlanButton friendId={friendId} friendName={friendName} meta={{ tmdb_id: it.tmdb_id, media_type: it.media_type, title: it.title, poster_path: it.poster_path }} />
               </div>
@@ -120,7 +121,7 @@ export function WatchTogether({ items, friendName, friendAvatar, friendId }: { i
                     <PlanButton key={`${pick.tmdb_id}-${spin}`} friendId={friendId} friendName={friendName} tone="dark" meta={{ tmdb_id: pick.tmdb_id, media_type: pick.media_type, title: pick.title, poster_path: pick.poster_path }} />
                   </div>
                   <p className="mt-2 inline-flex items-center gap-2 rounded-xl bg-white/15 px-3 py-1 text-sm font-semibold ring-1 ring-white/25">
-                    {pick.who === "both" ? "💞 " + (L ? "You both want to watch it" : "Los dos la queréis ver") : pick.who === "friend" ? (L ? `On ${friendName}'s list` : `En la lista de ${friendName}`) : L ? "On your list" : "En tu lista"}
+                    {pick.who === "both" ? <><HeartIcon className="h-4 w-4" /> {L ? "You both want to watch it" : "Los dos la queréis ver"}</> : pick.who === "friend" ? (L ? `On ${friendName}'s list` : `En la lista de ${friendName}`) : L ? "On your list" : "En tu lista"}
                   </p>
                 </motion.div>
               ) : (
@@ -136,7 +137,7 @@ export function WatchTogether({ items, friendName, friendAvatar, friendId }: { i
               className="mt-5 inline-flex items-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-base font-extrabold text-amber-950 shadow-lg shadow-amber-500/30 transition hover:-translate-y-0.5 hover:bg-amber-300 disabled:opacity-50"
             >
               <motion.span animate={{ rotate: spin * 360 }} transition={{ duration: reduce ? 0 : 0.6 }} aria-hidden="true">
-                🎲
+                <DiceIcon className="h-5 w-5" />
               </motion.span>
               {pick ? (L ? "Another one" : "Otra") : L ? "Pick for us" : "Elegid por nosotros"}
             </button>
@@ -181,9 +182,9 @@ export function WatchTogether({ items, friendName, friendAvatar, friendId }: { i
         ))}
       </div>
 
-      {section("both", L ? "You both want to watch" : "Los dos queréis verla", <span aria-hidden="true">💞</span>)}
+      {section("both", L ? "You both want to watch" : "Los dos queréis verla", <HeartIcon className="h-5 w-5" />)}
       {section("friend", L ? `${friendName} wants to watch` : `Quiere verla ${friendName}`, <Avatar url={friendAvatar} size={24} />)}
-      {section("me", L ? "You want to watch" : "Quieres verla tú", <span aria-hidden="true">📌</span>)}
+      {section("me", L ? "You want to watch" : "Quieres verla tú", <PinIcon className="h-5 w-5" />)}
       {list.length === 0 && <p className="py-8 text-center text-neutral-500">{L ? "No pending titles here." : "No hay pendientes por aquí."}</p>}
     </div>
   );

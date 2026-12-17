@@ -7,6 +7,7 @@ import { adminDeleteUser, adminSetAdmin, adminSetSilence, type AdminActionError 
 import { Avatar } from "./Avatar";
 import { useI18n } from "./I18nProvider";
 import type { DictKey } from "@/lib/dict";
+import { LockIcon } from "./NavIcons";
 
 export type AdminStats = {
   users: number;
@@ -154,7 +155,7 @@ export function AdminUsers({
                         {t("admin.silenced")}
                       </span>
                     )}
-                    {u.is_private && <span className="text-[11px] font-normal text-neutral-500">🔒</span>}
+                    {u.is_private && <span className="text-[11px] font-normal text-neutral-500"><LockIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /></span>}
                     {mine && <span className="text-[11px] font-normal text-neutral-500">({t("admin.you")})</span>}
                   </p>
                   <p className="truncate text-xs text-neutral-500">

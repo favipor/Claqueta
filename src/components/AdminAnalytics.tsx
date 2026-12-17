@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { clearErrors } from "@/app/admin-actions";
 import { useI18n } from "./I18nProvider";
+import { CheckIcon } from "./NavIcons";
 
 export type Analytics = {
   days: { d: string; views: number; users: number }[];
@@ -130,7 +131,7 @@ export function AdminAnalytics({ data, errors }: { data: Analytics | null; error
           </div>
           {errors.length === 0 ? (
             <p className="rounded-2xl border border-dashed border-neutral-300 p-6 text-center text-sm text-neutral-500 dark:border-neutral-700">
-              ✅ {t("admin.noErrors")}
+              <CheckIcon className="inline-block h-4 w-4 align-[-3px]" /> {t("admin.noErrors")}
             </p>
           ) : (
             <ul className="max-h-[65dvh] overflow-y-auto overscroll-contain pr-1 space-y-2">

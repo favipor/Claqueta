@@ -7,6 +7,7 @@ import { STATUSES, type Status } from "@/lib/dict";
 import type { MediaType } from "@/lib/tmdb";
 import { StarRating } from "./StarRating";
 import { useI18n } from "./I18nProvider";
+import { CalendarIcon, LockIcon } from "./NavIcons";
 
 type Initial = { status: Status | null; rating: number | null; private_note: string | null; watched_on?: string | null };
 
@@ -130,7 +131,7 @@ export function TrackPanel({
       {(status === "visto" || status === "volver_a_ver") && (
         <div>
           <label htmlFor="watched-on" className="mb-2 block text-sm font-semibold uppercase tracking-wide text-neutral-500">
-            📅 {t("diary.watchedOn")}
+            <CalendarIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> {t("diary.watchedOn")}
           </label>
           <div className="flex flex-wrap items-center gap-2">
             <input
@@ -164,7 +165,7 @@ export function TrackPanel({
 
       <div>
         <label htmlFor="note" className="mb-1 block text-sm font-semibold uppercase tracking-wide text-neutral-500">
-          🔒 {t("detail.privateNotes")}
+          <LockIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> {t("detail.privateNotes")}
         </label>
         <p className="mb-2 text-xs text-neutral-500">{t("detail.privateHint")}</p>
         <textarea

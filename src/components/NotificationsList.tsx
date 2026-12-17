@@ -9,6 +9,7 @@ import { Avatar } from "./Avatar";
 import { ClapperIcon } from "./ClapperIcon";
 import { useI18n } from "./I18nProvider";
 import type { DictKey } from "@/lib/dict";
+import { TvIcon, WarningIcon } from "./NavIcons";
 
 export type NotifItem = {
   id: string;
@@ -84,8 +85,8 @@ export function NotificationsList({ items }: { items: NotifItem[] }) {
               }`}
             >
               {n.type === "app_error" ? (
-                <span aria-hidden="true" className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-xl text-white">
-                  ⚠️
+                <span aria-hidden="true" className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-white">
+                  <WarningIcon className="h-5 w-5" />
                 </span>
               ) : n.type === "new_episode" ? (
                 <span aria-hidden="true" className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand to-teal-400 text-white">
@@ -112,7 +113,7 @@ export function NotificationsList({ items }: { items: NotifItem[] }) {
                       href={n.href ?? "#"}
                       className="font-semibold after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-fg"
                     >
-                      📺 {text} {n.titleName ?? ""}
+                      <TvIcon className="inline-block h-4 w-4 align-[-3px]" /> {text} {n.titleName ?? ""}
                     </Link>
                   ) : n.href ? (
                     <Link

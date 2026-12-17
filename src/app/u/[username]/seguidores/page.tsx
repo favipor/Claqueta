@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getT } from "@/lib/i18n-server";
 import { Avatar } from "@/components/Avatar";
 import type { Person } from "@/components/RequestsPanel";
+import { LockIcon } from "@/components/NavIcons";
 
 type Props = {
   params: Promise<{ username: string }>;
@@ -57,7 +58,7 @@ export default async function ConnectionsPage({ params, searchParams }: Props) {
       </nav>
 
       {!canView ? (
-        <p className="py-8 text-center text-neutral-500">🔒 {t("profile.privateMsg")}</p>
+        <p className="py-8 text-center text-neutral-500"><LockIcon className="inline-block h-4 w-4 align-[-3px]" /> {t("profile.privateMsg")}</p>
       ) : people.length === 0 ? (
         <p className="py-8 text-center text-neutral-500">{t("profile.noPeople")}</p>
       ) : (

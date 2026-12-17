@@ -16,6 +16,7 @@ import { VISIBILITIES, type CommentPage, type CommentView, type Visibility } fro
 import { Avatar } from "./Avatar";
 import { MentionTextarea } from "./MentionTextarea";
 import { useI18n } from "./I18nProvider";
+import { ChatIcon, GlobeIcon, LockIcon, UsersIcon, WarningIcon } from "./NavIcons";
 
 // Convierte @usuario en enlaces a su perfil
 function renderBody(body: string) {
@@ -37,7 +38,7 @@ export type Viewer = {
   blocked: boolean;
 };
 
-const VIS_ICON: Record<Visibility, string> = { publico: "🌍", amigos: "👥", privado: "🔒" };
+const VIS_ICON: Record<Visibility, React.ReactNode> = { publico: <GlobeIcon className="inline-block h-3.5 w-3.5 align-[-2px]" />, amigos: <UsersIcon className="inline-block h-3.5 w-3.5 align-[-2px]" />, privado: <LockIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> };
 
 // ---------------------------------------------------------------- formulario
 
@@ -278,7 +279,7 @@ function Message({
             onClick={() => setRevealed(true)}
             className="rounded-lg border border-dashed border-amber-500/60 bg-amber-500/10 px-3 py-2 text-left text-sm font-medium text-amber-800 hover:bg-amber-500/20 dark:text-amber-300"
           >
-            ⚠️ {t("cm.spoilerHidden")}
+            <WarningIcon className="inline-block h-4 w-4 align-[-3px]" /> {t("cm.spoilerHidden")}
           </button>
         ) : (
           <p className="whitespace-pre-wrap break-words text-sm">{renderBody(c.body)}</p>
@@ -466,7 +467,7 @@ export function Conversation({
 
   return (
     <section aria-label={t("cm.title")} className="mx-auto max-w-3xl space-y-5">
-      <h2 className="text-center text-lg font-bold">💬 {t("cm.title")}</h2>
+      <h2 className="flex items-center justify-center gap-2 text-lg font-bold"><ChatIcon className="h-5 w-5" /> {t("cm.title")}</h2>
 
       <div className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
         {canWrite ? (

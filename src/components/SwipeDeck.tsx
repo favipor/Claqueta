@@ -12,6 +12,7 @@ import { setMyTitle } from "./MyTitles";
 import { useI18n } from "./I18nProvider";
 import { SwipeCard, RatePanel, type Choice } from "./SwipeCard";
 import { SynopsisSheet } from "./SynopsisSheet";
+import { CheckIcon, PinIcon, PlayIcon, XIcon } from "./NavIcons";
 
 type Counts = Record<Choice, number>;
 const ZERO: Counts = { visto: 0, viendo: 0, pendiente: 0, skip: 0 };
@@ -125,11 +126,11 @@ export function SwipeDeck() {
 
   // ---------- Resumen al terminar ----------
   if (finished) {
-    const rows: [string, string, number][] = [
-      ["✓", L ? "Watched" : "Vistas", counts.visto],
-      ["▶", L ? "Watching" : "Viendo", counts.viendo],
-      ["📌", L ? "Pending" : "Pendientes", counts.pendiente],
-      ["✕", L ? "Skipped" : "Pasadas", counts.skip],
+    const rows: [React.ReactNode, string, number][] = [
+      [<CheckIcon key="v" className="mx-auto h-5 w-5" />, L ? "Watched" : "Vistas", counts.visto],
+      [<PlayIcon key="w" className="mx-auto h-5 w-5" />, L ? "Watching" : "Viendo", counts.viendo],
+      [<PinIcon key="p" className="mx-auto h-5 w-5" />, L ? "Pending" : "Pendientes", counts.pendiente],
+      [<XIcon key="x" className="mx-auto h-5 w-5" />, L ? "Skipped" : "Pasadas", counts.skip],
     ];
     return (
       <div className="mx-auto max-w-md overflow-hidden rounded-2xl bg-white text-center shadow-2xl ring-1 ring-black/5 dark:bg-neutral-900 dark:ring-white/10">
@@ -209,7 +210,7 @@ export function SwipeDeck() {
       </div>
 
       <p className="mb-2 text-center text-xs font-semibold text-neutral-500" aria-live="polite">
-        ✓ {counts.visto} · ▶ {counts.viendo} · 📌 {counts.pendiente} · ✕ {counts.skip}
+        <span className="inline-flex items-center gap-1"><CheckIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> {counts.visto}</span> · <span className="inline-flex items-center gap-1"><PlayIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> {counts.viendo}</span> · <span className="inline-flex items-center gap-1"><PinIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> {counts.pendiente}</span> · <span className="inline-flex items-center gap-1"><XIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> {counts.skip}</span>
       </p>
 
       <div className="relative h-[calc(100dvh-17.5rem)] max-h-[calc((100vw-2rem)*1.5)] min-h-[18rem] w-full sm:aspect-[2/3] sm:h-auto sm:max-h-none sm:min-h-0">
@@ -263,19 +264,19 @@ export function SwipeDeck() {
 
       <div className="mt-3 grid grid-cols-4 gap-2 sm:mt-4">
         <button type="button" disabled={locked || !!rateFor || !current} onClick={() => choose("skip")} className={`${btn} bg-neutral-100 text-neutral-600 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700`}>
-          <span className="text-xl" aria-hidden="true">✕</span>
+          <XIcon className="h-5 w-5" />
           {L ? "Not for me" : "No me interesa"}
         </button>
         <button type="button" disabled={locked || !!rateFor || !current} onClick={() => choose("pendiente")} className={`${btn} bg-orange-100 text-orange-800 hover:bg-orange-200 dark:bg-orange-900/40 dark:text-orange-300`}>
-          <span className="text-xl" aria-hidden="true">📌</span>
+          <PinIcon className="h-5 w-5" />
           {L ? "Pending" : "Pendiente"}
         </button>
         <button type="button" disabled={locked || !!rateFor || !current} onClick={() => choose("viendo")} className={`${btn} bg-amber-100 text-amber-800 hover:bg-amber-200 dark:bg-amber-900/40 dark:text-amber-300`}>
-          <span className="text-xl" aria-hidden="true">▶</span>
+          <PlayIcon className="h-5 w-5" />
           {L ? "Watching" : "Viendo"}
         </button>
         <button type="button" disabled={locked || !!rateFor || !current} onClick={() => choose("visto")} className={`${btn} bg-emerald-100 text-emerald-800 hover:bg-emerald-200 dark:bg-emerald-900/40 dark:text-emerald-300`}>
-          <span className="text-xl" aria-hidden="true">✓</span>
+          <CheckIcon className="h-5 w-5" />
           {L ? "Watched" : "Visto"}
         </button>
       </div>

@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { setShareActivity } from "@/app/profile-actions";
 import { useI18n } from "./I18nProvider";
+import { EyeIcon } from "./NavIcons";
 
 // Ajustes → si lo que marcas (visto, viendo, notas...) sale en «Actividad» de quien te sigue
 export function ActivityToggle({ initial }: { initial: boolean }) {
@@ -24,7 +25,7 @@ export function ActivityToggle({ initial }: { initial: boolean }) {
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2 className="flex items-center gap-2 text-lg font-bold">
-            <span aria-hidden="true">👀</span> {t("act.settingTitle")}
+            <EyeIcon className="inline-block h-5 w-5 align-[-4px]" /> {t("act.settingTitle")}
           </h2>
           <p className="mt-1 text-sm text-neutral-500">{on ? t("act.settingOn") : t("act.settingOff")}</p>
         </div>

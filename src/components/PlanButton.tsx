@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { proposePlan } from "@/app/together-actions";
 import { useI18n } from "./I18nProvider";
+import { CalendarIcon } from "./NavIcons";
 
 type Meta = { tmdb_id: number; media_type: "movie" | "tv"; title: string; poster_path: string | null };
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -36,7 +37,7 @@ export function PlanButton({ friendId, friendName, meta, tone = "light" }: { fri
           tone === "dark" ? "bg-white/20 text-white ring-1 ring-white/30 hover:bg-white/30" : "bg-rose-100 text-rose-700 hover:bg-rose-200 dark:bg-rose-900/40 dark:text-rose-300"
         }`}
       >
-        📅 {L ? "Plan it" : "Proponer plan"}
+        <CalendarIcon className="h-3.5 w-3.5" /> {L ? "Plan it" : "Proponer plan"}
       </button>
     );
 

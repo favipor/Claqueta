@@ -4,6 +4,7 @@ import { getT } from "@/lib/i18n-server";
 import { genreName } from "@/lib/genres";
 import { img } from "@/lib/tmdb";
 import { Avatar } from "./Avatar";
+import { HeartIcon } from "./NavIcons";
 
 type Pick = { tmdb_id: number; media_type: string; title: string; poster_path: string | null; me: number; them: number };
 export type Compat = { common: number; rated: number; percent: number; genres: number[]; best: Pick | null; clash: Pick | null };
@@ -26,7 +27,7 @@ export async function TogetherHero({
   const pct = compat?.percent ?? null;
   const ring = pct === null ? 0 : (pct / 100) * 2 * Math.PI * 44;
   const mood =
-    pct === null ? "" : pct >= 80 ? (L ? "Soulmates 🍿" : "Almas gemelas 🍿") : pct >= 60 ? (L ? "Great match" : "Muy compatibles") : pct >= 40 ? (L ? "Good vibes" : "Buen rollo") : L ? "Opposites attract" : "Polos opuestos";
+    pct === null ? "" : pct >= 80 ? (L ? "Soulmates" : "Almas gemelas") : pct >= 60 ? (L ? "Great match" : "Muy compatibles") : pct >= 40 ? (L ? "Good vibes" : "Buen rollo") : L ? "Opposites attract" : "Polos opuestos";
 
   const film = (p: Pick, label: string, tone: string, line: string) => (
     <Link href={`/titulo/${p.media_type}/${p.tmdb_id}`} className={`group flex items-center gap-3 rounded-2xl p-3 ring-1 transition hover:-translate-y-0.5 ${tone}`}>
@@ -52,8 +53,8 @@ export async function TogetherHero({
             <span className="rounded-full ring-4 ring-white/80">
               <Avatar url={me.avatar_url} size={64} />
             </span>
-            <span className="z-10 -mx-3 grid h-10 w-10 place-items-center rounded-full bg-white text-xl shadow-lg" aria-hidden="true">
-              💞
+            <span className="z-10 -mx-3 grid h-10 w-10 place-items-center rounded-full bg-white text-rose-500 shadow-lg" aria-hidden="true">
+              <HeartIcon className="h-5 w-5" />
             </span>
             <span className="rounded-full ring-4 ring-white/80">
               <Avatar url={friend.avatar_url} size={64} />
@@ -94,7 +95,7 @@ export async function TogetherHero({
             <div className="flex flex-wrap gap-2">
               {compat.genres.map((g) => (
                 <span key={g} className="rounded-xl bg-white/15 px-3 py-1 text-xs font-bold ring-1 ring-white/25">
-                  ❤️ {genreName(g, lang)}
+                  <HeartIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> {genreName(g, lang)}
                 </span>
               ))}
             </div>

@@ -6,6 +6,7 @@ import { getT } from "@/lib/i18n-server";
 import { Avatar } from "@/components/Avatar";
 import { ClapperIcon } from "@/components/ClapperIcon";
 import { ShareButton } from "@/components/ShareButton";
+import { FilmIcon, StarIcon, UsersIcon } from "@/components/NavIcons";
 
 type Props = { params: Promise<{ username: string }> };
 const clean = (raw: string) => decodeURIComponent(raw).toLowerCase();
@@ -62,9 +63,9 @@ export default async function InvitePage({ params }: Props) {
             </h1>
             <p className="mt-2 text-white/80">{t("invite.text")}</p>
             <ul className="mx-auto mt-5 max-w-xs space-y-1.5 text-left text-sm text-white/90">
-              <li>🎬 {t("invite.p1")}</li>
-              <li>⭐ {t("invite.p2")}</li>
-              <li>👥 {t("invite.p3")}</li>
+              <li className="flex items-center gap-2"><FilmIcon className="h-4 w-4 shrink-0" /> {t("invite.p1")}</li>
+              <li className="flex items-center gap-2"><StarIcon className="h-4 w-4 shrink-0" /> {t("invite.p2")}</li>
+              <li className="flex items-center gap-2"><UsersIcon className="h-4 w-4 shrink-0" /> {t("invite.p3")}</li>
             </ul>
             {auth.user ? (
               <Link href={`/u/${profile.username}`} className="mt-7 inline-block rounded-xl bg-white px-6 py-3 font-bold text-teal-900 shadow-lg hover:-translate-y-0.5">

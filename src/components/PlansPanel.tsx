@@ -6,6 +6,7 @@ import { useState, useTransition } from "react";
 import { setPlanStatus } from "@/app/together-actions";
 import { img } from "@/lib/tmdb";
 import { useI18n } from "./I18nProvider";
+import { CalendarIcon, CheckIcon } from "./NavIcons";
 
 export type Plan = {
   id: string;
@@ -45,7 +46,7 @@ export function PlansPanel({ plans, meId, friendName }: { plans: Plan[]; meId: s
   return (
     <section id="planes" className="scroll-mt-24 space-y-3">
       <h2 className="flex items-center gap-2 text-lg font-bold">
-        📅 {L ? "Your plans" : "Vuestros planes"}
+        <CalendarIcon className="inline-block h-5 w-5 align-[-3px]" /> {L ? "Your plans" : "Vuestros planes"}
       </h2>
       <ul className="grid gap-3 sm:grid-cols-2">
         {list.map((p) => {
@@ -69,7 +70,7 @@ export function PlansPanel({ plans, meId, friendName }: { plans: Plan[]; meId: s
                 <p className="truncate font-bold">{p.title}</p>
                 <p className="text-xs text-neutral-600 dark:text-neutral-300">
                   {day(p.plan_date)} ·{" "}
-                  {confirmed ? (L ? "✅ Confirmed" : "✅ Confirmado") : mine ? (L ? `Waiting for ${friendName}` : `Esperando a ${friendName}`) : L ? `${friendName} invites you` : `${friendName} te invita`}
+                  {confirmed ? <><CheckIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> {L ? "Confirmed" : "Confirmado"}</> : mine ? (L ? `Waiting for ${friendName}` : `Esperando a ${friendName}`) : L ? `${friendName} invites you` : `${friendName} te invita`}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {!confirmed && !mine && (

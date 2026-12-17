@@ -12,7 +12,7 @@ import { BannerEditor } from "@/components/BannerEditor";
 import { FollowButton } from "@/components/FollowButton";
 import { RequestsPanel, type Person } from "@/components/RequestsPanel";
 import { ProfilePills } from "@/components/ProfilePills";
-import { BellIcon, ListIcon, MessageIcon } from "@/components/NavIcons";
+import { BellIcon, EyeIcon, ListIcon, LockIcon, MessageIcon } from "@/components/NavIcons";
 import { ShareProfile } from "@/components/ShareProfile";
 import { BlockButton } from "@/components/BlockButton";
 import { StatsPanel } from "@/components/StatsPanel";
@@ -213,7 +213,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
                     title={t("profile.private")}
                     className="rounded-md bg-neutral-200 px-2.5 py-0.5 text-xs font-semibold dark:bg-neutral-800"
                   >
-                    🔒 {t("profile.private")}
+                    <LockIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> {t("profile.private")}
                   </span>
                 )}
               </h1>
@@ -281,7 +281,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
                   className="text-xs text-neutral-500"
                   title={t("profile.visitsHint")}
                 >
-                  👁 <strong>{visits}</strong> {t("profile.visits")} · {t("profile.visitsHint")}
+                  <EyeIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> <strong>{visits}</strong> {t("profile.visits")} · {t("profile.visitsHint")}
                 </span>
               )}
             </div>
@@ -325,9 +325,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
       {!canView ? (
         <Reveal>
           <div className="rounded-2xl border border-dashed border-neutral-300 p-10 text-center dark:border-neutral-700">
-            <p className="text-3xl" aria-hidden="true">
-              🔒
-            </p>
+            <LockIcon className="mx-auto h-8 w-8 text-neutral-400" />
             <p className="mt-2 font-semibold">{t("profile.private")}</p>
             <p className="mt-1 text-sm text-neutral-500">
               {user ? t("profile.privateMsg") : t("profile.privateLogin")}

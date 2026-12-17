@@ -11,6 +11,7 @@ import { setMyTitle } from "./MyTitles";
 import { useI18n } from "./I18nProvider";
 import { ClapperIcon } from "./ClapperIcon";
 import { startTour } from "./TourCoach";
+import { BookIcon, CalendarIcon, CheckIcon, PinIcon, PlayIcon, SparklesIcon, TrophyIcon, UsersIcon, XIcon } from "./NavIcons";
 
 const GOAL = 5;
 
@@ -159,8 +160,17 @@ export function GuidedStart({ pool: initialPool, username, direct = false }: { p
         <div className="p-7">
           <p className="font-semibold">{L ? "Now a 1-minute tour:" : "Ahora un recorrido de 1 minuto:"}</p>
           <ol className="mx-auto mt-3 max-w-xs space-y-2 text-left text-sm text-neutral-600 dark:text-neutral-300">
-            {(L ? ["📚 Your list", "✨ Recommendations for you", "👥 Friends", "📅 Release calendar", "🏆 Your profile and achievements"] : ["📚 Tu lista", "✨ Recomendaciones para ti", "👥 Amigos", "📅 Calendario de estrenos", "🏆 Tu perfil y tus logros"]).map((s) => (
-              <li key={s} className="rounded-xl bg-neutral-100 px-3 py-2 dark:bg-neutral-800">
+            {(
+              [
+                [BookIcon, L ? "Your list" : "Tu lista"],
+                [SparklesIcon, L ? "Recommendations for you" : "Recomendaciones para ti"],
+                [UsersIcon, L ? "Friends" : "Amigos"],
+                [CalendarIcon, L ? "Release calendar" : "Calendario de estrenos"],
+                [TrophyIcon, L ? "Your profile and achievements" : "Tu perfil y tus logros"],
+              ] as const
+            ).map(([Ic, s]) => (
+              <li key={s} className="flex items-center gap-2.5 rounded-xl bg-neutral-100 px-3 py-2 dark:bg-neutral-800">
+                <Ic className="h-4 w-4 shrink-0 text-brand-fg" />
                 {s}
               </li>
             ))}
@@ -221,19 +231,19 @@ export function GuidedStart({ pool: initialPool, username, direct = false }: { p
 
       <div className="mt-5 grid grid-cols-4 gap-2">
         <button type="button" disabled={locked || !!rateFor} onClick={() => choose("skip")} className={`${btn} bg-neutral-100 text-neutral-600 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700`}>
-          <span className="text-xl" aria-hidden="true">✕</span>
+          <XIcon className="h-5 w-5" />
           {L ? "Not for me" : "No me interesa"}
         </button>
         <button type="button" disabled={locked || !!rateFor} onClick={() => choose("pendiente")} className={`${btn} bg-orange-100 text-orange-800 hover:bg-orange-200 dark:bg-orange-900/40 dark:text-orange-300`}>
-          <span className="text-xl" aria-hidden="true">📌</span>
+          <PinIcon className="h-5 w-5" />
           {L ? "Pending" : "Pendiente"}
         </button>
         <button type="button" disabled={locked || !!rateFor} onClick={() => choose("viendo")} className={`${btn} bg-amber-100 text-amber-800 hover:bg-amber-200 dark:bg-amber-900/40 dark:text-amber-300`}>
-          <span className="text-xl" aria-hidden="true">▶</span>
+          <PlayIcon className="h-5 w-5" />
           {L ? "Watching" : "Viendo"}
         </button>
         <button type="button" disabled={locked || !!rateFor} onClick={() => choose("visto")} className={`${btn} bg-emerald-100 text-emerald-800 hover:bg-emerald-200 dark:bg-emerald-900/40 dark:text-emerald-300`}>
-          <span className="text-xl" aria-hidden="true">✓</span>
+          <CheckIcon className="h-5 w-5" />
           {L ? "Watched" : "Visto"}
         </button>
       </div>

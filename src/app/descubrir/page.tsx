@@ -10,6 +10,7 @@ import { FollowButton } from "@/components/FollowButton";
 import { ShareProfile } from "@/components/ShareProfile";
 import { ScrollRow } from "@/components/ScrollRow";
 import { BannerBg } from "@/components/BannerBg";
+import { HeartIcon, LockIcon, PopcornIcon, SparklesIcon } from "@/components/NavIcons";
 
 export const metadata = { title: "Descubrir" };
 
@@ -47,9 +48,9 @@ export default async function DiscoverPage() {
   const taken = new Set<string>();
   const pick = (f: (p: Person) => boolean) => people.filter((p) => !taken.has(p.id) && f(p) && !!taken.add(p.id));
   const groups = [
-    { id: "afines", icon: "💘", title: t("disc.rowAffinity"), people: pick((p) => (p.affinity ?? 0) >= 50) },
-    { id: "comun", icon: "🍿", title: t("disc.rowShared"), people: pick((p) => p.shared_count > 0) },
-    { id: "resto", icon: "✨", title: t("disc.rowMore"), people: pick(() => true) },
+    { id: "afines", icon: <HeartIcon className="h-5 w-5" />, title: t("disc.rowAffinity"), people: pick((p) => (p.affinity ?? 0) >= 50) },
+    { id: "comun", icon: <PopcornIcon className="h-5 w-5" />, title: t("disc.rowShared"), people: pick((p) => p.shared_count > 0) },
+    { id: "resto", icon: <SparklesIcon className="h-5 w-5" />, title: t("disc.rowMore"), people: pick(() => true) },
   ];
 
   // Tarjeta de cada persona: banda con vuestras carátulas en común (o un degradado), avatar encima,
@@ -105,13 +106,13 @@ export default async function DiscoverPage() {
 
           <div className="mt-3">
             {p.is_private ? (
-              <p className="rounded-xl bg-neutral-100 px-3 py-2 text-xs text-neutral-500 dark:bg-neutral-800">🔒 {t("disc.private")}</p>
+              <p className="rounded-xl bg-neutral-100 px-3 py-2 text-xs text-neutral-500 dark:bg-neutral-800"><LockIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> {t("disc.private")}</p>
             ) : p.shared_count > 0 ? (
               <>
                 <p className="text-xs leading-snug text-neutral-600 dark:text-neutral-300">
                   {p.shared?.[0] ? (
                     <>
-                      🍿 {t("disc.bothHave")} <b className="text-neutral-900 dark:text-white">{p.shared[0].title}</b>
+                      <PopcornIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> {t("disc.bothHave")} <b className="text-neutral-900 dark:text-white">{p.shared[0].title}</b>
                       {p.shared_count > 1 ? ` ${t("disc.andMore").replace("{n}", String(p.shared_count - 1))}` : ""}
                     </>
                   ) : (

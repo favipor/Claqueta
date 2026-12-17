@@ -4,6 +4,7 @@ import { img } from "@/lib/tmdb";
 import { createClient } from "@/lib/supabase/server";
 import { getT } from "@/lib/i18n-server";
 import { Avatar } from "./Avatar";
+import { EyeOffIcon, TrophyIcon } from "./NavIcons";
 
 type Row = { user_id: string; username: string; display_name: string | null; avatar_url: string | null; episodes: number; movies: number; is_me: boolean };
 
@@ -38,7 +39,7 @@ export async function FriendsRanking({ hidden, posters = [] }: { hidden: boolean
       </div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-indigo-950/85 via-violet-950/80 to-fuchsia-950/90" aria-hidden="true" />
       <div className="relative flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-lg font-extrabold">🏆 {L ? "This week among friends" : "Esta semana entre amigos"}</h2>
+        <h2 className="flex items-center gap-2 text-lg font-extrabold"><TrophyIcon className="h-5 w-5" /> {L ? "This week among friends" : "Esta semana entre amigos"}</h2>
         <p className="text-xs text-white/70">{L ? "Episodes + movies watched since Monday" : "Capítulos y pelis vistos desde el lunes"}</p>
       </div>
       <div className="relative mt-2 flex shrink-0 items-end justify-center gap-3">
@@ -73,7 +74,7 @@ export async function FriendsRanking({ hidden, posters = [] }: { hidden: boolean
           ))}
         </ol>
       )}
-      {hidden && <p className="relative mt-3 text-xs text-white/75">🙈 {L ? "You don't appear because your activity is hidden." : "Tú no apareces porque tienes tu actividad oculta."}</p>}
+      {hidden && <p className="relative mt-3 text-xs text-white/75"><EyeOffIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> {L ? "You don't appear because your activity is hidden." : "Tú no apareces porque tienes tu actividad oculta."}</p>}
     </section>
   );
 }

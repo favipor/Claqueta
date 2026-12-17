@@ -9,6 +9,7 @@ import { FriendsTabs } from "@/components/FriendsTabs";
 import { Avatar } from "@/components/Avatar";
 import { ChallengeJoin } from "@/components/ChallengeJoin";
 import { ScrollRow } from "@/components/ScrollRow";
+import { FilmIcon, FlameIcon, TargetIcon, TrophyIcon, UsersIcon } from "@/components/NavIcons";
 
 export const metadata = { title: "Retos", robots: { index: false } };
 
@@ -78,7 +79,7 @@ export default async function ChallengesPage({ searchParams }: { searchParams: P
             <span>
               {L ? "You" : "Tú"}: {n}/{c.items.length}
             </span>
-            {info && info.members > 0 && <span>👥 {info.members}</span>}
+            {info && info.members > 0 && <span className="inline-flex items-center gap-1"><UsersIcon className="h-3.5 w-3.5" /> {info.members}</span>}
           </div>
           <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/20">
             <div className="h-full rounded-full bg-gradient-to-r from-amber-200 to-amber-400" style={{ width: `${(n / c.items.length) * 100}%` }} />
@@ -88,14 +89,14 @@ export default async function ChallengesPage({ searchParams }: { searchParams: P
             <Link href={isOpen ? "/retos" : `/retos?reto=${c.code}#detalle`} scroll={false} className="rounded-xl px-3 py-2 text-xs font-bold text-white/90 ring-1 ring-white/40 hover:bg-white/15">
               {isOpen ? (L ? "Close" : "Cerrar") : L ? "Details" : "Ver detalles"}
             </Link>
-            {n === c.items.length && <span className="rounded-md bg-amber-300 px-2 py-1 text-[11px] font-black text-amber-950">🏆</span>}
+            {n === c.items.length && <span className="rounded-md bg-amber-300 px-2 py-1 text-[11px] font-black text-amber-950"><TrophyIcon className="h-3.5 w-3.5" /></span>}
           </div>
         </div>
       </div>
     );
   };
 
-  const row = (id: string, icon: string, title: string, list: Challenge[]) =>
+  const row = (id: string, icon: React.ReactNode, title: string, list: Challenge[]) =>
     list.length ? (
       <section key={id}>
         <h2 className="mb-1 flex items-center gap-2 text-xl font-bold">
@@ -118,7 +119,7 @@ export default async function ChallengesPage({ searchParams }: { searchParams: P
     <div className="mx-auto max-w-6xl space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight">🎯 {L ? "Challenges" : "Retos"}</h1>
+          <h1 className="flex items-center gap-2.5 text-3xl font-extrabold tracking-tight"><TargetIcon className="h-7 w-7" /> {L ? "Challenges" : "Retos"}</h1>
           <p className="mt-1 max-w-xl text-sm text-neutral-500">
             {L ? "Join a saga, get your friends in and fill the bar together." : "Apúntate a una saga, anima a tus amigos y llenad la barra entre todos."}
           </p>
@@ -131,8 +132,8 @@ export default async function ChallengesPage({ searchParams }: { searchParams: P
         </p>
       )}
 
-      {row("activos", "🔥", L ? "In progress with friends" : "En marcha con tus amigos", active)}
-      {row("todos", "🎬", L ? "More challenges" : active.length ? "Más retos" : "Todos los retos", rest)}
+      {row("activos", <FlameIcon className="h-5 w-5" />, L ? "In progress with friends" : "En marcha con tus amigos", active)}
+      {row("todos", <FilmIcon className="h-5 w-5" />, L ? "More challenges" : active.length ? "Más retos" : "Todos los retos", rest)}
 
       {open && (
         <section id="detalle" className={`scroll-mt-24 overflow-hidden rounded-2xl bg-gradient-to-br text-white shadow-xl ${open.gradient}`}>

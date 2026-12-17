@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ACHIEVEMENTS, TIER_NAMES, TOTAL_TIERS, tierOf, type AchStats } from "@/lib/achievements";
 import { useI18n } from "./I18nProvider";
+import { LockIcon, TrophyIcon } from "./NavIcons";
 
 // Colores de cada nivel: bloqueado, bronce, plata, oro
 const MEDAL = [
@@ -30,7 +31,7 @@ export function AchievementsPanel({ stats, own }: { stats: AchStats; own: boolea
     <section className="space-y-4" aria-labelledby="ach-title">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2 id="ach-title" className="text-lg font-bold">
-          🏆 {L ? "Achievements" : "Logros"}
+          <TrophyIcon className="inline-block h-5 w-5 align-[-3px]" /> {L ? "Achievements" : "Logros"}
         </h2>
         <span className="text-sm font-semibold text-neutral-500">
           {got}/{TOTAL_TIERS} {L ? "unlocked" : "conseguidos"}
@@ -94,8 +95,8 @@ export function AchievementsPanel({ stats, own }: { stats: AchStats; own: boolea
                   <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/70 to-transparent transition-transform duration-700 group-hover:translate-x-full" aria-hidden="true" />
                 )}
                 {tier === 0 && (
-                  <span className="absolute bottom-1 right-1 grid h-6 w-6 place-items-center rounded-full bg-neutral-900/80 text-[11px]" aria-hidden="true">
-                    🔒
+                  <span className="absolute bottom-1 right-1 grid h-6 w-6 place-items-center rounded-full bg-neutral-900/80 text-white" aria-hidden="true">
+                    <LockIcon className="h-3 w-3" />
                   </span>
                 )}
               </div>

@@ -11,6 +11,7 @@ import { img, type BackdropHit } from "@/lib/tmdb";
 import { BannerBg } from "./BannerBg";
 import { Avatar } from "./Avatar";
 import { useI18n } from "./I18nProvider";
+import { FilmIcon, PaletteIcon } from "./NavIcons";
 
 // «Personalizar tarjeta»: eliges el banner que ve la gente en tu perfil y en Descubrir gente:
 // un color o la imagen de una peli o serie. Con vista previa en vivo.
@@ -83,13 +84,13 @@ export function BannerEditor({ current, username, displayName, avatarUrl }: { cu
     );
   };
 
-  const tabBtn = (id: "color" | "title", label: string) => (
+  const tabBtn = (id: "color" | "title", label: React.ReactNode) => (
     <button
       type="button"
       role="tab"
       aria-selected={tab === id}
       onClick={() => setTab(id)}
-      className={`flex-1 rounded-lg py-2 text-sm font-bold transition ${tab === id ? "bg-brand text-white shadow-sm" : "text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200"}`}
+      className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-bold transition ${tab === id ? "bg-brand text-white shadow-sm" : "text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200"}`}
     >
       {label}
     </button>
@@ -102,7 +103,7 @@ export function BannerEditor({ current, username, displayName, avatarUrl }: { cu
         onClick={() => setOpen(true)}
         className="rounded-xl border border-neutral-300 px-5 py-2 text-sm font-bold transition hover:-translate-y-0.5 hover:bg-neutral-100 hover:shadow-hover dark:border-neutral-700 dark:hover:bg-neutral-800"
       >
-        🎨 {L ? "Customise card" : "Personalizar tarjeta"}
+        <PaletteIcon className="inline-block h-4 w-4 align-[-3px]" /> {L ? "Customise card" : "Personalizar tarjeta"}
       </button>
 
       {mounted &&
@@ -127,7 +128,7 @@ export function BannerEditor({ current, username, displayName, avatarUrl }: { cu
                   className="flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl bg-white text-neutral-900 shadow-2xl sm:rounded-2xl dark:bg-neutral-900 dark:text-neutral-100"
                 >
                   <div className="flex items-center justify-between px-5 pb-2 pt-4">
-                    <h2 className="text-lg font-extrabold">🎨 {L ? "Your card" : "Tu tarjeta"}</h2>
+                    <h2 className="flex items-center gap-2 text-lg font-extrabold"><PaletteIcon className="h-5 w-5" /> {L ? "Your card" : "Tu tarjeta"}</h2>
                     <button type="button" onClick={() => setOpen(false)} aria-label={L ? "Close" : "Cerrar"} className="grid h-9 w-9 place-items-center rounded-full text-2xl leading-none text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800">
                       ×
                     </button>
@@ -151,8 +152,8 @@ export function BannerEditor({ current, username, displayName, avatarUrl }: { cu
                     <p className="mt-2 text-center text-xs text-neutral-500">{L ? "This is how people see you in Find people and on your profile." : "Así te ve la gente en Descubrir gente y en tu perfil."}</p>
 
                     <div className="mt-4 flex gap-1 rounded-xl bg-neutral-100 p-1 dark:bg-neutral-800" role="tablist">
-                      {tabBtn("color", L ? "🎨 Colour" : "🎨 Color")}
-                      {tabBtn("title", L ? "🎬 Movie or series" : "🎬 Película o serie")}
+                      {tabBtn("color", <><PaletteIcon className="h-4 w-4" /> {L ? "Colour" : "Color"}</>)}
+                      {tabBtn("title", <><FilmIcon className="h-4 w-4" /> {L ? "Movie or series" : "Película o serie"}</>)}
                     </div>
 
                     {tab === "color" ? (

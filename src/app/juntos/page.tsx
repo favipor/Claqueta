@@ -9,6 +9,7 @@ import { BannerBg } from "@/components/BannerBg";
 import { WatchTogether, type TogetherItem } from "@/components/WatchTogether";
 import { TogetherHero, type Compat } from "@/components/TogetherHero";
 import { PlansPanel, type Plan } from "@/components/PlansPanel";
+import { PopcornIcon } from "@/components/NavIcons";
 
 export const metadata = { title: "¿Qué vemos juntos?", robots: { index: false } };
 
@@ -64,7 +65,7 @@ export default async function TogetherPage({ searchParams }: { searchParams: Pro
     <div className="mx-auto max-w-5xl space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight">🍿 {t("together.title")}</h1>
+          <h1 className="flex items-center gap-2.5 text-3xl font-extrabold tracking-tight"><PopcornIcon className="h-7 w-7" /> {t("together.title")}</h1>
           <p className="mt-1 max-w-xl text-sm text-neutral-500">{t("together.subtitle")}</p>
         </div>
         <FriendsTabs current="together" />
@@ -114,7 +115,7 @@ export default async function TogetherPage({ searchParams }: { searchParams: Pro
                       <span className="mt-2 w-full truncate font-extrabold">{f.display_name ?? f.username}</span>
                       <span className="w-full truncate text-xs text-neutral-500">@{f.username}</span>
                       <span className="mt-3 whitespace-nowrap rounded-xl bg-brand-fg/10 px-3 py-1.5 text-xs font-bold text-brand-fg ring-1 ring-inset ring-brand-fg/30 transition group-hover:bg-brand group-hover:text-white group-hover:ring-brand">
-                        🍿 <span className="sm:hidden">{L ? "In common" : "En común"}</span>
+                        <PopcornIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> <span className="sm:hidden">{L ? "In common" : "En común"}</span>
                         <span className="hidden sm:inline">{L ? "See what you share" : "Ver qué tenéis en común"}</span>
                       </span>
                     </span>

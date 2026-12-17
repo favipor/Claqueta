@@ -8,6 +8,7 @@ import { useI18n } from "@/components/I18nProvider";
 import { ClapperIcon } from "@/components/ClapperIcon";
 import { PasswordField } from "@/components/PasswordField";
 import type { DictKey } from "@/lib/dict";
+import { WarningIcon } from "@/components/NavIcons";
 
 // Se llega desde el correo de «recuperar contraseña» (?token_hash=…&type=recovery).
 // El enlace funciona aunque se abra en otro dispositivo distinto del que lo pidió.
@@ -107,7 +108,7 @@ export default function ResetPasswordPage() {
           />
           {error && (
             <p role="alert" className="rounded-xl bg-red-50 px-3.5 py-3 text-sm text-red-700 dark:bg-red-950/40 dark:text-red-300">
-              ⚠️ {t(error)}
+              <WarningIcon className="inline-block h-4 w-4 align-[-3px]" /> {t(error)}
             </p>
           )}
           <button

@@ -7,6 +7,7 @@ import { FriendsTabs } from "@/components/FriendsTabs";
 import { FriendsRanking } from "@/components/FriendsRanking";
 import { FriendsTrending } from "@/components/FriendsTrending";
 import type { ActivityRow } from "@/app/profile-actions";
+import { EyeOffIcon } from "@/components/NavIcons";
 
 export const metadata = { title: "Actividad", robots: { index: false } };
 
@@ -35,7 +36,7 @@ export default async function ActivityPage() {
       </div>
       {me && me.share_activity === false && (
         <p className="rounded-xl bg-neutral-100 px-4 py-2.5 text-sm text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
-          🙈 {t("act.youHidden")}{" "}
+          <EyeOffIcon className="inline-block h-4 w-4 align-[-3px]" /> {t("act.youHidden")}{" "}
           <Link href="/ajustes" className="font-semibold text-brand-fg underline">
             {t("nav.settings")}
           </Link>

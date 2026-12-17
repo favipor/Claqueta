@@ -4,6 +4,7 @@ import { getT } from "@/lib/i18n-server";
 import { img } from "@/lib/tmdb";
 import type { ActivityRow } from "@/app/profile-actions";
 import { Avatar } from "./Avatar";
+import { FlameIcon } from "./NavIcons";
 
 // «Lo que más se ve entre tus amigos»: títulos que más amigos han marcado esta semana, con su nota media
 export async function FriendsTrending({ rows }: { rows: ActivityRow[] }) {
@@ -35,7 +36,7 @@ export async function FriendsTrending({ rows }: { rows: ActivityRow[] }) {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-orange-900/80 via-rose-900/80 to-red-950/90" aria-hidden="true" />
 
       <div className="relative">
-        <h2 className="text-lg font-extrabold">🔥 {L ? "Hot among your friends" : "Lo que más se ve entre tus amigos"}</h2>
+        <h2 className="flex items-center gap-2 text-lg font-extrabold"><FlameIcon className="h-5 w-5" /> {L ? "Hot among your friends" : "Lo que más se ve entre tus amigos"}</h2>
         <p className="text-xs text-white/70">{L ? "Last 7 days" : "Últimos 7 días"}</p>
       </div>
       {top.length === 0 ? (

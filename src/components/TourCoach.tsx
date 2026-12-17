@@ -3,16 +3,17 @@
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useI18n } from "./I18nProvider";
+import { BookIcon, CalendarIcon, SparklesIcon, TrophyIcon, UsersIcon } from "./NavIcons";
 
 // Recorrido por la web tras la visita guiada: una tarjeta flotante que te lleva página a página.
 // El paso actual se guarda en el navegador; «Saltar» lo termina en cualquier momento.
 const KEY = "claq_tour";
-type Step = { path: (u: string | null) => string; target?: string; icon: string; title: [string, string]; text: [string, string] };
+type Step = { path: (u: string | null) => string; target?: string; icon: React.ReactNode; title: [string, string]; text: [string, string] };
 
 const STEPS: Step[] = [
   {
     path: () => "/mi-lista",
-    icon: "📚",
+    icon: <BookIcon className="h-6 w-6" />,
     title: ["Tu lista", "Your list"],
     text: [
       "Aquí está todo lo que marcas, incluidos los títulos de hace un momento. Filtra por estado, ordena por nota o busca.",
@@ -22,7 +23,7 @@ const STEPS: Step[] = [
   {
     path: () => "/",
     target: "[data-tour=parati]",
-    icon: "✨",
+    icon: <SparklesIcon className="h-6 w-6" />,
     title: ["Para ti", "For you"],
     text: [
       "Recomendaciones según lo que te gusta. Cámbialas por un título, por un género, o pulsa Sorpresa.",
@@ -31,7 +32,7 @@ const STEPS: Step[] = [
   },
   {
     path: () => "/actividad",
-    icon: "👥",
+    icon: <UsersIcon className="h-6 w-6" />,
     title: ["Amigos", "Friends"],
     text: [
       "Mira lo que ven tus amigos y reacciona. En «Juntos» elegís qué ver entre dos y en «Descubrir gente» encuentras personas con tus gustos.",
@@ -40,14 +41,14 @@ const STEPS: Step[] = [
   },
   {
     path: () => "/calendario",
-    icon: "📅",
+    icon: <CalendarIcon className="h-6 w-6" />,
     title: ["Calendario", "Calendar"],
     text: ["Los estrenos de tus series y lo que llega a los cines de España, día a día.", "Upcoming episodes of your shows and what's hitting cinemas, day by day."],
   },
   {
     path: (u) => (u ? `/u/${u}` : "/"),
     target: "#ach-title",
-    icon: "🏆",
+    icon: <TrophyIcon className="h-6 w-6" />,
     title: ["Tu perfil", "Your profile"],
     text: ["Tus estadísticas, tu racha y tus logros. ¡A por el oro!", "Your stats, streak and achievements. Go for gold!"],
   },
@@ -152,7 +153,7 @@ export function TourCoach() {
           </button>
           {here ? (
             <button type="button" onClick={() => go(st.step + 1)} className="rounded-xl bg-white px-4 py-2 text-sm font-bold text-neutral-900 hover:bg-teal-100">
-              {last ? (L ? "Finish 🎉" : "Terminar 🎉") : L ? "Next →" : "Siguiente →"}
+              {last ? (L ? "Finish" : "Terminar") : L ? "Next →" : "Siguiente →"}
             </button>
           ) : (
             <button type="button" onClick={() => router.push(step.path(st.user))} className="rounded-xl bg-white px-4 py-2 text-sm font-bold text-neutral-900 hover:bg-teal-100">
