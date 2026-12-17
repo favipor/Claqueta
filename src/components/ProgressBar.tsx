@@ -27,7 +27,7 @@ export function ProgressBar({
       className={`h-2 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-700 ${className}`}
     >
       <motion.div
-        className="h-full rounded-full bg-gradient-to-r from-brand to-teal-400"
+        className="h-full rounded-full bg-brand"
         initial={reduce ? false : { width: 0 }}
         animate={{ width: `${pct}%` }}
         transition={{ duration: reduce ? 0 : 0.6, ease: "easeOut" }}

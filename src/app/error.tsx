@@ -27,7 +27,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
 
   return (
     <div className="mx-auto flex max-w-md flex-col items-center py-20 text-center">
-      <span className="grid h-20 w-20 -rotate-6 place-items-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-lg">
+      <span className="grid h-20 w-20 -rotate-6 place-items-center rounded-2xl bg-amber-500 text-white">
         <ClapperIcon className="h-11 w-11" />
       </span>
       <h1 className="mt-6 text-2xl font-bold">{t("err.title")}</h1>

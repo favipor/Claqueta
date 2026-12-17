@@ -46,7 +46,7 @@ export default async function ActivityPage() {
       <div className="grid min-h-0 flex-1 gap-5 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
         <div className="flex min-h-0 flex-col gap-5 lg:h-full">
           <FriendsRanking hidden={me?.share_activity === false} posters={posters} />
-          <FriendsTrending rows={rows} />
+          <FriendsTrending rows={rows} fallback={posters.slice(6)} />
         </div>
         <div className="min-h-0">
           <ActivityFeed initial={rows.slice(0, 30)} myUsername={me?.username ?? null} />

@@ -28,7 +28,7 @@ export function Avatar({
     <span
       aria-hidden="true"
       style={style}
-      className={`grid shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-brand to-teal-400 text-white ${className}`}
+      className={`grid shrink-0 place-items-center overflow-hidden rounded-full bg-brand text-white ${className}`}
     >
       <svg viewBox="0 0 24 24" style={{ width: size * 0.62, height: size * 0.62 }} className="fill-current">
         <circle cx="12" cy="8.5" r="4" />

@@ -298,7 +298,7 @@ export function NavbarClient({ account }: { account: Account | null }) {
               {langBtn}
               <Link
               href="/login"
-              className="group ml-1 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-brand to-teal-800 px-5 py-2 text-sm font-bold text-white shadow-md transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg"
+              className="group ml-1 flex items-center gap-1.5 rounded-xl bg-brand px-5 py-2 text-sm font-bold text-white hover:bg-brand-dark shadow-md transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg"
             >
               {t("nav.login")}
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

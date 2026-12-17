@@ -7,7 +7,7 @@ import { Avatar } from "./Avatar";
 import { FlameIcon } from "./NavIcons";
 
 // «Lo que más se ve entre tus amigos»: títulos que más amigos han marcado esta semana, con su nota media
-export async function FriendsTrending({ rows }: { rows: ActivityRow[] }) {
+export async function FriendsTrending({ rows, fallback = [] }: { rows: ActivityRow[]; fallback?: string[] }) {
   const { lang } = await getT();
   const L = lang === "en";
   const since = Date.now() - 7 * 864e5;
@@ -21,19 +21,21 @@ export async function FriendsTrending({ rows }: { rows: ActivityRow[] }) {
     map.set(k, cur);
   }
   const top = [...map.values()].sort((a, b) => b.people.length - a.people.length || b.ratings.length - a.ratings.length).slice(0, 6);
-  const posters = top.map((x) => x.r.poster_path).filter((p): p is string => !!p);
+  // Si esta semana no hay nada, de fondo van las carátulas de la actividad reciente (nunca un cuadro negro)
+  const own = top.map((x) => x.r.poster_path).filter((p): p is string => !!p);
+  const posters = own.length ? own : fallback.slice(0, 6);
 
   return (
-    <section className="relative flex min-h-[18rem] flex-col overflow-hidden rounded-2xl bg-gradient-to-br from-orange-600 via-rose-700 to-red-900 p-5 text-white shadow-lg ring-1 ring-white/10 lg:min-h-0 lg:flex-1 lg:basis-0">
+    <section className="grain relative flex min-h-[18rem] flex-col overflow-hidden rounded-2xl bg-neutral-900 p-5 text-white shadow-lg ring-1 ring-white/10 lg:min-h-0 lg:flex-1 lg:basis-0">
       {/* Carátulas de fondo, difuminadas */}
-      <div className="pointer-events-none absolute -inset-6 grid -rotate-3 grid-cols-3 gap-1.5 opacity-55 blur-[1px]" aria-hidden="true">
+      <div className="pointer-events-none absolute -inset-6 grid -rotate-3 grid-cols-3 gap-1.5 opacity-70" aria-hidden="true">
         {posters.concat(posters).slice(0, 6).map((p, i) => (
           <div key={i} className="relative">
             <Image src={img(p, "w185")!} alt="" fill sizes="140px" className="object-cover" />
           </div>
         ))}
       </div>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-orange-900/80 via-rose-900/80 to-red-950/90" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-neutral-950/85 via-neutral-950/70 to-neutral-950/90" aria-hidden="true" />
 
       <div className="relative">
         <h2 className="flex items-center gap-2 text-lg font-extrabold"><FlameIcon className="h-5 w-5" /> {L ? "Hot among your friends" : "Lo que más se ve entre tus amigos"}</h2>
@@ -57,7 +59,7 @@ export async function FriendsTrending({ rows }: { rows: ActivityRow[] }) {
                     <span className="mt-1 flex items-center gap-2">
                       <span className="flex -space-x-2">
                         {people.slice(0, 4).map((p) => (
-                          <span key={p.user_id} className="rounded-full ring-2 ring-rose-950">
+                          <span key={p.user_id} className="rounded-full ring-2 ring-neutral-950">
                             <Avatar url={p.avatar_url} size={20} />
                           </span>
                         ))}

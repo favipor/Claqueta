@@ -40,7 +40,7 @@ export default async function InvitePage({ params }: Props) {
   const isMe = auth.user?.id === profile.id;
 
   return (
-    <div className="relative left-1/2 -mt-8 flex min-h-[calc(100svh-4.5rem)] w-screen -translate-x-1/2 items-center justify-center overflow-hidden bg-gradient-to-br from-teal-950 via-teal-800 to-teal-600 px-4 py-12 text-white">
+    <div className="relative left-1/2 -mt-8 flex min-h-[calc(100svh-4.5rem)] w-screen -translate-x-1/2 items-center justify-center overflow-hidden grain bg-teal-950 px-4 py-12 text-white">
       <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-teal-300/20 blur-3xl" />
       <div className="relative w-full max-w-md rounded-2xl bg-white/10 p-8 text-center ring-1 ring-white/20 backdrop-blur">
         <span className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-white/15">

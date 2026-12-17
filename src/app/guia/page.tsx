@@ -27,7 +27,7 @@ export default async function GuidePage() {
   );
   return (
     <div className="mx-auto max-w-5xl space-y-8">
-      <header className="space-y-4 rounded-2xl bg-gradient-to-br from-teal-700 to-teal-950 p-6 text-white sm:p-9">
+      <header className="space-y-4 rounded-2xl grain bg-teal-900 p-6 text-white sm:p-9">
         <h1 className="text-3xl font-extrabold sm:text-4xl">{t("guide.link")}</h1>
         <p className="max-w-2xl text-teal-50">{guide.intro}</p>
         <div className="flex flex-wrap gap-3">

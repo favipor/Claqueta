@@ -134,7 +134,7 @@ export function SwipeDeck() {
     ];
     return (
       <div className="mx-auto max-w-md overflow-hidden rounded-2xl bg-white text-center shadow-2xl ring-1 ring-black/5 dark:bg-neutral-900 dark:ring-white/10">
-        <div className="bg-gradient-to-br from-teal-500 via-teal-700 to-neutral-950 px-8 pb-8 pt-10 text-white">
+        <div className="grain bg-teal-900 px-8 pb-8 pt-10 text-white">
           <p className="text-6xl" aria-hidden="true">
             {marked ? "🎉" : "👋"}
           </p>

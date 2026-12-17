@@ -42,7 +42,7 @@ export async function Footer() {
 
   return (
     <footer className="mt-10 bg-gradient-to-b from-neutral-900 to-neutral-950 text-sm text-neutral-300">
-      <div className="h-1 bg-gradient-to-r from-teal-400 via-brand to-emerald-500" aria-hidden="true" />
+      <div className="h-1 bg-brand" aria-hidden="true" />
       {/* En el móvil: marca centrada y las tres columnas de enlaces a la par, compactas */}
       <div className="mx-auto grid max-w-6xl gap-7 px-4 py-8 text-center sm:py-10 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-x-24 lg:gap-y-10 lg:py-12 lg:text-left">
         <div className="flex flex-col items-center gap-3 lg:items-start lg:gap-4">

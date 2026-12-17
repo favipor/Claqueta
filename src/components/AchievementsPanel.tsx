@@ -39,7 +39,7 @@ export function AchievementsPanel({ stats, own }: { stats: AchStats; own: boolea
       </div>
 
       {/* Racha */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-orange-500 via-rose-500 to-fuchsia-600 p-5 text-white shadow-lg">
+      <div className="relative overflow-hidden rounded-2xl bg-neutral-900 p-5 text-white shadow-lg ring-1 ring-white/10 grain">
         <div className="pointer-events-none absolute -right-8 -top-10 text-[9rem] leading-none opacity-20" aria-hidden="true">
           🔥
         </div>

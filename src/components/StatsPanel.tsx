@@ -66,7 +66,7 @@ export async function StatsPanel({ stats }: { stats: ProfileStats }) {
                   className="h-2 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-700"
                 >
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-brand to-teal-400"
+                    className="h-full rounded-full bg-brand"
                     style={{ width: `${Math.round((g.n / maxGenre) * 100)}%` }}
                   />
                 </div>

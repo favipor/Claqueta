@@ -124,7 +124,7 @@ export default function LoginPage() {
   return (
     <div className="mx-auto grid max-w-4xl overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xl shadow-black/5 dark:border-neutral-800 dark:bg-neutral-900 md:grid-cols-[1fr_1.1fr]">
       {/* Panel de bienvenida (solo en pantallas anchas) */}
-      <aside className="relative hidden overflow-hidden bg-gradient-to-br from-teal-600 via-teal-800 to-neutral-950 p-10 text-white md:flex md:flex-col md:justify-between">
+      <aside className="relative hidden overflow-hidden grain bg-teal-900 p-10 text-white md:flex md:flex-col md:justify-between">
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-teal-300/25 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-amber-400/15 blur-3xl" aria-hidden="true" />
         <Link href="/" className="relative inline-flex items-center gap-2.5 text-2xl font-extrabold">

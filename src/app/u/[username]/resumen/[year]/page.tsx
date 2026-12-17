@@ -67,7 +67,7 @@ export default async function YearPage({ params }: Props) {
   );
 
   const shell = (children: React.ReactNode) => (
-    <div className="relative left-1/2 -mt-8 w-screen -translate-x-1/2 overflow-hidden bg-gradient-to-br from-teal-950 via-teal-800 to-teal-600 px-4 py-12 text-white">
+    <div className="relative left-1/2 -mt-8 w-screen -translate-x-1/2 overflow-hidden grain bg-teal-950 px-4 py-12 text-white">
       <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-teal-300/20 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-emerald-300/10 blur-3xl" />
       <div className="relative mx-auto max-w-4xl space-y-10">{children}</div>

@@ -56,18 +56,17 @@ export default async function ChallengesPage({ searchParams }: { searchParams: P
     const isOpen = open?.code === c.code;
     const cv = covers.get(c.code) ?? [];
     return (
-      <div className={`relative flex w-72 shrink-0 snap-start flex-col self-stretch overflow-hidden rounded-2xl bg-gradient-to-br p-5 text-white shadow-lg sm:w-80 ${c.gradient} ${isOpen ? "ring-4 ring-inset ring-amber-300" : ""}`}>
-        {/* Carteles en abanico */}
-        <div className="pointer-events-none absolute -right-3 top-4 flex opacity-50" aria-hidden="true">
-          {cv.slice(0, 4).map((x, k) =>
-            x.poster_path ? (
-              <span key={k} className="relative -ml-7 h-24 w-16 overflow-hidden rounded-lg shadow-lg ring-1 ring-white/30" style={{ transform: `rotate(${(k - 1.5) * 9}deg)` }}>
-                <Image src={img(x.poster_path, "w92")!} alt="" fill sizes="64px" className="object-cover" />
-              </span>
-            ) : null
-          )}
+      <div className={`grain relative flex w-72 shrink-0 snap-start flex-col self-stretch overflow-hidden rounded-2xl bg-neutral-900 p-5 text-white shadow-lg sm:w-80 ${isOpen ? "ring-2 ring-inset ring-teal-300" : "ring-1 ring-white/10"}`}>
+        {/* Fondo: las carátulas de la saga, una junto a otra y oscurecidas */}
+        <div className="pointer-events-none absolute inset-0 flex" aria-hidden="true">
+          {cv.filter((x) => x.poster_path).slice(0, 4).map((x, k) => (
+            <span key={k} className="relative h-full flex-1">
+              <Image src={img(x.poster_path, "w185")!} alt="" fill sizes="80px" className="object-cover" />
+            </span>
+          ))}
         </div>
-        <div className="relative max-w-[62%]">
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/85 to-neutral-950/45" aria-hidden="true" />
+        <div className="relative">
           <p className="text-3xl" aria-hidden="true">
             {c.emoji}
           </p>
@@ -82,7 +81,7 @@ export default async function ChallengesPage({ searchParams }: { searchParams: P
             {info && info.members > 0 && <span className="inline-flex items-center gap-1"><UsersIcon className="h-3.5 w-3.5" /> {info.members}</span>}
           </div>
           <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/20">
-            <div className="h-full rounded-full bg-gradient-to-r from-amber-200 to-amber-400" style={{ width: `${(n / c.items.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-teal-400" style={{ width: `${(n / c.items.length) * 100}%` }} />
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <ChallengeJoin code={c.code} joined={!!info?.me} />
@@ -136,8 +135,16 @@ export default async function ChallengesPage({ searchParams }: { searchParams: P
       {row("todos", <FilmIcon className="h-5 w-5" />, L ? "More challenges" : active.length ? "Más retos" : "Todos los retos", rest)}
 
       {open && (
-        <section id="detalle" className={`scroll-mt-24 overflow-hidden rounded-2xl bg-gradient-to-br text-white shadow-xl ${open.gradient}`}>
-          <div className="space-y-5 bg-black/35 p-5 sm:p-6">
+        <section id="detalle" className="grain relative scroll-mt-24 overflow-hidden rounded-2xl bg-neutral-900 text-white shadow-lg ring-1 ring-white/10">
+          <div className="pointer-events-none absolute inset-0 flex opacity-30" aria-hidden="true">
+            {oc.filter((x) => x.poster_path).slice(0, 8).map((x, k) => (
+              <span key={k} className="relative h-full flex-1">
+                <Image src={img(x.poster_path, "w185")!} alt="" fill sizes="140px" className="object-cover" />
+              </span>
+            ))}
+          </div>
+          <div className="pointer-events-none absolute inset-0 bg-neutral-950/80" aria-hidden="true" />
+          <div className="relative space-y-5 p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-2xl font-extrabold">
                 {open.emoji} {open.title[L]}
@@ -152,7 +159,7 @@ export default async function ChallengesPage({ searchParams }: { searchParams: P
                   {L ? "Group progress" : "Progreso del grupo"} · {Math.round(group * 100)}%
                 </p>
                 <div className="mt-1.5 h-4 overflow-hidden rounded-full bg-white/15">
-                  <div className="h-full rounded-full bg-gradient-to-r from-emerald-300 via-amber-300 to-rose-400" style={{ width: `${group * 100}%` }} />
+                  <div className="h-full rounded-full bg-teal-400" style={{ width: `${group * 100}%` }} />
                 </div>
               </div>
             )}

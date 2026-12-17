@@ -85,11 +85,11 @@ export function NotificationsList({ items }: { items: NotifItem[] }) {
               }`}
             >
               {n.type === "app_error" ? (
-                <span aria-hidden="true" className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-white">
+                <span aria-hidden="true" className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-amber-500 text-white">
                   <WarningIcon className="h-5 w-5" />
                 </span>
               ) : n.type === "new_episode" ? (
-                <span aria-hidden="true" className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand to-teal-400 text-white">
+                <span aria-hidden="true" className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-brand text-white">
                   <ClapperIcon className="h-6 w-6" />
                 </span>
               ) : n.actor?.username ? (

@@ -9,7 +9,7 @@ export default async function NotFound() {
   const { t } = await getT();
   return (
     <div className="mx-auto flex max-w-md flex-col items-center py-20 text-center">
-      <span className="grid h-20 w-20 place-items-center rounded-2xl bg-gradient-to-br from-brand to-teal-400 text-white shadow-lg">
+      <span className="grid h-20 w-20 place-items-center rounded-2xl bg-brand text-white">
         <ClapperIcon className="h-11 w-11" />
       </span>
       <p className="mt-6 text-6xl font-extrabold tracking-tight text-brand-fg">404</p>

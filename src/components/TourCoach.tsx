@@ -130,7 +130,7 @@ export function TourCoach() {
   return (
     <div className="tour-card fixed inset-x-3 bottom-3 z-[97] mx-auto max-w-md rounded-2xl bg-neutral-950 p-5 text-white shadow-2xl ring-1 ring-white/15 sm:bottom-6" role="dialog" aria-label={step.title[L]}>
       <div className="flex items-start gap-4">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-teal-400 to-teal-700 text-2xl" aria-hidden="true">
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand text-white" aria-hidden="true">
           {step.icon}
         </span>
         <div className="min-w-0 flex-1">

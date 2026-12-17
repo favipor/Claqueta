@@ -36,8 +36,8 @@ export function HeroBackdrop({ posters }: { posters: string[] }) {
           </div>
         ))}
       </div>
-      {/* Velo oscuro casi neutro con un toque leve de la marca: deja ver bien las carátulas */}
-      <div className="absolute inset-0 bg-gradient-to-br from-teal-950/60 via-brand/35 to-neutral-950/60" />
+      {/* Velo oscuro neutro: deja ver bien las carátulas, que son las que ponen el color */}
+      <div className="absolute inset-0 bg-neutral-950/55" />
       {/* Refuerzo suave en el centro para que el texto se lea siempre */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.5),transparent_70%)]" />
     </div>

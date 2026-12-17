@@ -93,7 +93,7 @@ export function InstallButton({ compact = false }: { compact?: boolean }) {
         onClick={install}
         aria-label={t("install.cta")}
         title={t("install.title")}
-        className={`group relative flex shrink-0 items-center gap-1.5 overflow-hidden rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 font-bold text-neutral-950 shadow-md transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg ${
+        className={`group relative flex shrink-0 items-center gap-1.5 overflow-hidden rounded-xl bg-amber-400 font-bold text-neutral-950 shadow-sm hover:bg-amber-300 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg ${
           compact ? "h-10 w-10 justify-center text-sm xl:w-auto xl:px-3.5" : "px-3.5 py-1.5 text-sm"
         }`}
       >
@@ -144,7 +144,7 @@ function InstallHelp({ open, onClose, ios }: { open: boolean; onClose: () => voi
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center gap-3">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-brand to-teal-400 text-white shadow">
+              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand text-white">
                 <ClapperIcon className="h-8 w-8" />
               </span>
               <div>

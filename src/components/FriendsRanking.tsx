@@ -28,16 +28,16 @@ export async function FriendsRanking({ hidden, posters = [] }: { hidden: boolean
     [r.episodes ? (L ? `${r.episodes} ep.` : `${r.episodes} cap.`) : null, r.movies ? (L ? `${r.movies} movies` : `${r.movies} pelis`) : null].filter(Boolean).join(" · ") || "—";
 
   return (
-    <section className="relative flex min-h-0 flex-col overflow-hidden rounded-2xl bg-neutral-950 p-5 text-white shadow-lg ring-1 ring-white/10 lg:flex-1 lg:basis-0">
+    <section className="grain relative flex min-h-0 flex-col overflow-hidden rounded-2xl bg-neutral-950 p-5 text-white shadow-lg ring-1 ring-white/10 lg:flex-1 lg:basis-0">
       {/* Fondo: carátulas de lo que ven tus amigos, inclinadas y con un velo de color */}
-      <div className="pointer-events-none absolute -inset-10 flex -rotate-6 flex-wrap gap-2 opacity-40" aria-hidden="true">
+      <div className="pointer-events-none absolute -inset-10 flex -rotate-6 flex-wrap gap-2 opacity-70" aria-hidden="true">
         {posters.concat(posters).slice(0, 16).map((p, i) => (
           <span key={i} className="relative h-28 w-20 overflow-hidden rounded-lg">
             <Image src={img(p, "w92")!} alt="" fill sizes="80px" className="object-cover" />
           </span>
         ))}
       </div>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-indigo-950/85 via-violet-950/80 to-fuchsia-950/90" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-neutral-950/85 via-neutral-950/60 to-neutral-950/80" aria-hidden="true" />
       <div className="relative flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="flex items-center gap-2 text-lg font-extrabold"><TrophyIcon className="h-5 w-5" /> {L ? "This week among friends" : "Esta semana entre amigos"}</h2>
         <p className="text-xs text-white/70">{L ? "Episodes + movies watched since Monday" : "Capítulos y pelis vistos desde el lunes"}</p>

@@ -109,7 +109,7 @@ export function GuidedStart({ pool: initialPool, username, direct = false }: { p
           animate={{ opacity: 1, y: 0, scale: 1 }}
           className="overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5 dark:bg-neutral-900 dark:ring-white/10"
         >
-          <div className="relative h-44 overflow-hidden bg-gradient-to-br from-teal-500 via-teal-700 to-neutral-950">
+          <div className="relative h-44 overflow-hidden bg-neutral-900">
             <div className="absolute inset-0 flex -rotate-6 scale-125 gap-3 opacity-40">
               {pool.slice(0, 8).map((p) => (
                 <div key={p.id} className="relative h-44 w-28 shrink-0 overflow-hidden rounded-xl">
@@ -148,7 +148,7 @@ export function GuidedStart({ pool: initialPool, username, direct = false }: { p
   if (stage === "done" || !current) {
     return (
       <div className="mx-auto max-w-md overflow-hidden rounded-2xl bg-white text-center shadow-2xl ring-1 ring-black/5 dark:bg-neutral-900 dark:ring-white/10">
-        <div className="bg-gradient-to-br from-teal-500 via-teal-700 to-neutral-950 px-8 pb-8 pt-10 text-white">
+        <div className="grain bg-teal-900 px-8 pb-8 pt-10 text-white">
           <motion.div initial={reduce ? false : { scale: 0.4, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 200, damping: 12 }} className="text-6xl" aria-hidden="true">
             🎉
           </motion.div>
@@ -207,7 +207,7 @@ export function GuidedStart({ pool: initialPool, username, direct = false }: { p
           </div>
           <div className="mt-1.5 flex gap-1">
             {Array.from({ length: GOAL }, (_, k) => (
-              <span key={k} className={`h-2 flex-1 rounded-full transition-colors duration-300 ${k < marked ? "bg-gradient-to-r from-teal-400 to-emerald-500" : "bg-neutral-200 dark:bg-neutral-800"}`} />
+              <span key={k} className={`h-2 flex-1 rounded-full transition-colors duration-300 ${k < marked ? "bg-brand" : "bg-neutral-200 dark:bg-neutral-800"}`} />
             ))}
           </div>
         </div>
