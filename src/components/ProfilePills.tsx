@@ -7,7 +7,7 @@ type Item = { href: string; label: string; Icon: typeof BellIcon; badge?: number
 export function ProfilePills({ items }: { items: Item[] }) {
   return (
     <nav
-      className="flex items-center gap-0.5 self-center rounded-xl bg-neutral-200/70 p-1 sm:self-start dark:bg-neutral-800/80"
+      className="flex items-center gap-0.5 self-center rounded-xl bg-neutral-200/70 p-1 sm:mt-3 sm:self-start dark:bg-neutral-800/80"
       aria-label="Perfil"
     >
       {items.map(({ href, label, Icon, badge }) => (

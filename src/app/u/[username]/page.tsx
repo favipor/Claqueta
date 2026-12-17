@@ -12,6 +12,7 @@ import { BannerEditor } from "@/components/BannerEditor";
 import { FollowButton } from "@/components/FollowButton";
 import { RequestsPanel, type Person } from "@/components/RequestsPanel";
 import { ProfilePills } from "@/components/ProfilePills";
+import { ShowMore } from "@/components/ShowMore";
 import { BellIcon, EyeIcon, ListIcon, LockIcon, MessageIcon } from "@/components/NavIcons";
 import { ShareProfile } from "@/components/ShareProfile";
 import { BlockButton } from "@/components/BlockButton";
@@ -363,7 +364,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
               {shown.length === 0 ? (
                 <p className="py-8 text-center text-neutral-500">{t("profile.noActivity")}</p>
               ) : (
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                <ShowMore key={estado ?? "todo"} className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                   {shown.map((r, i) => (
                     <TitleCard
                       key={`${r.media_type}-${r.tmdb_id}`}
@@ -376,7 +377,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
                       index={i}
                     />
                   ))}
-                </div>
+                </ShowMore>
               )}
             </section>
           </Reveal>
