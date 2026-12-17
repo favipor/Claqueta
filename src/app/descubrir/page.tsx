@@ -80,7 +80,7 @@ export default async function DiscoverPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-black/55" aria-hidden="true" />
           {aff > 0 && (
-            <span className="absolute right-3 top-3 rounded-xl bg-black/45 px-2.5 py-1 text-xs font-bold text-white ring-1 ring-white/25 backdrop-blur-md" title={t("disc.affinityHint")}>
+            <span className="absolute right-3 top-3 rounded-lg bg-black/45 px-2.5 py-1 text-xs font-bold text-white ring-1 ring-white/25 backdrop-blur-md" title={t("disc.affinityHint")}>
               <span className={aff >= 50 ? "text-rose-300" : "text-teal-200"}>{aff >= 50 ? "♥" : "★"}</span> {aff}% {t("disc.affinity")}
               <span className="mt-1 block h-1 w-full overflow-hidden rounded-full bg-white/25">
                 <span className="block h-full rounded-full bg-gradient-to-r from-teal-300 to-emerald-400" style={{ width: `${Math.min(aff, 100)}%` }} />

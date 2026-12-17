@@ -2,16 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { getT } from "@/lib/i18n-server";
 import { genreName } from "@/lib/genres";
-import { img } from "@/lib/tmdb";
+import { getDetail, img, type MediaType } from "@/lib/tmdb";
 import { Avatar } from "./Avatar";
-import { HeartIcon } from "./NavIcons";
 
 type Pick = { tmdb_id: number; media_type: string; title: string; poster_path: string | null; me: number; them: number };
 export type Compat = { common: number; rated: number; percent: number; genres: number[]; best: Pick | null; clash: Pick | null };
 
 const fmt = (n: number, lang: string) => Number(n).toLocaleString(lang, { maximumFractionDigits: 1 });
 
-// Cabecera de pareja en «Juntos»: vuestras fotos, compatibilidad, géneros, favorita común y la que más discrepáis
+// Cabecera de pareja en «Juntos», como una entrada de cine: en el resguardo vuestras caras y la
+// compatibilidad; al otro lado de la línea troquelada, géneros, favorita común y dónde no coincidís.
+// El fondo es la imagen de vuestra película favorita en común (el color sale de ahí, no de un degradado).
 export async function TogetherHero({
   me,
   friend,
@@ -25,90 +26,90 @@ export async function TogetherHero({
   const L = lang === "en";
   const name = friend.display_name ?? `@${friend.username}`;
   const pct = compat?.percent ?? null;
-  const ring = pct === null ? 0 : (pct / 100) * 2 * Math.PI * 44;
-  const mood =
-    pct === null ? "" : pct >= 80 ? (L ? "Soulmates" : "Almas gemelas") : pct >= 60 ? (L ? "Great match" : "Muy compatibles") : pct >= 40 ? (L ? "Good vibes" : "Buen rollo") : L ? "Opposites attract" : "Polos opuestos";
+  const headline =
+    pct === null
+      ? L ? `You and ${name}` : `${name} y tú`
+      : pct >= 80
+        ? L ? `You and ${name} agree on almost everything` : `${name} y tú coincidís en casi todo`
+        : pct >= 60
+          ? L ? `You and ${name} have very similar taste` : `${name} y tú tenéis gustos muy parecidos`
+          : pct >= 40
+            ? L ? `You and ${name} agree on quite a lot` : `${name} y tú coincidís en bastantes cosas`
+            : L ? `You and ${name} have pretty different taste` : `${name} y tú tenéis gustos bastante distintos`;
 
-  const film = (p: Pick, label: string, tone: string, line: string) => (
-    <Link href={`/titulo/${p.media_type}/${p.tmdb_id}`} className={`group flex items-center gap-3 rounded-2xl p-3 ring-1 transition hover:-translate-y-0.5 ${tone}`}>
-      <span className="relative h-16 w-11 shrink-0 overflow-hidden rounded-lg bg-black/20">
+  const ref = compat?.best ?? compat?.clash ?? null;
+  const backdrop = ref ? (await getDetail(ref.media_type as MediaType, ref.tmdb_id, lang).catch(() => null))?.backdrop_path ?? null : null;
+
+  const film = (p: Pick, label: string, line: string) => (
+    <Link href={`/titulo/${p.media_type}/${p.tmdb_id}`} className="group flex min-w-0 items-center gap-3">
+      <span className="relative h-16 w-11 shrink-0 overflow-hidden rounded-md bg-white/10 ring-1 ring-white/15">
         {p.poster_path && <Image src={img(p.poster_path, "w92")!} alt="" fill sizes="44px" className="object-cover" />}
       </span>
       <span className="min-w-0">
-        <span className="block text-[11px] font-bold uppercase tracking-wider opacity-80">{label}</span>
+        <span className="block text-[11px] font-semibold uppercase tracking-wider text-white/55">{label}</span>
         <span className="block truncate font-bold group-hover:underline">{p.title}</span>
-        <span className="block text-xs opacity-90">{line}</span>
+        <span className="block text-xs text-white/70">{line}</span>
       </span>
     </Link>
   );
 
   return (
-    <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-rose-500 via-fuchsia-700 to-indigo-950 p-6 text-white shadow-xl sm:p-8">
-      <div className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-amber-300/25 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute -bottom-24 right-0 h-64 w-64 rounded-full bg-sky-400/20 blur-3xl" aria-hidden="true" />
-      <div className="relative grid items-center gap-6 md:grid-cols-[auto_1fr]">
-        {/* Las dos caras y el anillo de compatibilidad */}
-        <div className="flex items-center justify-center gap-5">
+    <section className="grain relative overflow-hidden rounded-2xl bg-neutral-900 text-white shadow-lg ring-1 ring-white/10">
+      {backdrop && (
+        <div className="absolute inset-0" aria-hidden="true">
+          <Image src={img(backdrop, "w1280")!} alt="" fill sizes="1100px" className="object-cover" />
+        </div>
+      )}
+      <div className="absolute inset-0 bg-gradient-to-r from-neutral-950 via-neutral-950/90 to-neutral-950/55" aria-hidden="true" />
+
+      <div className="relative grid md:grid-cols-[15rem_minmax(0,1fr)]">
+        {/* Resguardo de la entrada */}
+        <div className="flex flex-row items-center justify-center gap-5 border-b border-dashed border-white/25 p-6 md:flex-col md:gap-4 md:border-b-0 md:border-r md:p-8">
           <div className="flex items-center">
-            <span className="rounded-full ring-4 ring-white/80">
-              <Avatar url={me.avatar_url} size={64} />
+            <span className="rounded-full ring-2 ring-neutral-950">
+              <Avatar url={me.avatar_url} size={56} />
             </span>
-            <span className="z-10 -mx-3 grid h-10 w-10 place-items-center rounded-full bg-white text-rose-500 shadow-lg" aria-hidden="true">
-              <HeartIcon className="h-5 w-5" />
-            </span>
-            <span className="rounded-full ring-4 ring-white/80">
-              <Avatar url={friend.avatar_url} size={64} />
+            <span className="-ml-3 rounded-full ring-2 ring-neutral-950">
+              <Avatar url={friend.avatar_url} size={56} />
             </span>
           </div>
           {pct !== null && (
-            <div className="relative h-28 w-28 shrink-0">
-              <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" aria-hidden="true">
-                <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.2)" strokeWidth="9" />
-                <circle cx="50" cy="50" r="44" fill="none" stroke="url(#cg)" strokeWidth="9" strokeLinecap="round" strokeDasharray={`${ring} 999`} />
-                <defs>
-                  <linearGradient id="cg" x1="0" x2="1">
-                    <stop offset="0" stopColor="#fde68a" />
-                    <stop offset="1" stopColor="#f9a8d4" />
-                  </linearGradient>
-                </defs>
-              </svg>
-              <div className="absolute inset-0 grid place-content-center text-center">
-                <span className="text-3xl font-black leading-none">{pct}%</span>
-                <span className="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-white/80">{L ? "match" : "compatibles"}</span>
-              </div>
+            <div className="text-center">
+              <p className="text-5xl font-black leading-none tabular-nums">
+                {pct}
+                <span className="text-2xl text-white/60">%</span>
+              </p>
+              <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-fg">{L ? "compatible" : "compatibles"}</p>
             </div>
           )}
         </div>
+        {/* Muescas de la entrada a los lados de la línea troquelada (solo en ordenador) */}
+        <span className="absolute -top-3 left-[15rem] hidden h-6 w-6 -translate-x-1/2 rounded-full bg-neutral-50 md:block dark:bg-neutral-950" aria-hidden="true" />
+        <span className="absolute -bottom-3 left-[15rem] hidden h-6 w-6 -translate-x-1/2 rounded-full bg-neutral-50 md:block dark:bg-neutral-950" aria-hidden="true" />
 
-        <div className="space-y-4">
+        <div className="space-y-4 p-6 md:p-8">
           <div>
-            <p className="text-sm font-semibold text-white/80">{L ? `You and ${name}` : `Tú y ${name}`}</p>
-            <p className="text-2xl font-black sm:text-3xl">{compat ? mood : L ? "Your movie duo" : "Vuestro dúo de cine"}</p>
+            <h2 className="text-2xl font-extrabold leading-tight sm:text-3xl">{headline}</h2>
             {compat && (
-              <p className="mt-1 text-sm text-white/85">
+              <p className="mt-1.5 text-sm text-white/70">
                 {L ? `${compat.common} titles in common` : `${compat.common} títulos en común`}
                 {compat.rated ? (L ? ` · ${compat.rated} rated by both` : ` · ${compat.rated} puntuados por los dos`) : ""}
+                {compat.genres.length > 0 && <> · {compat.genres.map((g) => genreName(g, lang)).join(", ")}</>}
               </p>
             )}
           </div>
-          {compat && compat.genres.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {compat.genres.map((g) => (
-                <span key={g} className="rounded-xl bg-white/15 px-3 py-1 text-xs font-bold ring-1 ring-white/25">
-                  <HeartIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> {genreName(g, lang)}
-                </span>
-              ))}
-            </div>
-          )}
           {compat && (compat.best || compat.clash) && (
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-4 border-t border-white/15 pt-4 sm:grid-cols-2 sm:divide-x sm:divide-white/15">
               {compat.best &&
-                film(compat.best, L ? "Your shared favourite" : "Vuestra favorita", "bg-white/15 ring-white/25 hover:bg-white/20", L ? `You ${fmt(compat.best.me, lang)} · ${name} ${fmt(compat.best.them, lang)}` : `Tú un ${fmt(compat.best.me, lang)} · ${name} un ${fmt(compat.best.them, lang)}`)}
-              {compat.clash &&
-                film(compat.clash, L ? "You disagree on…" : "Aquí no coincidís", "bg-black/25 ring-white/15 hover:bg-black/30", L ? `You ${fmt(compat.clash.me, lang)} · ${name} ${fmt(compat.clash.them, lang)} 😂` : `Tú un ${fmt(compat.clash.me, lang)} · ${name} un ${fmt(compat.clash.them, lang)} 😂`)}
+                film(compat.best, L ? "Your shared favourite" : "Vuestra favorita", L ? `You ${fmt(compat.best.me, lang)} · ${name} ${fmt(compat.best.them, lang)}` : `Tú un ${fmt(compat.best.me, lang)} · ${name} un ${fmt(compat.best.them, lang)}`)}
+              {compat.clash && (
+                <div className="sm:pl-4">
+                  {film(compat.clash, L ? "Where you disagree" : "Donde no coincidís", L ? `You ${fmt(compat.clash.me, lang)} · ${name} ${fmt(compat.clash.them, lang)}` : `Tú un ${fmt(compat.clash.me, lang)} · ${name} un ${fmt(compat.clash.them, lang)}`)}
+                </div>
+              )}
             </div>
           )}
-          {!compat && <p className="text-sm text-white/80">{L ? `${name} keeps their activity private, but you can still cross your watchlists below.` : `${name} no comparte su actividad, pero podéis cruzar vuestros pendientes aquí debajo.`}</p>}
+          {!compat && <p className="text-sm text-white/70">{L ? `${name} keeps their activity private, but you can still cross your watchlists below.` : `${name} no comparte su actividad, pero podéis cruzar vuestros pendientes aquí debajo.`}</p>}
         </div>
       </div>
     </section>

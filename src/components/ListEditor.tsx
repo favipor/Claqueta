@@ -31,7 +31,7 @@ export function ListEditor({
   const [busy, start] = useTransition();
 
   const small =
-    "rounded-xl border border-neutral-300 px-3 py-1 text-xs font-semibold hover:bg-neutral-100 disabled:opacity-40 dark:border-neutral-700 dark:hover:bg-neutral-800";
+    "rounded-lg border border-neutral-300 px-3 py-1 text-xs font-semibold hover:bg-neutral-100 disabled:opacity-40 dark:border-neutral-700 dark:hover:bg-neutral-800";
 
   return (
     <div className="space-y-5">
@@ -51,7 +51,7 @@ export function ListEditor({
                   if (res.ok) router.push(`/u/${username}/listas`);
                 })
               }
-              className="rounded-xl bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700"
+              className="rounded-lg bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700"
             >
               {t("cm.confirmDelete")}
             </button>

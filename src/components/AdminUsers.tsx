@@ -94,7 +94,7 @@ export function AdminUsers({
   };
 
   const small =
-    "rounded-xl border border-neutral-300 px-3 py-1 text-xs font-semibold hover:bg-neutral-100 disabled:opacity-50 dark:border-neutral-700 dark:hover:bg-neutral-800";
+    "rounded-lg border border-neutral-300 px-3 py-1 text-xs font-semibold hover:bg-neutral-100 disabled:opacity-50 dark:border-neutral-700 dark:hover:bg-neutral-800";
 
   return (
     <section className="space-y-5" aria-label={t("admin.users")}>
@@ -199,7 +199,7 @@ export function AdminUsers({
                           type="button"
                           disabled={busy}
                           onClick={() => run(() => adminDeleteUser(u.id))}
-                          className="rounded-xl bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+                          className="rounded-lg bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-60"
                         >
                           {t("admin.deleteYes")}
                         </button>

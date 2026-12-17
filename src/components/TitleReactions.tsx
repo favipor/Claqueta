@@ -82,7 +82,7 @@ export function TitleReactions({ reactions }: { reactions: TitleReaction[] }) {
               {/* Resumen por emoji */}
               <div className="flex gap-2 overflow-x-auto px-5 pt-3 no-scrollbar">
                 {top.map((e) => (
-                  <span key={e} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-neutral-100 px-3 py-1 text-sm font-bold dark:bg-neutral-800">
+                  <span key={e} className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-neutral-100 px-3 py-1 text-sm font-bold dark:bg-neutral-800">
                     {e} {counts.get(e)}
                   </span>
                 ))}

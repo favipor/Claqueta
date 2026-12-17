@@ -75,10 +75,10 @@ export function PlansPanel({ plans, meId, friendName }: { plans: Plan[]; meId: s
                 <div className="mt-2 flex flex-wrap gap-2">
                   {!confirmed && !mine && (
                     <>
-                      <button type="button" disabled={pending} onClick={() => change(p.id, "accepted")} className="rounded-xl bg-emerald-600 px-3 py-1 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-60">
+                      <button type="button" disabled={pending} onClick={() => change(p.id, "accepted")} className="rounded-lg bg-emerald-600 px-3 py-1 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-60">
                         {L ? "I'm in!" : "¡Me apunto!"}
                       </button>
-                      <button type="button" disabled={pending} onClick={() => change(p.id, "declined")} className="rounded-xl bg-white px-3 py-1 text-xs font-bold ring-1 ring-neutral-300 hover:bg-neutral-100 disabled:opacity-60 dark:bg-neutral-900 dark:ring-neutral-700">
+                      <button type="button" disabled={pending} onClick={() => change(p.id, "declined")} className="rounded-lg bg-white px-3 py-1 text-xs font-bold ring-1 ring-neutral-300 hover:bg-neutral-100 disabled:opacity-60 dark:bg-neutral-900 dark:ring-neutral-700">
                         {L ? "Can't make it" : "No puedo"}
                       </button>
                     </>

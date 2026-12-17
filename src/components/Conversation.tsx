@@ -343,14 +343,14 @@ function Message({
               <button
                 type="button"
                 onClick={sendReport}
-                className="rounded-xl bg-red-600 px-4 py-1 text-xs font-semibold text-white hover:bg-red-700"
+                className="rounded-lg bg-red-600 px-4 py-1 text-xs font-semibold text-white hover:bg-red-700"
               >
                 {t("cm.reportSend")}
               </button>
               <button
                 type="button"
                 onClick={() => setReporting(false)}
-                className="rounded-xl border border-neutral-300 px-4 py-1 text-xs dark:border-neutral-700"
+                className="rounded-lg border border-neutral-300 px-4 py-1 text-xs dark:border-neutral-700"
               >
                 {t("cm.cancel")}
               </button>

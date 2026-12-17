@@ -197,7 +197,7 @@ export function NavbarClient({ account }: { account: Account | null }) {
               {account && !account.username && (
                 <Link
                   href="/bienvenida"
-                  className="hidden rounded-xl bg-amber-500 px-3 py-1 text-xs font-bold text-neutral-950 shadow hover:bg-amber-400 sm:inline-block"
+                  className="hidden rounded-lg bg-amber-500 px-3 py-1 text-xs font-bold text-neutral-950 shadow hover:bg-amber-400 sm:inline-block"
                 >
                   {t("onb.pill")}
                 </Link>

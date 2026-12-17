@@ -26,14 +26,14 @@ export function PlanButton({ friendId, friendName, meta, tone = "light" }: { fri
   });
 
   if (sent)
-    return <span className={`inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold ${tone === "dark" ? "bg-white/20 text-white" : "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300"}`}>✓ {L ? `Sent to ${friendName}` : `Enviado a ${friendName}`}</span>;
+    return <span className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold ${tone === "dark" ? "bg-white/20 text-white" : "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300"}`}>✓ {L ? `Sent to ${friendName}` : `Enviado a ${friendName}`}</span>;
 
   if (!open)
     return (
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition hover:-translate-y-0.5 ${
+        className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition hover:-translate-y-0.5 ${
           tone === "dark" ? "bg-white/20 text-white ring-1 ring-white/30 hover:bg-white/30" : "bg-rose-100 text-rose-700 hover:bg-rose-200 dark:bg-rose-900/40 dark:text-rose-300"
         }`}
       >
@@ -46,7 +46,7 @@ export function PlanButton({ friendId, friendName, meta, tone = "light" }: { fri
       <p className="font-bold">{L ? `When do you watch it with ${friendName}?` : `¿Qué día la veis con ${friendName}?`}</p>
       <div className="flex flex-wrap gap-1.5">
         {quick.map((q) => (
-          <button key={q.v} type="button" onClick={() => setDate(q.v)} className={`rounded-xl px-3 py-1 text-xs font-bold ring-1 ${date === q.v ? "bg-rose-500 text-white ring-rose-500" : "ring-neutral-300 dark:ring-neutral-600"}`}>
+          <button key={q.v} type="button" onClick={() => setDate(q.v)} className={`rounded-lg px-3 py-1 text-xs font-bold ring-1 ${date === q.v ? "bg-rose-500 text-white ring-rose-500" : "ring-neutral-300 dark:ring-neutral-600"}`}>
             {q.label}
           </button>
         ))}
@@ -62,11 +62,11 @@ export function PlanButton({ friendId, friendName, meta, tone = "light" }: { fri
               if (r.ok) setSent(true);
             })
           }
-          className="flex-1 rounded-xl bg-rose-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-rose-600 disabled:opacity-60"
+          className="flex-1 rounded-lg bg-rose-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-rose-600 disabled:opacity-60"
         >
           {pending ? "…" : L ? "Send invite" : "Enviar invitación"}
         </button>
-        <button type="button" onClick={() => setOpen(false)} className="rounded-xl px-3 py-1.5 text-xs font-semibold opacity-70 hover:opacity-100">
+        <button type="button" onClick={() => setOpen(false)} className="rounded-lg px-3 py-1.5 text-xs font-semibold opacity-70 hover:opacity-100">
           {L ? "Cancel" : "Cancelar"}
         </button>
       </div>

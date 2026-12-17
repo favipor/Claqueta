@@ -54,16 +54,16 @@ export function SwipeCard({ item, onChoose, reduce, L, tabSpace = false }: { ite
           {item.year ? ` · ${item.year}` : ""}
         </p>
       </div>
-      <motion.span style={{ opacity: seen }} className="absolute left-5 top-6 -rotate-12 rounded-xl border-4 border-emerald-400 px-3 py-1 text-2xl font-black text-emerald-400">
+      <motion.span style={{ opacity: seen }} className="absolute left-5 top-6 -rotate-12 rounded-lg border-4 border-emerald-400 px-3 py-1 text-2xl font-black text-emerald-400">
         {L ? "WATCHED" : "VISTO"}
       </motion.span>
-      <motion.span style={{ opacity: skip }} className="absolute right-5 top-6 rotate-12 rounded-xl border-4 border-neutral-300 px-3 py-1 text-2xl font-black text-neutral-200">
+      <motion.span style={{ opacity: skip }} className="absolute right-5 top-6 rotate-12 rounded-lg border-4 border-neutral-300 px-3 py-1 text-2xl font-black text-neutral-200">
         {L ? "NOPE" : "PASO"}
       </motion.span>
-      <motion.span style={{ opacity: want }} className="absolute inset-x-0 top-1/3 mx-auto w-max rounded-xl border-4 border-orange-400 px-3 py-1 text-2xl font-black text-orange-400">
+      <motion.span style={{ opacity: want }} className="absolute inset-x-0 top-1/3 mx-auto w-max rounded-lg border-4 border-orange-400 px-3 py-1 text-2xl font-black text-orange-400">
         {L ? "PENDING" : "PENDIENTE"}
       </motion.span>
-      <motion.span style={{ opacity: watching }} className="absolute inset-x-0 top-1/3 mx-auto w-max rounded-xl border-4 border-amber-300 px-3 py-1 text-2xl font-black text-amber-300">
+      <motion.span style={{ opacity: watching }} className="absolute inset-x-0 top-1/3 mx-auto w-max rounded-lg border-4 border-amber-300 px-3 py-1 text-2xl font-black text-amber-300">
         {L ? "WATCHING" : "VIENDO"}
       </motion.span>
     </motion.div>

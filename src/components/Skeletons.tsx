@@ -70,7 +70,7 @@ function RowHeading({ w = "w-44" }: { w?: string }) {
     <div className="flex items-center gap-2">
       <B className="h-6 w-6 rounded-lg" />
       <B className={`h-6 ${w}`} />
-      <B className="h-5 w-7 rounded-xl" />
+      <B className="h-5 w-7 rounded-lg" />
     </div>
   );
 }
@@ -120,7 +120,7 @@ function ProfileCardSk({ className = "", wide = false }: { className?: string; w
             <B className="mt-4 h-9 w-24 rounded-xl" />
           </>
         ) : (
-          <B className="mt-3 h-7 w-40 rounded-xl" />
+          <B className="mt-3 h-7 w-40 rounded-lg" />
         )}
       </div>
     </div>
@@ -206,7 +206,7 @@ export function CalendarSkeleton() {
       <div className={`${box} overflow-hidden`}>
         <div className="flex items-center justify-between px-5 py-4">
           <B className="h-6 w-52" />
-          <B className="h-6 w-36 rounded-xl" />
+          <B className="h-6 w-36 rounded-lg" />
         </div>
         <div className="grid grid-cols-7 border-t border-neutral-200 dark:border-neutral-800">
           {list(7).map((i) => (
@@ -260,7 +260,7 @@ export function ActivitySkeleton() {
               <div className="flex-1 space-y-2">
                 <B className="h-3.5 w-3/5" />
                 <B className="h-3 w-20" />
-                <B className="h-6 w-8 rounded-xl" />
+                <B className="h-6 w-8 rounded-lg" />
               </div>
               <B className="h-16 w-11 shrink-0 rounded-lg" />
             </div>
@@ -465,7 +465,7 @@ export function SettingsSkeleton() {
         <div className="flex items-center gap-4">
           <B className="h-16 w-16 rounded-full" />
           <div className="space-y-2">
-            <B className="h-8 w-28 rounded-xl" />
+            <B className="h-8 w-28 rounded-lg" />
             <B className="h-3 w-52" />
           </div>
         </div>
@@ -522,7 +522,7 @@ export function GuideSkeleton() {
               <B className="h-3.5 w-full" />
               <B className="h-3.5 w-11/12" />
               <B className="h-3.5 w-3/4" />
-              <B className="h-8 w-32 rounded-xl" />
+              <B className="h-8 w-32 rounded-lg" />
             </div>
           ))}
         </div>
@@ -600,8 +600,8 @@ export function FollowersSkeleton() {
     <Wrap className="mx-auto max-w-xl space-y-5">
       <B className="h-3.5 w-40" />
       <div className="flex gap-2">
-        <div className="h-8 w-28 animate-pulse rounded-xl bg-brand/40" />
-        <B className="h-8 w-24 rounded-xl" />
+        <div className="h-8 w-28 animate-pulse rounded-lg bg-brand/40" />
+        <B className="h-8 w-24 rounded-lg" />
       </div>
       <div className={`${box} space-y-1 p-2`}>
         {list(5).map((i) => (
@@ -626,7 +626,7 @@ export function RecapSkeleton() {
         <div className={`h-3.5 w-80 max-w-full ${w}`} />
         <div className="flex gap-2">
           {list(3).map((i) => (
-            <div key={i} className="h-7 w-14 rounded-xl bg-white/15" />
+            <div key={i} className="h-7 w-14 rounded-lg bg-white/15" />
           ))}
         </div>
         <div className="mt-6 h-36 w-full max-w-2xl rounded-2xl bg-white/10" />
@@ -718,7 +718,7 @@ export function TitleSkeleton() {
             <div className={`${pulse} ${on} h-3.5 w-40 rounded-lg`} />
             <div className="flex gap-2">
               {list(3).map((i) => (
-                <div key={i} className={`${pulse} ${on} h-6 w-20 rounded-xl`} />
+                <div key={i} className={`${pulse} ${on} h-6 w-20 rounded-lg`} />
               ))}
             </div>
             <div className="space-y-2 pt-2">
@@ -834,7 +834,7 @@ export function InviteSkeleton() {
     <div aria-hidden="true" className="relative left-1/2 -mt-8 flex min-h-[calc(100svh-4.5rem)] w-screen -translate-x-1/2 items-center justify-center bg-gradient-to-br from-teal-950 via-teal-800 to-teal-600 px-4 py-12">
       <div className="flex w-full max-w-md animate-pulse flex-col items-center gap-4 rounded-2xl bg-white/10 p-8 ring-1 ring-white/20">
         <div className="h-24 w-24 rounded-full bg-white/15" />
-        <div className="h-7 w-56 rounded-xl bg-white/15" />
+        <div className="h-7 w-56 rounded-lg bg-white/15" />
         <div className="h-3.5 w-64 rounded bg-white/15" />
         <div className="mt-2 h-12 w-full rounded-xl bg-white/20" />
       </div>

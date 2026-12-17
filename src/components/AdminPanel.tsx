@@ -55,7 +55,7 @@ export function AdminPanel({
   const card =
     "rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900";
   const btn =
-    "rounded-xl px-4 py-1.5 text-xs font-semibold transition disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-fg";
+    "rounded-lg px-4 py-1.5 text-xs font-semibold transition disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-fg";
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">

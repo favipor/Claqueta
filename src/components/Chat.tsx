@@ -86,7 +86,7 @@ function RecommendationCard({ m }: { m: ChatMessage }) {
                 if (res.ok) setState(res.already ? "already" : "added");
               })
             }
-            className="mt-auto rounded-xl bg-brand px-3 py-1 text-xs font-semibold text-white hover:bg-brand-dark disabled:opacity-70"
+            className="mt-auto rounded-lg bg-brand px-3 py-1 text-xs font-semibold text-white hover:bg-brand-dark disabled:opacity-70"
           >
             {state === "added" ? t("msg.added") : state === "already" ? t("msg.alreadyIn") : t("msg.addPending")}
           </button>
@@ -192,7 +192,7 @@ export function Chat({
   return (
     <div className="mx-auto flex h-[calc(100vh-11rem)] min-h-[420px] max-w-2xl flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
       <header className="flex items-center gap-3 border-b border-neutral-200 px-4 py-3 dark:border-neutral-800">
-        <Link href="/mensajes" aria-label={t("msg.back")} className="rounded-xl px-2 py-1 text-lg hover:bg-neutral-100 dark:hover:bg-neutral-800">
+        <Link href="/mensajes" aria-label={t("msg.back")} className="rounded-lg px-2 py-1 text-lg hover:bg-neutral-100 dark:hover:bg-neutral-800">
           ←
         </Link>
         <Link href={`/u/${other.username}`} className="flex min-w-0 items-center gap-3 hover:opacity-80">

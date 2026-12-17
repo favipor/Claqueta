@@ -181,7 +181,7 @@ export function CalendarView({
               ›
             </button>
             {!todayKey.startsWith(monthKey) && (
-              <button type="button" onClick={() => go({ mes: todayKey.slice(0, 7) })} className="ml-1 rounded-xl border border-neutral-300 px-3 py-1 text-xs font-semibold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800">
+              <button type="button" onClick={() => go({ mes: todayKey.slice(0, 7) })} className="ml-1 rounded-lg border border-neutral-300 px-3 py-1 text-xs font-semibold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800">
                 {t("cal.today")}
               </button>
             )}

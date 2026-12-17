@@ -72,12 +72,12 @@ export default async function TogetherPage({ searchParams }: { searchParams: Pro
       </div>
 
       {friends.length === 0 ? (
-        <div className="rounded-2xl bg-gradient-to-br from-rose-500 via-fuchsia-700 to-indigo-950 p-10 text-center text-white">
+        <div className="rounded-2xl border border-dashed border-neutral-300 p-10 text-center dark:border-neutral-700">
           <p className="text-5xl" aria-hidden="true">
             👯
           </p>
           <p className="mt-3 text-lg font-bold">{t("together.noFriends")}</p>
-          <Link href="/descubrir" className="mt-5 inline-block rounded-xl bg-white px-6 py-2.5 text-sm font-bold text-fuchsia-800 hover:bg-fuchsia-50">
+          <Link href="/descubrir" className="mt-5 inline-block rounded-xl bg-brand px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-dark">
             {t("act.findPeople")}
           </Link>
         </div>
@@ -114,7 +114,7 @@ export default async function TogetherPage({ searchParams }: { searchParams: Pro
                       </span>
                       <span className="mt-2 w-full truncate font-extrabold">{f.display_name ?? f.username}</span>
                       <span className="w-full truncate text-xs text-neutral-500">@{f.username}</span>
-                      <span className="mt-3 whitespace-nowrap rounded-xl bg-brand-fg/10 px-3 py-1.5 text-xs font-bold text-brand-fg ring-1 ring-inset ring-brand-fg/30 transition group-hover:bg-brand group-hover:text-white group-hover:ring-brand">
+                      <span className="mt-3 whitespace-nowrap rounded-lg bg-brand-fg/10 px-3 py-1.5 text-xs font-bold text-brand-fg ring-1 ring-inset ring-brand-fg/30 transition group-hover:bg-brand group-hover:text-white group-hover:ring-brand">
                         <PopcornIcon className="inline-block h-3.5 w-3.5 align-[-2px]" /> <span className="sm:hidden">{L ? "In common" : "En común"}</span>
                         <span className="hidden sm:inline">{L ? "See what you share" : "Ver qué tenéis en común"}</span>
                       </span>

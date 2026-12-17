@@ -81,7 +81,7 @@ export function Reactions({
             aria-expanded={open}
             aria-label={t("react.add")}
             title={t("react.add")}
-            className="grid h-6 w-8 place-items-center rounded-xl bg-neutral-100 text-xs text-neutral-500 transition hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700"
+            className="grid h-6 w-8 place-items-center rounded-lg bg-neutral-100 text-xs text-neutral-500 transition hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9" />

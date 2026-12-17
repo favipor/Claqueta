@@ -153,7 +153,7 @@ export function TrackPanel({
                   setWatchedOn(today);
                   save({ watched_on: today });
                 }}
-                className="rounded-xl border border-neutral-300 px-3 py-1 text-xs font-semibold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                className="rounded-lg border border-neutral-300 px-3 py-1 text-xs font-semibold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
               >
                 {t("diary.today")}
               </button>
