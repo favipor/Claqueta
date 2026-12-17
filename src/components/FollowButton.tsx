@@ -28,7 +28,7 @@ export function FollowButton({
 
   if (!loggedIn) {
     return (
-      <Link href="/login" className={`${base} bg-brand text-white hover:bg-brand-dark`}>
+      <Link prefetch={false} href="/login" className={`${base} bg-brand text-white hover:bg-brand-dark`}>
         {t("profile.follow")}
       </Link>
     );

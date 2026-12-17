@@ -56,7 +56,7 @@ export default async function SearchPage({
           <ul className="flex flex-wrap gap-3">
             {people.map((p) => (
               <li key={p.id}>
-                <Link
+                <Link prefetch={false}
                   href={`/u/${p.username}`}
                   className="flex items-center gap-3 rounded-xl border border-neutral-200 bg-white py-1.5 pl-1.5 pr-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-fg dark:border-neutral-800 dark:bg-neutral-900"
                 >

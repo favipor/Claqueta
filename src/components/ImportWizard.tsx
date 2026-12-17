@@ -324,7 +324,7 @@ export function ImportWizard() {
           {summary.failed.length > 0 && (
             <p className="text-xs text-red-600 dark:text-red-400">{summary.failed.join(", ")}</p>
           )}
-          <Link
+          <Link prefetch={false}
             href="/mi-lista"
             className="inline-block rounded-xl bg-brand px-6 py-2 text-sm font-bold text-white hover:bg-brand-dark"
           >

@@ -11,7 +11,7 @@ export function ProfilePills({ items }: { items: Item[] }) {
       aria-label="Perfil"
     >
       {items.map(({ href, label, Icon, badge }) => (
-        <Link
+        <Link prefetch={false}
           key={href}
           href={href}
           className="relative flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-semibold text-neutral-700 transition-colors hover:bg-white hover:text-neutral-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-fg dark:text-neutral-200 dark:hover:bg-neutral-700 dark:hover:text-white"

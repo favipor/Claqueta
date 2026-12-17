@@ -91,12 +91,12 @@ export default async function DiscoverPage() {
 
         <div className="flex flex-1 flex-col px-4 pb-4">
           <div className="relative z-10 -mt-8 flex items-end gap-3">
-            <Link href={`/u/${p.username}`} className="shrink-0 rounded-full ring-4 ring-white transition group-hover:scale-105 dark:ring-neutral-900">
+            <Link prefetch={false} href={`/u/${p.username}`} className="shrink-0 rounded-full ring-4 ring-white transition group-hover:scale-105 dark:ring-neutral-900">
               <Avatar url={p.avatar_url} size={64} />
             </Link>
           </div>
           <div className="mt-2 min-w-0">
-            <Link href={`/u/${p.username}`} className="block truncate text-base font-extrabold hover:underline">
+            <Link prefetch={false} href={`/u/${p.username}`} className="block truncate text-base font-extrabold hover:underline">
               {p.display_name ?? p.username}
             </Link>
             <p className="truncate text-sm text-neutral-500">@{p.username}</p>
@@ -121,7 +121,7 @@ export default async function DiscoverPage() {
                 </p>
                 <div className="mt-2 flex gap-1.5">
                   {shared.map((s) => (
-                    <Link
+                    <Link prefetch={false}
                       key={`${s.media_type}-${s.tmdb_id}`}
                       href={`/titulo/${s.media_type}/${s.tmdb_id}`}
                       title={s.title}

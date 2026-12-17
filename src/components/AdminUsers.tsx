@@ -170,7 +170,7 @@ export function AdminUsers({
 
               <div className="flex flex-wrap items-center gap-2">
                 {u.username && (
-                  <Link href={`/u/${u.username}`} className={small}>
+                  <Link prefetch={false} href={`/u/${u.username}`} className={small}>
                     {t("admin.viewProfile")}
                   </Link>
                 )}
@@ -229,7 +229,7 @@ export function AdminUsers({
       {pages > 1 && (
         <nav className="flex items-center justify-center gap-3 text-sm" aria-label="Paginación">
           {page > 1 && (
-            <Link href={href(page - 1)} className={small}>
+            <Link prefetch={false} href={href(page - 1)} className={small}>
               ←
             </Link>
           )}
@@ -237,7 +237,7 @@ export function AdminUsers({
             {page} / {pages}
           </span>
           {page < pages && (
-            <Link href={href(page + 1)} className={small}>
+            <Link prefetch={false} href={href(page + 1)} className={small}>
               →
             </Link>
           )}

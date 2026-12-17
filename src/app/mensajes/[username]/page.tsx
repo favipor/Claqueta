@@ -74,7 +74,7 @@ export default async function ChatPage({ params }: Props) {
         mode={mode}
       />
       <p className="sr-only">
-        <Link href="/mensajes">{t("msg.back")}</Link>
+        <Link prefetch={false} href="/mensajes">{t("msg.back")}</Link>
       </p>
     </>
   );

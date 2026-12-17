@@ -52,7 +52,7 @@ export default async function YearPage({ params }: Props) {
   const yearNav = (
     <nav aria-label={t("year.other")} className="flex flex-wrap justify-center gap-2">
       {years.map((y) => (
-        <Link
+        <Link prefetch={false}
           key={y}
           href={`/u/${profile.username}/resumen/${y}`}
           aria-current={y === year ? "page" : undefined}
@@ -78,7 +78,7 @@ export default async function YearPage({ params }: Props) {
     return shell(
       <div className="space-y-6 py-16 text-center">
         <p className="text-lg text-white/80">{t("year.private")}</p>
-        <Link href={`/u/${profile.username}`} className="inline-block rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-teal-900">
+        <Link prefetch={false} href={`/u/${profile.username}`} className="inline-block rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-teal-900">
           {t("year.backProfile")}
         </Link>
       </div>
@@ -193,7 +193,7 @@ export default async function YearPage({ params }: Props) {
                     const src = img(it.poster_path, "w342");
                     return (
                       <li key={`${it.media_type}-${it.tmdb_id}`}>
-                        <Link href={`/titulo/${it.media_type}/${it.tmdb_id}`} className="group block">
+                        <Link prefetch={false} href={`/titulo/${it.media_type}/${it.tmdb_id}`} className="group block">
                           <div className="relative aspect-[2/3] overflow-hidden rounded-2xl bg-white/10 shadow-xl ring-1 ring-white/20 transition group-hover:-translate-y-1">
                             {src && <Image src={src} alt={it.title} fill sizes="(max-width: 640px) 30vw, 170px" className="object-cover" />}
                             <span className="absolute left-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-white text-xs font-extrabold text-teal-900 shadow">
@@ -218,7 +218,7 @@ export default async function YearPage({ params }: Props) {
       <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
         {summary && <StoryShare url={`/u/${profile.username}/resumen/${year}/historia`} fileName={`claqueta-${year}.png`} />}
         <ShareButton title={`${isOwner ? t("year.titleMine") : t("year.titleOther")} ${year} · Claqueta`} text={`${hours} h ${t("year.shareText")}`} />
-        <Link href={`/u/${profile.username}`} className="rounded-xl bg-white/15 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/25">
+        <Link prefetch={false} href={`/u/${profile.username}`} className="rounded-xl bg-white/15 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/25">
           {t("year.backProfile")}
         </Link>
       </div>

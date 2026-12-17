@@ -93,7 +93,7 @@ export function NotificationsList({ items }: { items: NotifItem[] }) {
                   <ClapperIcon className="h-6 w-6" />
                 </span>
               ) : n.actor?.username ? (
-                <Link href={`/u/${n.actor.username}`} aria-label={who} className="relative z-10">
+                <Link prefetch={false} href={`/u/${n.actor.username}`} aria-label={who} className="relative z-10">
                   <Avatar url={n.actor.avatarUrl} size={42} />
                 </Link>
               ) : (
@@ -102,21 +102,21 @@ export function NotificationsList({ items }: { items: NotifItem[] }) {
               <div className="min-w-0 flex-1 text-sm">
                 <p>
                   {n.type === "app_error" ? (
-                    <Link
+                    <Link prefetch={false}
                       href="/admin#errores"
                       className="font-semibold after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-fg"
                     >
                       {text}
                     </Link>
                   ) : n.type === "new_episode" ? (
-                    <Link
+                    <Link prefetch={false}
                       href={n.href ?? "#"}
                       className="font-semibold after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-fg"
                     >
                       <TvIcon className="inline-block h-4 w-4 align-[-3px]" /> {text} {n.titleName ?? ""}
                     </Link>
                   ) : n.href ? (
-                    <Link
+                    <Link prefetch={false}
                       href={n.href}
                       className="font-semibold after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-fg"
                     >
@@ -130,7 +130,7 @@ export function NotificationsList({ items }: { items: NotifItem[] }) {
                     <>
                       {" "}
                       {n.titleHref ? (
-                        <Link href={n.titleHref} className="relative z-10 font-semibold text-brand-fg hover:underline">
+                        <Link prefetch={false} href={n.titleHref} className="relative z-10 font-semibold text-brand-fg hover:underline">
                           {n.titleName}
                         </Link>
                       ) : (

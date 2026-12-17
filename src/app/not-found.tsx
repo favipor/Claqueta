@@ -16,10 +16,10 @@ export default async function NotFound() {
       <h1 className="mt-2 text-2xl font-bold">{t("err.notFoundTitle")}</h1>
       <p className="mt-2 text-neutral-500">{t("err.notFoundText")}</p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <Link href="/" className="rounded-xl bg-brand px-6 py-2.5 text-sm font-bold text-white shadow hover:bg-brand-dark">
+        <Link prefetch={false} href="/" className="rounded-xl bg-brand px-6 py-2.5 text-sm font-bold text-white shadow hover:bg-brand-dark">
           {t("err.home")}
         </Link>
-        <Link href="/buscar" className="rounded-xl border border-neutral-300 px-6 py-2.5 text-sm font-bold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800">
+        <Link prefetch={false} href="/buscar" className="rounded-xl border border-neutral-300 px-6 py-2.5 text-sm font-bold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800">
           {t("err.search")}
         </Link>
       </div>

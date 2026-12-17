@@ -126,7 +126,7 @@ export default async function MyListPage({
         {/* En el móvil: «¿Qué veo hoy?» ocupa el ancho y Excel queda en dos botones de icono */}
         <div className="flex items-center gap-2">
           <RandomPick />
-          <Link
+          <Link prefetch={false}
             href="/desliza"
             title={uiLang === "en" ? "Mark titles by swiping posters" : "Marca títulos deslizando carátulas"}
             className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-brand-fg/10 px-3.5 text-sm font-bold text-brand-fg ring-1 ring-inset ring-brand-fg/35 transition hover:-translate-y-0.5 hover:bg-brand-fg/15"
@@ -136,7 +136,7 @@ export default async function MyListPage({
           </Link>
           {/* Tus datos: importar y exportar juntos, en neutro */}
           <div className="inline-flex h-10 shrink-0 divide-x divide-neutral-300 overflow-hidden rounded-xl border border-neutral-300 bg-white shadow-sm dark:divide-neutral-700 dark:border-neutral-700 dark:bg-neutral-900">
-            <Link
+            <Link prefetch={false}
               href="/importar"
               title={t("imp.link")}
               className={seg}

@@ -89,7 +89,7 @@ export function ListEditor({
                 ) : (
                   <div className="h-[60px] w-10 rounded bg-neutral-200 dark:bg-neutral-800" />
                 )}
-                <Link
+                <Link prefetch={false}
                   href={`/titulo/${it.media_type}/${it.tmdb_id}`}
                   className="min-w-0 flex-1 truncate font-semibold hover:underline"
                 >

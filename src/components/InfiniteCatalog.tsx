@@ -301,7 +301,7 @@ export function InfiniteCatalog({
                 <span aria-hidden="true" className={SWITCH} />
               </label>
             ) : (
-              <Link href="/ajustes#plataformas" className={`${CHOOSE} md:hidden`}>
+              <Link prefetch={false} href="/ajustes#plataformas" className={`${CHOOSE} md:hidden`}>
                 + {t("prov.choose")}
               </Link>
             ))}
@@ -321,7 +321,7 @@ export function InfiniteCatalog({
                 <span aria-hidden="true" className={SWITCH} />
               </label>
             ) : (
-              <Link href="/ajustes#plataformas" className={`${CHOOSE} mr-1 hidden md:inline-block`}>
+              <Link prefetch={false} href="/ajustes#plataformas" className={`${CHOOSE} mr-1 hidden md:inline-block`}>
                 + {t("prov.choose")}
               </Link>
             ))}

@@ -58,7 +58,7 @@ export function AchievementWatcher() {
   return (
     <div className="pointer-events-none fixed inset-x-0 top-20 z-[90] flex flex-col items-center gap-3 px-4" aria-live="polite">
       {toasts.map((t) => (
-        <Link
+        <Link prefetch={false}
           key={t.id}
           href={username ? `/u/${username}#ach-title` : "#"}
           className="ach-toast pointer-events-auto flex w-full max-w-sm items-center gap-4 overflow-hidden rounded-2xl bg-neutral-950 p-3 pr-5 text-white shadow-2xl ring-1 ring-white/15"

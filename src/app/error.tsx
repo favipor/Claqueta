@@ -40,7 +40,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         >
           {t("err.retry")}
         </button>
-        <Link href="/" className="rounded-xl border border-neutral-300 px-6 py-2.5 text-sm font-bold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800">
+        <Link prefetch={false} href="/" className="rounded-xl border border-neutral-300 px-6 py-2.5 text-sm font-bold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800">
           {t("err.home")}
         </Link>
       </div>

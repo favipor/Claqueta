@@ -85,7 +85,7 @@ export default async function ChallengesPage({ searchParams }: { searchParams: P
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <ChallengeJoin code={c.code} joined={!!info?.me} />
-            <Link href={isOpen ? "/retos" : `/retos?reto=${c.code}#detalle`} scroll={false} className="inline-flex h-9 items-center rounded-xl px-3 text-xs font-bold text-white/90 ring-1 ring-white/40 hover:bg-white/15">
+            <Link prefetch={false} href={isOpen ? "/retos" : `/retos?reto=${c.code}#detalle`} scroll={false} className="inline-flex h-9 items-center rounded-xl px-3 text-xs font-bold text-white/90 ring-1 ring-white/40 hover:bg-white/15">
               {isOpen ? (L ? "Close" : "Cerrar") : L ? "Details" : "Ver detalles"}
             </Link>
             {n === c.items.length && <span className="rounded-md bg-amber-300 px-2 py-1 text-[11px] font-black text-amber-950"><TrophyIcon className="h-3.5 w-3.5" /></span>}
@@ -149,7 +149,7 @@ export default async function ChallengesPage({ searchParams }: { searchParams: P
               <h2 className="text-2xl font-extrabold">
                 {open.emoji} {open.title[L]}
               </h2>
-              <Link href="/retos" scroll={false} className="rounded-xl px-4 py-2 text-sm font-bold ring-1 ring-white/40 hover:bg-white/15">
+              <Link prefetch={false} href="/retos" scroll={false} className="rounded-xl px-4 py-2 text-sm font-bold ring-1 ring-white/40 hover:bg-white/15">
                 {L ? "Close" : "Cerrar"} ×
               </Link>
             </div>
@@ -167,7 +167,7 @@ export default async function ChallengesPage({ searchParams }: { searchParams: P
               <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {members.map((mb) => (
                   <li key={mb.user_id}>
-                    <Link href={`/u/${mb.username}`} className={`flex items-center gap-3 rounded-2xl px-3 py-2 hover:bg-white/10 ${mb.is_me ? "bg-white/15" : "bg-white/5"}`}>
+                    <Link prefetch={false} href={`/u/${mb.username}`} className={`flex items-center gap-3 rounded-2xl px-3 py-2 hover:bg-white/10 ${mb.is_me ? "bg-white/15" : "bg-white/5"}`}>
                       <Avatar url={mb.avatar_url} size={36} />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-bold">{mb.is_me ? (L ? "You" : "Tú") : mb.display_name ?? `@${mb.username}`}</span>
@@ -190,7 +190,7 @@ export default async function ChallengesPage({ searchParams }: { searchParams: P
                 const ok = seen.has(`${it.media_type}-${it.tmdb_id}`);
                 const cv = oc[k];
                 return (
-                  <Link key={it.tmdb_id} href={`/titulo/${it.media_type}/${it.tmdb_id}`} title={cv?.title} className="group relative aspect-[2/3] overflow-hidden rounded-xl bg-white/10">
+                  <Link prefetch={false} key={it.tmdb_id} href={`/titulo/${it.media_type}/${it.tmdb_id}`} title={cv?.title} className="group relative aspect-[2/3] overflow-hidden rounded-xl bg-white/10">
                     {cv?.poster_path && (
                       <Image src={img(cv.poster_path, "w185")!} alt={cv.title} fill sizes="120px" className={`object-cover transition ${ok ? "" : "opacity-50 grayscale group-hover:opacity-90 group-hover:grayscale-0"}`} />
                     )}

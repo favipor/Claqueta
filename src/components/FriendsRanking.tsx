@@ -46,7 +46,7 @@ export async function FriendsRanking({ hidden, posters = [] }: { hidden: boolean
         {order.map((k) => {
           const r = top[k];
           return (
-            <Link key={r.user_id} href={`/u/${r.username}`} className="flex w-24 flex-col items-center text-center sm:w-28">
+            <Link prefetch={false} key={r.user_id} href={`/u/${r.username}`} className="flex w-24 flex-col items-center text-center sm:w-28">
               <span className="text-lg leading-none" aria-hidden="true">
                 {MEDAL[k]}
               </span>
@@ -64,7 +64,7 @@ export async function FriendsRanking({ hidden, posters = [] }: { hidden: boolean
         <ol start={4} className="scroll-slim relative mt-2 min-h-[2.75rem] flex-1 space-y-1.5 overflow-y-auto overscroll-contain rounded-2xl bg-black/30 p-2">
           {rest.map((r, i) => (
             <li key={r.user_id}>
-              <Link href={`/u/${r.username}`} className={`flex items-center gap-3 rounded-xl px-2 py-1.5 text-sm hover:bg-white/10 ${r.is_me ? "bg-white/15" : ""}`}>
+              <Link prefetch={false} href={`/u/${r.username}`} className={`flex items-center gap-3 rounded-xl px-2 py-1.5 text-sm hover:bg-white/10 ${r.is_me ? "bg-white/15" : ""}`}>
                 <span className="w-5 text-center font-bold text-white/70">{i + 4}</span>
                 <Avatar url={r.avatar_url} size={28} />
                 <span className="min-w-0 flex-1 truncate font-semibold">{name(r)}</span>

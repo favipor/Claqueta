@@ -41,7 +41,7 @@ export function RequestsPanel({ requests }: { requests: Person[] }) {
       <ul className="space-y-3">
         {list.map((p) => (
           <li key={p.id} className="flex flex-wrap items-center gap-3">
-            <Link href={`/u/${p.username}`} className="flex min-w-0 flex-1 items-center gap-3">
+            <Link prefetch={false} href={`/u/${p.username}`} className="flex min-w-0 flex-1 items-center gap-3">
               <Avatar url={p.avatar_url} size={40} />
               <span className="min-w-0">
                 <span className="block truncate text-sm font-semibold">

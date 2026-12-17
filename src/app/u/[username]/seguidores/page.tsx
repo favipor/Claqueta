@@ -43,16 +43,16 @@ export default async function ConnectionsPage({ params, searchParams }: Props) {
   return (
     <div className="mx-auto max-w-xl space-y-5">
       <p>
-        <Link href={base} className="text-sm text-brand-fg hover:underline">
+        <Link prefetch={false} href={base} className="text-sm text-brand-fg hover:underline">
           ← {profile.display_name || profile.username} (@{profile.username})
         </Link>
       </p>
 
       <nav className="flex gap-2">
-        <Link href={`${base}/seguidores?tipo=seguidores`} className={tab(kind === "followers")}>
+        <Link prefetch={false} href={`${base}/seguidores?tipo=seguidores`} className={tab(kind === "followers")}>
           {t("profile.followersTitle")}
         </Link>
-        <Link href={`${base}/seguidores?tipo=seguidos`} className={tab(kind === "following")}>
+        <Link prefetch={false} href={`${base}/seguidores?tipo=seguidos`} className={tab(kind === "following")}>
           {t("profile.followingTitle")}
         </Link>
       </nav>
@@ -65,7 +65,7 @@ export default async function ConnectionsPage({ params, searchParams }: Props) {
         <ul className="divide-y divide-neutral-100 rounded-2xl border border-neutral-200 bg-white dark:divide-neutral-800 dark:border-neutral-800 dark:bg-neutral-900">
           {people.map((p) => (
             <li key={p.id}>
-              <Link
+              <Link prefetch={false}
                 href={`/u/${p.username}`}
                 className="flex items-center gap-3 p-3 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/60"
               >

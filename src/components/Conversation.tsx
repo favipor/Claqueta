@@ -227,7 +227,7 @@ function Message({
   return (
     <div className="flex gap-3">
       {c.author?.username ? (
-        <Link href={`/u/${c.author.username}`} className="shrink-0" aria-label={name}>
+        <Link prefetch={false} href={`/u/${c.author.username}`} className="shrink-0" aria-label={name}>
           <Avatar url={c.author.avatar_url} size={isReply ? 32 : 40} />
         </Link>
       ) : (
@@ -237,7 +237,7 @@ function Message({
       <div className="min-w-0 flex-1 space-y-1">
         <div className="flex flex-wrap items-baseline gap-x-2">
           {c.author?.username ? (
-            <Link href={`/u/${c.author.username}`} className="text-sm font-semibold hover:underline">
+            <Link prefetch={false} href={`/u/${c.author.username}`} className="text-sm font-semibold hover:underline">
               {name}
             </Link>
           ) : (
@@ -474,7 +474,7 @@ export function Conversation({
           <Composer placeholder={t("cm.placeholder")} submitLabel={t("cm.send")} onSubmit={send(null)} />
         ) : !viewer ? (
           <p className="text-center text-sm text-neutral-500">
-            <Link href="/login" className="font-semibold text-brand-fg underline">
+            <Link prefetch={false} href="/login" className="font-semibold text-brand-fg underline">
               {t("nav.login")}
             </Link>{" "}
             {t("cm.loginToChat")}
@@ -483,7 +483,7 @@ export function Conversation({
           <p className="text-center text-sm text-red-600 dark:text-red-400">{t("cm.err.blocked")}</p>
         ) : (
           <p className="text-center text-sm text-neutral-500">
-            <Link href="/bienvenida" className="font-semibold text-brand-fg underline">
+            <Link prefetch={false} href="/bienvenida" className="font-semibold text-brand-fg underline">
               {t("onb.pill")}
             </Link>{" "}
             {t("cm.needUsername")}

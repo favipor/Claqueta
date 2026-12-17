@@ -33,7 +33,7 @@ export default async function GuidePage() {
         <div className="flex flex-wrap gap-3">
           <GuideVideoButton />
           {/* La visita guiada también se puede hacer más tarde, aunque se saltara al registrarse */}
-          <Link
+          <Link prefetch={false}
             href="/empezar?directo=1"
             className="inline-flex items-center gap-2.5 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-teal-900 shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
@@ -79,7 +79,7 @@ export default async function GuidePage() {
                 </div>
               )}
               <div className="flex flex-wrap items-center gap-4">
-                {s.href && s.cta && <Link href={s.href} className="rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg">{s.cta} →</Link>}
+                {s.href && s.cta && <Link prefetch={false} href={s.href} className="rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg">{s.cta} →</Link>}
                 <a href="#indice" className="rounded px-1 py-2 text-xs font-medium text-brand-fg underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-fg">{guide.back} ↑</a>
               </div>
             </section>

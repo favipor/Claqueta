@@ -226,13 +226,13 @@ export default async function ProfilePage({ params, searchParams }: Props) {
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm sm:justify-start">
               {canView ? (
                 <>
-                  <Link href={`${base}/seguidores?tipo=seguidores`} className="hover:underline">
+                  <Link prefetch={false} href={`${base}/seguidores?tipo=seguidores`} className="hover:underline">
                     <strong className="text-base">
                       <CountUp value={counts.followers} />
                     </strong>{" "}
                     {t("profile.followers")}
                   </Link>
-                  <Link href={`${base}/seguidores?tipo=seguidos`} className="hover:underline">
+                  <Link prefetch={false} href={`${base}/seguidores?tipo=seguidos`} className="hover:underline">
                     <strong className="text-base">
                       <CountUp value={counts.following} />
                     </strong>{" "}
@@ -254,7 +254,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
             <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
               {isOwner ? (
                 <>
-                <Link
+                <Link prefetch={false}
                   href="/ajustes"
                   className="rounded-xl border border-neutral-300 px-5 py-2 text-sm font-bold transition hover:-translate-y-0.5 hover:bg-neutral-100 hover:shadow-hover dark:border-neutral-700 dark:hover:bg-neutral-800"
                 >
@@ -267,7 +267,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
                 <>
                   {!iBlocked && <FollowButton targetId={profile.id} initial={rel} loggedIn={!!user} />}
                   {user && !iBlocked && (
-                    <Link
+                    <Link prefetch={false}
                       href={`/mensajes/${profile.username}`}
                       className="rounded-xl border border-neutral-300 px-5 py-2 text-sm font-bold transition hover:-translate-y-0.5 hover:bg-neutral-100 hover:shadow-hover dark:border-neutral-700 dark:hover:bg-neutral-800"
                     >
@@ -306,7 +306,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
 
       {canView && (
         <Reveal>
-          <Link
+          <Link prefetch={false}
             href={`${base}/resumen`}
             className="group flex items-center justify-between gap-4 overflow-hidden rounded-2xl grain bg-teal-900 px-5 py-4 text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-hover"
           >
@@ -351,11 +351,11 @@ export default async function ProfilePage({ params, searchParams }: Props) {
             <section className="space-y-4">
               <h2 className="text-lg font-bold">{t("profile.activity")}</h2>
               <nav className="flex flex-wrap gap-2" aria-label={t("profile.activity")}>
-                <Link href={base} className={chip(!estado)} scroll={false}>
+                <Link prefetch={false} href={base} className={chip(!estado)} scroll={false}>
                   {t("list.all")}
                 </Link>
                 {STATUSES.map((s) => (
-                  <Link key={s} href={`${base}?estado=${s}`} className={chip(estado === s)} scroll={false}>
+                  <Link prefetch={false} key={s} href={`${base}?estado=${s}`} className={chip(estado === s)} scroll={false}>
                     {t(`status.${s}` as const)}
                   </Link>
                 ))}

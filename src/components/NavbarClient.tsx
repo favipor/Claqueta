@@ -140,7 +140,7 @@ export function NavbarClient({ account }: { account: Account | null }) {
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4">
-        <Link
+        <Link prefetch={false}
           id="nav-logo"
           href="/"
           className="logo-link flex items-center gap-2 font-extrabold tracking-tight text-brand-fg"
@@ -153,7 +153,7 @@ export function NavbarClient({ account }: { account: Account | null }) {
         <SearchBox className="mx-auto hidden min-w-0 flex-1 sm:block sm:max-w-md" inputClassName={searchClass} />
 
         <nav className="ml-auto flex items-center gap-1 sm:ml-0" aria-label="Principal">
-          <Link
+          <Link prefetch={false}
             href="/buscar"
             aria-label={t("nav.search")}
             className={`${btn} grid h-9 w-9 place-items-center sm:hidden`}
@@ -168,7 +168,7 @@ export function NavbarClient({ account }: { account: Account | null }) {
             {links.map(({ href, label, Icon }) => {
               const active = isActive(href);
               return (
-                <Link
+                <Link prefetch={false}
                   key={href}
                   href={href}
                   aria-current={active ? "page" : undefined}
@@ -195,7 +195,7 @@ export function NavbarClient({ account }: { account: Account | null }) {
           {userName ? (
             <div className="flex items-center gap-2">
               {account && !account.username && (
-                <Link
+                <Link prefetch={false}
                   href="/bienvenida"
                   className="hidden rounded-lg bg-amber-500 px-3 py-1 text-xs font-bold text-neutral-950 shadow hover:bg-amber-400 sm:inline-block"
                 >
@@ -239,29 +239,29 @@ export function NavbarClient({ account }: { account: Account | null }) {
                         </div>
                       </div>
                       <div className="my-1 h-px bg-neutral-200 dark:bg-neutral-800" />
-                      <Link role="menuitem" href={profileHref} className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800">
+                      <Link prefetch={false} role="menuitem" href={profileHref} className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800">
                         <UserIcon className="h-4 w-4" />
                         <span className="flex-1">{account.username ? t("nav.profile") : t("onb.pill")}</span>
                         {hasNew && <span aria-label={t("notif.aria")} className="h-2.5 w-2.5 rounded-full bg-red-500" />}
                       </Link>
                       {account.username && (
-                        <Link role="menuitem" href={`/invitar/${account.username}`} className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800">
+                        <Link prefetch={false} role="menuitem" href={`/invitar/${account.username}`} className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800">
                           <UserPlusIcon className="h-4 w-4" />
                           {t("invite.menu")}
                         </Link>
                       )}
-                      <Link role="menuitem" href="/guia" className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800">
+                      <Link prefetch={false} role="menuitem" href="/guia" className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800">
                         <BookIcon className="h-4 w-4" />
                         {t("nav.guide")}
                       </Link>
                       {account.username && (
-                        <Link role="menuitem" href={`/u/${account.username}/resumen`} className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800">
+                        <Link prefetch={false} role="menuitem" href={`/u/${account.username}/resumen`} className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800">
                           <SparkIcon className="h-4 w-4" />
                           {t("year.menu")} {new Date().getFullYear()}
                         </Link>
                       )}
                       {account.username && (
-                        <Link role="menuitem" href="/ajustes" className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800">
+                        <Link prefetch={false} role="menuitem" href="/ajustes" className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800">
                           <GearIcon className="h-4 w-4" />
                           {t("nav.settings")}
                         </Link>
@@ -275,7 +275,7 @@ export function NavbarClient({ account }: { account: Account | null }) {
                       {account.isAdmin && (
                         <>
                           <div className="my-1 h-px bg-neutral-200 dark:bg-neutral-800" />
-                          <Link role="menuitem" href="/admin" className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800">
+                          <Link prefetch={false} role="menuitem" href="/admin" className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800">
                             <ShieldIcon className="h-4 w-4" />
                             <span className="flex-1">Admin</span>
                             {account.openReports > 0 && (
@@ -296,7 +296,7 @@ export function NavbarClient({ account }: { account: Account | null }) {
             <>
               <InstallButton compact />
               {langBtn}
-              <Link
+              <Link prefetch={false}
               href="/login"
               className="group ml-1 flex items-center gap-1.5 rounded-xl bg-brand px-5 py-2 text-sm font-bold text-white hover:bg-brand-dark shadow-md transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg"
             >
@@ -327,7 +327,7 @@ export function NavbarClient({ account }: { account: Account | null }) {
           {links.map(({ href, label, Icon }) => {
             const active = isActive(href);
             return (
-              <Link
+              <Link prefetch={false}
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}

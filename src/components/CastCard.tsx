@@ -25,7 +25,7 @@ export function CastCard({
       whileHover={reduce ? undefined : { y: -4, scale: 1.08 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
     >
-      <Link
+      <Link prefetch={false}
         href={`/persona/${id}`}
         className="group block rounded-xl p-1 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-fg"
       >

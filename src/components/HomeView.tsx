@@ -51,7 +51,7 @@ function HeroLink({
   children: React.ReactNode;
 }) {
   return (
-    <Link
+    <Link prefetch={false}
       href={href}
       aria-current={active ? "page" : undefined}
       className={`inline-flex items-center gap-2.5 rounded-2xl px-6 py-3 text-base font-bold shadow-lg ring-1 transition duration-200 hover:-translate-y-0.5 hover:scale-[1.03] hover:shadow-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${

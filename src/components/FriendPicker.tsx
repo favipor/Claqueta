@@ -47,7 +47,7 @@ export function FriendPicker({ friends, current }: { friends: PickFriend[]; curr
   return (
     <div className="flex flex-wrap items-center gap-2">
       {quick.map((f) => (
-        <Link key={f.id} href={`/juntos?con=${f.username}`} scroll={false} aria-current={f.username === current ? "true" : undefined} className={chip(f.username === current)}>
+        <Link prefetch={false} key={f.id} href={`/juntos?con=${f.username}`} scroll={false} aria-current={f.username === current ? "true" : undefined} className={chip(f.username === current)}>
           <span className="rounded-full">
             <span className="block rounded-full">
               <Avatar url={f.avatar_url} size={28} />

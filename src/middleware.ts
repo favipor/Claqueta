@@ -28,6 +28,12 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // Sin sesión de Supabase (bots, visitantes sin cuenta) no hay nada que renovar: no se llama a Supabase.
+  // Tampoco en las precargas de Next: la sesión ya se renueva en la visita real. Ahorra CPU en cada petición.
+  const hasSession = request.cookies.getAll().some((c) => c.name.startsWith("sb-") && c.name.includes("-auth-token"));
+  const isPrefetch = request.headers.get("next-router-prefetch") === "1" || request.headers.get("purpose") === "prefetch";
+  if (!hasSession || isPrefetch) return NextResponse.next();
+
   let response = NextResponse.next({ request });
   const remember = request.cookies.get(REMEMBER_COOKIE)?.value !== "0";
 

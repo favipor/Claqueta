@@ -127,7 +127,7 @@ export default function LoginPage() {
       <aside className="relative hidden overflow-hidden grain bg-teal-900 p-10 text-white md:flex md:flex-col md:justify-between">
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-teal-300/25 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-amber-400/15 blur-3xl" aria-hidden="true" />
-        <Link href="/" className="relative inline-flex items-center gap-2.5 text-2xl font-extrabold">
+        <Link prefetch={false} href="/" className="relative inline-flex items-center gap-2.5 text-2xl font-extrabold">
           <ClapperIcon className="h-8 w-8 text-teal-200" />
           Claqueta
         </Link>
@@ -189,7 +189,7 @@ export default function LoginPage() {
           </div>
         ) : (
           <>
-            <Link href="/" className="mb-6 inline-flex items-center gap-2 text-xl font-extrabold text-brand-fg md:hidden">
+            <Link prefetch={false} href="/" className="mb-6 inline-flex items-center gap-2 text-xl font-extrabold text-brand-fg md:hidden">
               <ClapperIcon className="h-7 w-7" />
               Claqueta
             </Link>
@@ -331,11 +331,11 @@ export default function LoginPage() {
                     .split(/(\{a\}|\{b\})/)
                     .map((part, i) =>
                       part === "{a}" ? (
-                        <Link key={i} href="/aviso-legal" className="underline hover:text-neutral-800 dark:hover:text-neutral-200">
+                        <Link prefetch={false} key={i} href="/aviso-legal" className="underline hover:text-neutral-800 dark:hover:text-neutral-200">
                           {t("auth.termsA")}
                         </Link>
                       ) : part === "{b}" ? (
-                        <Link key={i} href="/privacidad" className="underline hover:text-neutral-800 dark:hover:text-neutral-200">
+                        <Link prefetch={false} key={i} href="/privacidad" className="underline hover:text-neutral-800 dark:hover:text-neutral-200">
                           {t("auth.termsB")}
                         </Link>
                       ) : (

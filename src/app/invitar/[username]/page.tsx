@@ -68,7 +68,7 @@ export default async function InvitePage({ params }: Props) {
               <li className="flex items-center gap-2"><UsersIcon className="h-4 w-4 shrink-0" /> {t("invite.p3")}</li>
             </ul>
             {auth.user ? (
-              <Link href={`/u/${profile.username}`} className="mt-7 inline-block rounded-xl bg-white px-6 py-3 font-bold text-teal-900 shadow-lg hover:-translate-y-0.5">
+              <Link prefetch={false} href={`/u/${profile.username}`} className="mt-7 inline-block rounded-xl bg-white px-6 py-3 font-bold text-teal-900 shadow-lg hover:-translate-y-0.5">
                 {t("invite.seeProfile")}
               </Link>
             ) : (

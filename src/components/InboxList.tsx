@@ -84,7 +84,7 @@ export function InboxList({ rows }: { rows: InboxRow[] }) {
                 : r.body ?? "";
             return (
               <li key={r.username}>
-                <Link
+                <Link prefetch={false}
                   href={`/mensajes/${r.username}`}
                   className="flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white p-3 transition hover:-translate-y-0.5 hover:shadow-hover dark:border-neutral-800 dark:bg-neutral-900"
                 >

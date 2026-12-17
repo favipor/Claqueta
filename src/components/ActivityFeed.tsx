@@ -85,11 +85,11 @@ export function ActivityFeed({ initial, myUsername }: { initial: ActivityRow[]; 
         <p className="mt-2 font-semibold">{t("act.empty")}</p>
         <p className="mt-1 text-sm text-neutral-500">{t("act.emptyHint")}</p>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
-          <Link href="/descubrir" className="rounded-xl bg-brand px-5 py-2 text-sm font-bold text-white hover:bg-brand-dark">
+          <Link prefetch={false} href="/descubrir" className="rounded-xl bg-brand px-5 py-2 text-sm font-bold text-white hover:bg-brand-dark">
             {t("act.findPeople")}
           </Link>
           {myUsername && (
-            <Link
+            <Link prefetch={false}
               href={`/invitar/${myUsername}`}
               className="rounded-xl border border-neutral-300 px-5 py-2 text-sm font-bold hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
             >
@@ -120,16 +120,16 @@ export function ActivityFeed({ initial, myUsername }: { initial: ActivityRow[]; 
               key={`${r.user_id}-${r.media_type}-${r.tmdb_id}`}
               className="flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white px-3 py-2.5 dark:border-neutral-800 dark:bg-neutral-900"
             >
-              <Link href={`/u/${r.username}`} aria-label={name} className="shrink-0">
+              <Link prefetch={false} href={`/u/${r.username}`} aria-label={name} className="shrink-0">
                 <Avatar url={r.avatar_url} size={40} />
               </Link>
               <div className="min-w-0 flex-1 text-sm">
                 <p className="leading-snug">
-                  <Link href={`/u/${r.username}`} className="font-semibold hover:underline">
+                  <Link prefetch={false} href={`/u/${r.username}`} className="font-semibold hover:underline">
                     {name}
                   </Link>{" "}
                   <span className="text-neutral-500">{verb}</span>{" "}
-                  <Link href={`/titulo/${r.media_type}/${r.tmdb_id}`} className="font-semibold text-brand-fg hover:underline">
+                  <Link prefetch={false} href={`/titulo/${r.media_type}/${r.tmdb_id}`} className="font-semibold text-brand-fg hover:underline">
                     {r.title}
                   </Link>
                   {r.rating !== null && (
@@ -151,7 +151,7 @@ export function ActivityFeed({ initial, myUsername }: { initial: ActivityRow[]; 
                 className="flex shrink-0 items-center gap-1.5"
                 pickerLeft
               />
-              <Link
+              <Link prefetch={false}
                 href={`/titulo/${r.media_type}/${r.tmdb_id}`}
                 className="relative h-14 w-10 shrink-0 overflow-hidden rounded-lg bg-neutral-200 dark:bg-neutral-800"
                 aria-hidden="true"

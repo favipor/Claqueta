@@ -293,7 +293,7 @@ export function CalendarView({
             <ul className="grid gap-2 sm:grid-cols-2">
               {dayEvents.map((e, i) => (
                 <li key={i}>
-                  <Link
+                  <Link prefetch={false}
                     href={`/titulo/${e.media_type}/${e.tmdb_id}`}
                     className="flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white p-2.5 transition hover:-translate-y-0.5 hover:shadow-hover dark:border-neutral-800 dark:bg-neutral-900"
                   >

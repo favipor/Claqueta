@@ -18,7 +18,7 @@ export async function FriendsTabs({ current }: { current: "feed" | "together" | 
             {tab.label}
           </span>
         ) : (
-          <Link key={tab.id} href={tab.href} className="shrink-0 rounded-lg px-3 py-1.5 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200">
+          <Link prefetch={false} key={tab.id} href={tab.href} className="shrink-0 rounded-lg px-3 py-1.5 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200">
             {tab.label}
           </Link>
         )

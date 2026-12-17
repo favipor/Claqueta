@@ -66,7 +66,7 @@ export function FriendReactTile({ f, tmdbId, mediaType, meId, initial, statusLab
 
   return (
     <>
-      <Link
+      <Link prefetch={false}
         ref={tile}
         href={`/u/${f.username}`}
         onPointerDown={() => {

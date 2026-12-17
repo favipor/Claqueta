@@ -163,7 +163,7 @@ export function SwipeDeck() {
             >
               {L ? "Keep swiping" : "Seguir deslizando"}
             </button>
-            <Link href="/mi-lista" className="rounded-xl px-6 py-3 font-semibold text-neutral-600 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800">
+            <Link prefetch={false} href="/mi-lista" className="rounded-xl px-6 py-3 font-semibold text-neutral-600 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800">
               {L ? "Go to my list" : "Ver mi lista"} →
             </Link>
           </div>

@@ -140,7 +140,7 @@ export function SynopsisSheet({ item, onClose }: { item: SheetItem | null; onClo
               <button type="button" onClick={onClose} className="flex-1 rounded-xl bg-brand py-3 text-sm font-bold text-white hover:bg-brand-dark">
                 {L ? "Back" : "Volver"}
               </button>
-              <Link href={`/titulo/${item.media_type}/${item.id}`} className="rounded-xl px-4 py-3 text-sm font-semibold text-neutral-600 ring-1 ring-inset ring-neutral-300 hover:bg-neutral-100 dark:text-neutral-300 dark:ring-neutral-700 dark:hover:bg-neutral-800">
+              <Link prefetch={false} href={`/titulo/${item.media_type}/${item.id}`} className="rounded-xl px-4 py-3 text-sm font-semibold text-neutral-600 ring-1 ring-inset ring-neutral-300 hover:bg-neutral-100 dark:text-neutral-300 dark:ring-neutral-700 dark:hover:bg-neutral-800">
                 {L ? "Full page" : "Ver ficha"}
               </Link>
             </div>

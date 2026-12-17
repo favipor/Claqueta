@@ -94,7 +94,7 @@ export default function GuideVideoPlayer({ onClose }: { onClose: () => void }) {
         {ended && (
           <div className="absolute inset-0 grid place-items-center bg-black/70 p-4">
             <div className="flex flex-wrap justify-center gap-3">
-              <Link
+              <Link prefetch={false}
                 href="/buscar"
                 onClick={onClose}
                 className="rounded-xl bg-brand px-6 py-3 text-base font-bold text-white shadow-lg hover:bg-brand-dark"
@@ -125,10 +125,10 @@ export default function GuideVideoPlayer({ onClose }: { onClose: () => void }) {
           </p>
         )}
         <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
-          <Link href="/buscar" onClick={onClose} className="rounded-xl bg-brand px-4 py-2 text-white hover:bg-brand-dark">
+          <Link prefetch={false} href="/buscar" onClick={onClose} className="rounded-xl bg-brand px-4 py-2 text-white hover:bg-brand-dark">
             {es ? "Buscar mi primer título" : "Find my first title"} →
           </Link>
-          <Link href="/guia" onClick={onClose} className="rounded px-2 py-2 underline">
+          <Link prefetch={false} href="/guia" onClick={onClose} className="rounded px-2 py-2 underline">
             {es ? "Ver la guía completa" : "Read the full guide"}
           </Link>
         </div>

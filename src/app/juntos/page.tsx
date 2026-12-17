@@ -77,7 +77,7 @@ export default async function TogetherPage({ searchParams }: { searchParams: Pro
             👯
           </p>
           <p className="mt-3 text-lg font-bold">{t("together.noFriends")}</p>
-          <Link href="/descubrir" className="mt-5 inline-block rounded-xl bg-brand px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-dark">
+          <Link prefetch={false} href="/descubrir" className="mt-5 inline-block rounded-xl bg-brand px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-dark">
             {t("act.findPeople")}
           </Link>
         </div>
@@ -99,7 +99,7 @@ export default async function TogetherPage({ searchParams }: { searchParams: Pro
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {friends.slice(0, 8).map((f) => (
                 <li key={f.id}>
-                  <Link
+                  <Link prefetch={false}
                     href={`/juntos?con=${f.username}`}
                     scroll={false}
                     className="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-hover dark:border-neutral-800 dark:bg-neutral-900"

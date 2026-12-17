@@ -63,7 +63,7 @@ function RecommendationCard({ m }: { m: ChatMessage }) {
       )}
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">{t("msg.recommended")}</p>
-        <Link
+        <Link prefetch={false}
           href={`/titulo/${m.media_type}/${m.tmdb_id}`}
           className="line-clamp-2 text-sm font-bold hover:underline"
           title={t("msg.openTitle")}
@@ -192,10 +192,10 @@ export function Chat({
   return (
     <div className="mx-auto flex h-[calc(100vh-11rem)] min-h-[420px] max-w-2xl flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
       <header className="flex items-center gap-3 border-b border-neutral-200 px-4 py-3 dark:border-neutral-800">
-        <Link href="/mensajes" aria-label={t("msg.back")} className="rounded-lg px-2 py-1 text-lg hover:bg-neutral-100 dark:hover:bg-neutral-800">
+        <Link prefetch={false} href="/mensajes" aria-label={t("msg.back")} className="rounded-lg px-2 py-1 text-lg hover:bg-neutral-100 dark:hover:bg-neutral-800">
           ←
         </Link>
-        <Link href={`/u/${other.username}`} className="flex min-w-0 items-center gap-3 hover:opacity-80">
+        <Link prefetch={false} href={`/u/${other.username}`} className="flex min-w-0 items-center gap-3 hover:opacity-80">
           <Avatar url={other.avatarUrl} size={38} />
           <span className="min-w-0">
             <span className="block truncate text-sm font-bold">{other.name}</span>

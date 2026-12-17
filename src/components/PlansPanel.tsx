@@ -63,7 +63,7 @@ export function PlansPanel({ plans, meId, friendName }: { plans: Plan[]; meId: s
                 <span className="text-[10px] font-bold uppercase text-rose-500">{new Date(`${p.plan_date}T12:00:00`).toLocaleDateString(L ? "en-GB" : "es-ES", { month: "short" })}</span>
                 <span className="text-2xl font-black leading-none">{Number(p.plan_date.slice(8, 10))}</span>
               </div>
-              <Link href={`/titulo/${p.media_type}/${p.tmdb_id}`} className="relative h-16 w-11 shrink-0 overflow-hidden rounded-lg bg-neutral-200 dark:bg-neutral-800">
+              <Link prefetch={false} href={`/titulo/${p.media_type}/${p.tmdb_id}`} className="relative h-16 w-11 shrink-0 overflow-hidden rounded-lg bg-neutral-200 dark:bg-neutral-800">
                 {p.poster_path && <Image src={img(p.poster_path, "w92")!} alt="" fill sizes="44px" className="object-cover" />}
               </Link>
               <div className="min-w-0 flex-1">

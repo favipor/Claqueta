@@ -99,7 +99,7 @@ export function TitleCard({
       whileHover={reduce ? undefined : { y: -6, scale: 1.03 }}
       className="group/card relative"
     >
-      <Link
+      <Link prefetch={false}
         {...pressHandlers}
         draggable={false}
         href={`/titulo/${type}/${id}`}

@@ -62,7 +62,7 @@ export default function ResetPasswordPage() {
 
   return (
     <div className="mx-auto max-w-md rounded-2xl border border-neutral-200 bg-white p-6 shadow-xl shadow-black/5 dark:border-neutral-800 dark:bg-neutral-900 sm:p-10">
-      <Link href="/" className="mb-6 inline-flex items-center gap-2 text-xl font-extrabold text-brand-fg">
+      <Link prefetch={false} href="/" className="mb-6 inline-flex items-center gap-2 text-xl font-extrabold text-brand-fg">
         <ClapperIcon className="h-7 w-7" />
         Claqueta
       </Link>
@@ -77,7 +77,7 @@ export default function ResetPasswordPage() {
         <div className="space-y-4" role="alert">
           <h1 className="text-2xl font-extrabold">{t("auth.forgotTitle")}</h1>
           <p className="text-neutral-600 dark:text-neutral-300">{t("auth.linkExpired")}</p>
-          <Link href="/login" className="inline-block rounded-xl bg-brand px-5 py-3 font-bold text-white hover:bg-brand-dark">
+          <Link prefetch={false} href="/login" className="inline-block rounded-xl bg-brand px-5 py-3 font-bold text-white hover:bg-brand-dark">
             {t("auth.requestNew")}
           </Link>
         </div>

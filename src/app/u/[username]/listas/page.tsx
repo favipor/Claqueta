@@ -45,7 +45,7 @@ export default async function ListsPage({ params }: Props) {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3">
-        <Link href={`/u/${profile.username}`} className="text-sm text-brand-fg hover:underline">
+        <Link prefetch={false} href={`/u/${profile.username}`} className="text-sm text-brand-fg hover:underline">
           ← @{profile.username}
         </Link>
         <h1 className="flex items-center gap-2 text-2xl font-extrabold">
@@ -71,7 +71,7 @@ export default async function ListsPage({ params }: Props) {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {lists.map((l) => (
             <li key={l.id}>
-              <Link
+              <Link prefetch={false}
                 href={`/listas/${l.id}`}
                 className="block overflow-hidden rounded-2xl border border-neutral-200 bg-white transition duration-200 hover:-translate-y-1 hover:shadow-hover dark:border-neutral-800 dark:bg-neutral-900"
               >

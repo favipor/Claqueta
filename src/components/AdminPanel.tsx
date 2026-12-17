@@ -73,7 +73,7 @@ export function AdminPanel({
               <li key={r.comment_id} className={`${card} space-y-3`}>
                 <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500">
                   {r.author?.username ? (
-                    <Link href={`/u/${r.author.username}`} className="font-semibold text-brand-fg hover:underline">
+                    <Link prefetch={false} href={`/u/${r.author.username}`} className="font-semibold text-brand-fg hover:underline">
                       @{r.author.username}
                     </Link>
                   ) : (
@@ -81,7 +81,7 @@ export function AdminPanel({
                   )}
                   <span>· {r.visibility}</span>
                   <span>· {r.count} {t("admin.reportsCount")}</span>
-                  <Link
+                  <Link prefetch={false}
                     href={`/titulo/${r.media_type}/${r.tmdb_id}`}
                     className="ml-auto text-brand-fg hover:underline"
                   >

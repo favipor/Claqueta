@@ -41,7 +41,7 @@ export async function TogetherHero({
   const backdrop = ref ? (await getDetail(ref.media_type as MediaType, ref.tmdb_id, lang).catch(() => null))?.backdrop_path ?? null : null;
 
   const film = (p: Pick, label: string, line: string) => (
-    <Link href={`/titulo/${p.media_type}/${p.tmdb_id}`} className="group flex min-w-0 items-center gap-3">
+    <Link prefetch={false} href={`/titulo/${p.media_type}/${p.tmdb_id}`} className="group flex min-w-0 items-center gap-3">
       <span className="relative h-16 w-11 shrink-0 overflow-hidden rounded-md bg-white/10 ring-1 ring-white/15">
         {p.poster_path && <Image src={img(p.poster_path, "w92")!} alt="" fill sizes="44px" className="object-cover" />}
       </span>

@@ -19,7 +19,7 @@ export default async function ListPage({ params }: Props) {
   const notFound = (
     <p className="py-20 text-center text-neutral-500">
       {t("lists.notFound")}{" "}
-      <Link href="/" className="text-brand-fg underline">
+      <Link prefetch={false} href="/" className="text-brand-fg underline">
         ←
       </Link>
     </p>
@@ -50,14 +50,14 @@ export default async function ListPage({ params }: Props) {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <Link href={`/u/${owner?.username}/listas`} className="text-sm text-brand-fg hover:underline">
+        <Link prefetch={false} href={`/u/${owner?.username}/listas`} className="text-sm text-brand-fg hover:underline">
           ← {t("lists.back")}
         </Link>
         <h1 className="text-3xl font-extrabold">{list.name}</h1>
         {list.description && <p className="max-w-2xl text-neutral-600 dark:text-neutral-300">{list.description}</p>}
         <p className="text-sm text-neutral-500">
           {t("lists.by")}{" "}
-          <Link href={`/u/${owner?.username}`} className="font-semibold hover:underline">
+          <Link prefetch={false} href={`/u/${owner?.username}`} className="font-semibold hover:underline">
             {ownerName}
           </Link>{" "}
           · {items.length} {t("lists.items")} · {t(`cm.vis.${list.visibility}` as DictKey)}

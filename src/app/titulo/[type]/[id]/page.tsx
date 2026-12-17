@@ -253,7 +253,7 @@ export default async function TitlePage({ params }: Props) {
         ) : (
           <div className="rounded-2xl border border-dashed border-neutral-300 p-6 text-center dark:border-neutral-700">
             <p className="mb-3">{t("detail.loginToTrack")}</p>
-            <Link href="/login" className="rounded-lg bg-brand px-4 py-2 font-semibold text-white hover:bg-brand-dark">
+            <Link prefetch={false} href="/login" className="rounded-lg bg-brand px-4 py-2 font-semibold text-white hover:bg-brand-dark">
               {t("nav.login")}
             </Link>
           </div>

@@ -90,7 +90,7 @@ export function TitleReactions({ reactions }: { reactions: TitleReaction[] }) {
               <ul className="max-h-[17.5rem] overflow-y-auto overscroll-contain p-2">
                 {reactions.map((r) => (
                   <li key={r.username}>
-                    <Link href={`/u/${r.username}`} className="flex items-center gap-3 rounded-2xl px-3 py-2.5 hover:bg-neutral-100 dark:hover:bg-neutral-800">
+                    <Link prefetch={false} href={`/u/${r.username}`} className="flex items-center gap-3 rounded-2xl px-3 py-2.5 hover:bg-neutral-100 dark:hover:bg-neutral-800">
                       <span className="relative">
                         <Avatar url={r.avatar_url} size={44} />
                         <span className="absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full bg-white text-sm shadow ring-1 ring-black/5 dark:bg-neutral-900">{r.emoji}</span>

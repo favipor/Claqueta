@@ -251,7 +251,7 @@ export function RandomPick() {
                       {t("pick.again")}
                     </button>
                     {pick ? (
-                      <Link
+                      <Link prefetch={false}
                         href={`/titulo/${pick.media_type}/${pick.tmdb_id}`}
                         onClick={() => setOpen(false)}
                         className="inline-flex items-center justify-center rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white shadow hover:bg-brand-dark"

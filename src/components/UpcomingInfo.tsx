@@ -60,7 +60,7 @@ export async function UpcomingInfo({ info }: { info: Upcoming }) {
       main = (
         <>
           {t("up.movie_sequel")}{" "}
-          <Link href={`/titulo/movie/${info.id}`} className="font-semibold text-brand-fg underline">
+          <Link prefetch={false} href={`/titulo/movie/${info.id}`} className="font-semibold text-brand-fg underline">
             {info.title}
           </Link>{" "}
           · <strong>{d ?? t("up.noDate")}</strong>

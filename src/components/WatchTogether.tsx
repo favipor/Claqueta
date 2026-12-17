@@ -125,7 +125,7 @@ export function WatchTogether({ items, friendName, friendAvatar, friendId }: { i
                   className="mt-3"
                 >
                   <p className="text-sm text-white/70">{L ? "Tonight you're watching…" : "Esta noche toca…"}</p>
-                  <Link href={`/titulo/${pick.media_type}/${pick.tmdb_id}`} className="mt-1 block text-3xl font-black leading-tight hover:underline sm:text-4xl">
+                  <Link prefetch={false} href={`/titulo/${pick.media_type}/${pick.tmdb_id}`} className="mt-1 block text-3xl font-black leading-tight hover:underline sm:text-4xl">
                     {pick.title}
                   </Link>
                   <div className="mt-3">

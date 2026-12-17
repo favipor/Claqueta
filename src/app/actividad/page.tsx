@@ -37,7 +37,7 @@ export default async function ActivityPage() {
       {me && me.share_activity === false && (
         <p className="rounded-xl bg-neutral-100 px-4 py-2.5 text-sm text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
           <EyeOffIcon className="inline-block h-4 w-4 align-[-3px]" /> {t("act.youHidden")}{" "}
-          <Link href="/ajustes" className="font-semibold text-brand-fg underline">
+          <Link prefetch={false} href="/ajustes" className="font-semibold text-brand-fg underline">
             {t("nav.settings")}
           </Link>
         </p>

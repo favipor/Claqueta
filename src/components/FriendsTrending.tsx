@@ -49,7 +49,7 @@ export async function FriendsTrending({ rows, fallback = [] }: { rows: ActivityR
             const avg = ratings.length ? ratings.reduce((a, b) => a + b, 0) / ratings.length : null;
             return (
               <li key={`${r.media_type}-${r.tmdb_id}`}>
-                <Link href={`/titulo/${r.media_type}/${r.tmdb_id}`} className="flex items-center gap-3 rounded-2xl bg-black/25 p-2 ring-1 ring-white/10 transition hover:bg-black/40">
+                <Link prefetch={false} href={`/titulo/${r.media_type}/${r.tmdb_id}`} className="flex items-center gap-3 rounded-2xl bg-black/25 p-2 ring-1 ring-white/10 transition hover:bg-black/40">
                   <span className="w-5 text-center text-lg font-black text-amber-300">{i + 1}</span>
                   <span className="relative h-14 w-10 shrink-0 overflow-hidden rounded-lg bg-white/10">
                     {r.poster_path && <Image src={img(r.poster_path, "w92")!} alt="" fill sizes="40px" className="object-cover" />}
