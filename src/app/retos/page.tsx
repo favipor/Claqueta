@@ -86,7 +86,7 @@ export default async function ChallengesPage({ searchParams }: { searchParams: P
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <ChallengeJoin code={c.code} joined={!!info?.me} />
-            <Link href={isOpen ? "/retos" : `/retos?reto=${c.code}#detalle`} scroll={false} className="rounded-xl px-3 py-2 text-xs font-bold text-white/90 ring-1 ring-white/40 hover:bg-white/15">
+            <Link href={isOpen ? "/retos" : `/retos?reto=${c.code}#detalle`} scroll={false} className="inline-flex h-9 items-center rounded-xl px-3 text-xs font-bold text-white/90 ring-1 ring-white/40 hover:bg-white/15">
               {isOpen ? (L ? "Close" : "Cerrar") : L ? "Details" : "Ver detalles"}
             </Link>
             {n === c.items.length && <span className="rounded-md bg-amber-300 px-2 py-1 text-[11px] font-black text-amber-950"><TrophyIcon className="h-3.5 w-3.5" /></span>}

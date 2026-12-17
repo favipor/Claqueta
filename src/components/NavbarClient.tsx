@@ -118,7 +118,7 @@ export function NavbarClient({ account }: { account: Account | null }) {
   const isActive = (href: string) => pathname === href || (href === "/actividad" && (pathname === "/descubrir" || pathname === "/juntos" || pathname === "/retos"));
 
   const searchClass =
-    "w-full rounded-xl border border-neutral-300 bg-neutral-100 px-4 py-1.5 text-sm outline-none focus:border-brand-fg dark:border-neutral-700 dark:bg-neutral-900";
+    "h-10 w-full rounded-xl border border-neutral-300 bg-neutral-100 px-4 text-sm outline-none focus:border-brand-fg dark:border-neutral-700 dark:bg-neutral-900";
 
   const langBtn = (
     <button onClick={toggleLang} className={`${btn} hidden sm:block`} aria-label={t("nav.lang")}>
@@ -213,7 +213,7 @@ export function NavbarClient({ account }: { account: Account | null }) {
                   title={userName}
                   className="relative block rounded-full transition duration-200 hover:scale-110 hover:shadow-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg"
                 >
-                  <Avatar url={account?.avatarUrl} size={34} />
+                  <Avatar url={account?.avatarUrl} size={40} />
                   {hasNew && (
                     <span
                       aria-hidden="true"

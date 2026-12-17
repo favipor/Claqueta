@@ -203,7 +203,7 @@ export function SwipeDeck() {
           type="button"
           disabled={!!rateFor}
           onClick={() => setFinished(true)}
-          className="rounded-xl bg-neutral-900 px-4 py-2 text-xs font-bold text-white hover:bg-neutral-700 disabled:opacity-40 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+          className="h-9 rounded-xl bg-neutral-900 px-4 text-xs font-bold text-white hover:bg-neutral-700 disabled:opacity-40 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
         >
           {L ? "Done" : "Terminar"}
         </button>

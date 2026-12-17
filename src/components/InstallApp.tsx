@@ -94,7 +94,7 @@ export function InstallButton({ compact = false }: { compact?: boolean }) {
         aria-label={t("install.cta")}
         title={t("install.title")}
         className={`group relative flex shrink-0 items-center gap-1.5 overflow-hidden rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 font-bold text-neutral-950 shadow-md transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-fg ${
-          compact ? "h-9 w-9 justify-center text-sm xl:w-auto xl:px-3.5" : "px-3.5 py-1.5 text-sm"
+          compact ? "h-10 w-10 justify-center text-sm xl:w-auto xl:px-3.5" : "px-3.5 py-1.5 text-sm"
         }`}
       >
         {/* Brillo que cruza el botón de vez en cuando para llamar la atención */}

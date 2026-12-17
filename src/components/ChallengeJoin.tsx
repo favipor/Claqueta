@@ -25,7 +25,7 @@ export function ChallengeJoin({ code, joined }: { code: string; joined: boolean 
           }
         })
       }
-      className={`rounded-xl px-4 py-2 text-sm font-extrabold shadow-md transition hover:-translate-y-0.5 disabled:opacity-60 ${on ? "bg-white/20 text-white ring-1 ring-white/50" : "bg-white text-neutral-900"}`}
+      className={`inline-flex h-9 items-center rounded-xl px-4 text-sm font-extrabold shadow-md transition hover:-translate-y-0.5 disabled:opacity-60 ${on ? "bg-white/20 text-white ring-1 ring-white/50" : "bg-white text-neutral-900"}`}
     >
       {on ? (L ? "✓ Joined" : "✓ Apuntado") : L ? "Join challenge" : "Apuntarme"}
     </button>
